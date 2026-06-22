@@ -3,21 +3,20 @@ const oldSiteAsset = (fileName: string) => `/old-site/${fileName}`;
 const bindingImage = oldSiteAsset("binding.jpg");
 const boardBooksImage = oldSiteAsset("board-books.jpg");
 const finishingImage = oldSiteAsset("finishing.jpg");
-const logoLittleTiger = oldSiteAsset("logo-little-tiger.png");
-const logoMacmillan = oldSiteAsset("logo-macmillan.png");
-const logoPenguin = oldSiteAsset("logo-penguin.png");
-const logoQuarto = oldSiteAsset("logo-quarto.png");
-const logoScholastic = oldSiteAsset("logo-scholastic.png");
-const logoWalker = oldSiteAsset("logo-walker.jpg");
 const officeImage = oldSiteAsset("office.jpg");
 const packagingImage = oldSiteAsset("packaging.jpg");
 const printingImage = oldSiteAsset("printing.png");
 const samplesImage = oldSiteAsset("samples.jpg");
 const workBoxset = oldSiteAsset("work-boxset.png");
+const workNormalDieCuts = oldSiteAsset("work-normal-books-with-die-cuts.png");
+const workNoveltyBooks = oldSiteAsset("work-novelty-books.png");
 const workPopUp = oldSiteAsset("work-pop-up.png");
+const workSliderBooks = oldSiteAsset("work-slider-books.png");
 const workSoundModule = oldSiteAsset("work-sound-module.png");
 const workSoundModules = oldSiteAsset("work-sound-modules.jpg");
+const workTabbedBooks = oldSiteAsset("work-tabbed-books.png");
 const workTouchfeel = oldSiteAsset("work-touchfeel.png");
+const workWheelBooks = oldSiteAsset("work-wheel-books.png");
 
 export const SOURCE_LINKS = {
   home: "http://www.dcprinthk.com/",
@@ -143,12 +142,58 @@ export const CERTIFICATIONS = [
 ] as const;
 
 export const PARTNER_LOGOS = [
-  { name: "Walker Books", image: logoWalker },
-  { name: "Scholastic", image: logoScholastic },
-  { name: "Penguin", image: logoPenguin },
-  { name: "Macmillan", image: logoMacmillan },
-  { name: "Quarto Group", image: logoQuarto },
-  { name: "Little Tiger Group", image: logoLittleTiger },
+  { name: "Walker Books", image: oldSiteAsset("partner-walker-book-logo.jpg") },
+  { name: "Scholastic", image: oldSiteAsset("partner-scholastic.png") },
+  { name: "Lion Hudson", image: oldSiteAsset("partner-lion-hudson.png") },
+  { name: "Penguin Random House", image: oldSiteAsset("partner-penguin.png") },
+  { name: "Houghton", image: oldSiteAsset("partner-houghton.png") },
+  { name: "Insight Editions", image: oldSiteAsset("partner-insight-editions.png") },
+  { name: "Little Tiger Group", image: oldSiteAsset("partner-little-tiger-group.png") },
+  { name: "Quarto Group", image: oldSiteAsset("partner-quarto-group.png") },
+  { name: "Pavilion", image: oldSiteAsset("partner-pavilion.png") },
+  { name: "Bonnier", image: oldSiteAsset("partner-bonnier.png") },
+  { name: "Macmillan", image: oldSiteAsset("partner-macmillan.png") },
+  { name: "Priddy Books", image: oldSiteAsset("partner-priddy-books.png") },
+  { name: "YoYo Books", image: oldSiteAsset("partner-yoyo-books.jpg") },
+  {
+    name: "Weldon Owen Publishing",
+    image: oldSiteAsset("partner-weldon-owen-publishing.jpg"),
+  },
+  {
+    name: "North Parade Publishing",
+    image: oldSiteAsset("partner-north-parade-publishing.jpg"),
+  },
+  { name: "Lake Press", image: oldSiteAsset("partner-lake-press.png") },
+  {
+    name: "New Frontier Publishing",
+    image: oldSiteAsset("partner-new-frontier-publishing.jpg"),
+  },
+  { name: "Moody Publishers", image: oldSiteAsset("partner-moody-publishers.jpg") },
+  { name: "mama makes books", image: oldSiteAsset("partner-mama-makes-books.jpg") },
+  { name: "Liontree", image: oldSiteAsset("partner-liontree.png") },
+  { name: "Kregel Publications", image: oldSiteAsset("partner-kregel-publications.png") },
+  { name: "Kids Books", image: oldSiteAsset("partner-kids-books.png") },
+  { name: "Indigo Jamm", image: oldSiteAsset("partner-indigo-jamm.jpg") },
+  { name: "I Seek Creative", image: oldSiteAsset("partner-i-seek-creative.png") },
+  {
+    name: "Elephant Book Company",
+    image: oldSiteAsset("partner-elephant-book-company.jpg"),
+  },
+  { name: "Editions Auzou", image: oldSiteAsset("partner-editions-auzou.png") },
+  {
+    name: "Chouette Publishing",
+    image: oldSiteAsset("partner-chouette-publishing.png"),
+  },
+  { name: "Bayard", image: oldSiteAsset("partner-bayard.png") },
+  {
+    name: "Award Publications",
+    image: oldSiteAsset("partner-award-publications.png"),
+  },
+  {
+    name: "Hachette Book Group",
+    image: oldSiteAsset("partner-hachette-book-group.png"),
+  },
+  { name: "Clever Publishing", image: oldSiteAsset("partner-clever-publishing.jpg") },
 ] as const;
 
 export const WORK_CATEGORIES = [
@@ -163,10 +208,28 @@ export type WorkCategory = (typeof WORK_CATEGORIES)[number];
 
 export const SELECTED_WORK = [
   {
+    title: "Normal books with die-cuts",
+    category: "Picture Books",
+    image: workNormalDieCuts,
+    source: "http://www.dcprinthk.com/project/normal-books-with-die-cuts/",
+  },
+  {
+    title: "Novelty books",
+    category: "Board Books",
+    image: workNoveltyBooks,
+    source: "http://www.dcprinthk.com/project/novelty-books/",
+  },
+  {
     title: "Pop-up books",
     category: "Board Books",
     image: workPopUp,
     source: "http://www.dcprinthk.com/project/pop-up-books/",
+  },
+  {
+    title: "Slider books",
+    category: "Board Books",
+    image: workSliderBooks,
+    source: "http://www.dcprinthk.com/project/slider-books/",
   },
   {
     title: "Sound module books",
@@ -175,10 +238,22 @@ export const SELECTED_WORK = [
     source: "http://www.dcprinthk.com/project/sound-module-books/",
   },
   {
+    title: "Tabbed books",
+    category: "Board Books",
+    image: workTabbedBooks,
+    source: "http://www.dcprinthk.com/project/tabbed-books/",
+  },
+  {
     title: "Touch&feel books",
     category: "Board Books",
     image: workTouchfeel,
     source: "http://www.dcprinthk.com/project/touchfeel-books/",
+  },
+  {
+    title: "Wheel books",
+    category: "Board Books",
+    image: workWheelBooks,
+    source: "http://www.dcprinthk.com/project/wheel-books/",
   },
   {
     title: "Boxset",

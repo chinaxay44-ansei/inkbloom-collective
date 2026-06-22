@@ -3,7 +3,8 @@
 TanStack Start site for Dream Colour Printing. The current build keeps the
 first-visit ink loader and the homepage scroll-scrub book animation, then uses a
 minimal editorial layout for company facts, capabilities, work, sustainability
-and contact content.
+and contact content. Non-excluded editorial pages also use a lightweight WebGL
+fluid layer for white liquid motion and CMYK text reactions.
 
 ## Stack
 
@@ -31,6 +32,8 @@ Useful query parameters:
 - `?entryLoader=1` forces the first-visit loader for QA.
 - `?entryLoader=0` allows the app to skip the loader after the session has
   already marked it as seen.
+- `?fluidQA=1` triggers a development-only fluid test stroke on pages where the
+  fluid layer is allowed.
 
 ## Verification
 
@@ -39,10 +42,19 @@ npx tsc --noEmit --pretty false
 npm run build
 ```
 
+Targeted behavioral checks for the custom interaction surfaces:
+
+```powershell
+node src/lib/titleScale.test.js
+node src/lib/contactSurface.test.js
+node src/lib/fluidNoGoSurfaces.test.js
+node src/lib/fluidExclusionZones.test.ts
+```
+
 Targeted lint for the currently maintained site files:
 
 ```powershell
-npx eslint src/data/dreamContent.ts src/components/SiteChrome.tsx src/components/InkIntro.tsx src/routes/__root.tsx src/routes/index.tsx src/routes/about.tsx src/routes/capabilities.tsx src/routes/portfolio.tsx src/routes/people.tsx src/routes/sustainability.tsx src/routes/future-markets.tsx src/routes/contact.tsx
+npx eslint src/data/dreamContent.ts src/components/SiteChrome.tsx src/components/InkIntro.tsx src/components/ScrollBookHero.tsx src/components/FluidDistortionOverlay.tsx src/components/PartnerLogoCarousel.tsx src/components/SelectedWorkCarousel.tsx src/components/MapRevealWindow.tsx src/routes/__root.tsx src/routes/index.tsx src/routes/about.tsx src/routes/capabilities.tsx src/routes/portfolio.tsx src/routes/people.tsx src/routes/sustainability.tsx src/routes/future-markets.tsx src/routes/contact.tsx
 ```
 
 Full `npm run lint` currently reports existing CRLF/Prettier errors in many
@@ -66,21 +78,22 @@ src/data/dreamContent.ts
 ```
 
 Use this file for public company facts, capacity rows, capability groups,
-certifications, work categories, partner logos and contact information. Avoid
-hard-coding duplicate business facts inside route components.
+certifications, work categories, partner logos, product imagery and public
+address/routing text. Avoid hard-coding duplicate business facts inside route
+components.
 
 Source priorities:
 
 1. The 2026 PDF is the newer source for factory facts, staffing, capacity, NPD
    and equipment investment details.
 2. The previous Dream Colour website is the source for public service
-   descriptions, showcase categories, certifications, contact details, customer
-   logos and product imagery.
+   descriptions, showcase categories, certifications, public address details,
+   customer logos and product imagery.
 3. If the two sources conflict, prefer the PDF for operational data and the old
    website for public-facing marketing assets.
 
-Do not reintroduce unverified people, region-specific personal emails or
-`.example` placeholder contact details.
+Do not reintroduce unverified people, region-specific personal emails, visible
+phone/email blocks or `.example` placeholder contact details.
 
 ## Assets
 
@@ -89,6 +102,7 @@ Static assets used by the current site:
 ```text
 public/book-flip/       Homepage scroll-scrub JPEG sequence
 public/entry-loader/    First-visit loading video
+public/contact-map.png  Homepage contact reveal map image
 public/old-site/        Migrated old-site public images and logos
 src/assets/brand-logo.png
 ```
@@ -130,6 +144,27 @@ Current public pages:
 The global shell, SEO metadata, fixed navigation and entry loader mounting live
 in `src/routes/__root.tsx`. The header and footer live in
 `src/components/SiteChrome.tsx`.
+
+## Interaction Notes
+
+- The homepage hero is a full-screen scroll-scrub canvas backed by
+  `/book-flip/frame-0001.jpg` through `/book-flip/frame-0145.jpg`.
+- The first-visit ink loader is independent from the homepage book animation and
+  should remain the first visual entrance when enabled.
+- The fluid layer is mounted from `src/routes/__root.tsx` only after the loader
+  completes. It is disabled on `/contact`, reduced-motion environments,
+  coarse-pointer devices and Save-Data connections.
+- Elements matching links, buttons, inputs, images, video and
+  `[data-fluid-exclude]` are exclusion zones. The fixed header and homepage book
+  hero must always stay excluded.
+- Text color reactions are produced by the fluid text mask layer. Top navigation
+  text should never be included in those reactions.
+- Homepage partner logos and selected work cards are carousels using old-site
+  assets. Keep partner cells white and logos in their original color.
+- `MapRevealWindow` appears before the homepage contact section and uses
+  `public/contact-map.png` as a half-height fixed-background reveal.
+- The `/contact` route is a no-fluid page. It does not render the public email
+  or phone number and keeps the form text large, white and readable.
 
 ## Design Notes
 

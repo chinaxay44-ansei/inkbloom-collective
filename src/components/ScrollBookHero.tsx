@@ -347,6 +347,7 @@ export function ScrollBookHero() {
 
   return (
     <section
+      data-fluid-exclude
       ref={sectionRef}
       className="relative bg-black"
       style={{
@@ -367,7 +368,7 @@ export function ScrollBookHero() {
             <p className="mono text-[11px] uppercase tracking-[0.28em] text-foreground/62">
               Dream Colour Printing · Guangdong
             </p>
-            <h1 className="display mt-5 max-w-[12ch] text-[clamp(3.1rem,9vw,8.5rem)] leading-[0.88] text-foreground">
+            <h1 className="fluid-reactive display mt-5 max-w-[12ch] text-[clamp(2.9rem,7.2vw,7rem)] leading-[0.88] text-foreground">
               Books engineered to unfold.
             </h1>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-foreground/76 md:text-lg">

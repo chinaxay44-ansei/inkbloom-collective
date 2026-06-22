@@ -50,7 +50,7 @@ function FutureMarketsPage() {
         <div className="mx-auto grid max-w-[1600px] gap-12 md:grid-cols-12">
           <div className="md:col-span-8">
             <p className="chapter-num">Future formats</p>
-            <h1 className="display mt-6 text-[clamp(3rem,8vw,8rem)] leading-none">
+            <h1 className="display mt-6 text-[clamp(2.75rem,6.4vw,6.25rem)] leading-none">
               New ideas, still made from paper first.
             </h1>
           </div>
@@ -65,7 +65,7 @@ function FutureMarketsPage() {
         <div className="grid md:grid-cols-2">
           <div className="px-6 py-24 md:px-10 md:py-32">
             <p className="chapter-num">Smart ideas</p>
-            <h2 className="display mt-5 text-[clamp(2.25rem,5vw,4.75rem)] leading-none">
+            <h2 className="display mt-5 text-[clamp(2rem,4vw,3.9rem)] leading-none">
               Replace material complexity with design intelligence.
             </h2>
             <div className="mt-10 space-y-4">

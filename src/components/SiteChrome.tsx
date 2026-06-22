@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 
 import brandLogo from "../assets/brand-logo.png";
-import { CERTIFICATIONS, CONTACT } from "../data/dreamContent";
+import { CERTIFICATIONS } from "../data/dreamContent";
 
 const NAV = [
   { to: "/about", label: "About" },
@@ -26,6 +26,7 @@ export function SiteHeader() {
 
   return (
     <header
+      data-fluid-exclude
       className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
         scrolled
           ? "border-b border-border/50 bg-background/85 backdrop-blur-md"
@@ -117,12 +118,12 @@ export function SiteFooter() {
       <div className="mx-auto max-w-[1600px] px-6 py-16 md:px-10">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-4">
-            <Link to="/contact" className="block group">
+            <Link to="/contact" className="contact-hover-group group block">
               <p className="chapter-num">Contact</p>
-              <h2 className="display mt-4 text-[clamp(2.25rem,5vw,4.5rem)] leading-none">
+              <h2 className="display mt-4 text-[clamp(2rem,4vw,3.75rem)] leading-none">
                 Start with a brief.
               </h2>
-              <span className="mono mt-6 inline-flex border-b border-foreground/40 pb-1 text-[10px] uppercase">
+              <span className="contact-hover-target mono mt-6 inline-flex border-b border-foreground/40 pb-1 text-[10px] uppercase transition-colors group-hover:border-ink-yellow group-hover:text-ink-yellow">
                 Talk to our team
               </span>
             </Link>
@@ -133,7 +134,10 @@ export function SiteFooter() {
             <ul className="space-y-3">
               {NAV.map((n) => (
                 <li key={n.to}>
-                  <Link to={n.to} className="ink-link text-sm">
+                  <Link
+                    to={n.to}
+                    className="contact-hover-link ink-link text-sm transition-colors hover:text-ink-yellow"
+                  >
                     {n.label}
                   </Link>
                 </li>
@@ -150,12 +154,6 @@ export function SiteFooter() {
               <br />
               Guangdong, China
             </address>
-            <a href={`mailto:${CONTACT.mailto}`} className="ink-link mt-4 inline-block text-sm">
-              {CONTACT.email}
-            </a>
-            <a href={`tel:${CONTACT.tel}`} className="mt-2 block text-sm text-foreground/70">
-              {CONTACT.phone}
-            </a>
           </div>
 
           <div className="md:col-span-2">

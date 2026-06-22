@@ -53,7 +53,7 @@ function PeoplePage() {
         <div className="mx-auto grid max-w-[1600px] gap-12 md:grid-cols-12">
           <div className="md:col-span-7">
             <p className="chapter-num">People</p>
-            <h1 className="display mt-6 text-[clamp(3rem,8vw,8rem)] leading-none">
+            <h1 className="display mt-6 text-[clamp(2.75rem,6.4vw,6.25rem)] leading-none">
               Start with reception. We route the brief.
             </h1>
           </div>
@@ -82,7 +82,7 @@ function PeoplePage() {
         <div className="mx-auto grid max-w-[1600px] gap-12 px-6 py-24 md:grid-cols-12 md:px-10 md:py-32">
           <div className="md:col-span-5">
             <p className="chapter-num">Public contact</p>
-            <h2 className="display mt-5 text-[clamp(2.25rem,5vw,4.75rem)] leading-none">
+            <h2 className="display mt-5 text-[clamp(2rem,4vw,3.9rem)] leading-none">
               One inbox is more accurate than four fake ones.
             </h2>
           </div>

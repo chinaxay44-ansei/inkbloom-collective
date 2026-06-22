@@ -41,7 +41,7 @@ function PortfolioPage() {
         <div className="mx-auto grid max-w-[1600px] gap-12 md:grid-cols-12">
           <div className="md:col-span-7">
             <p className="chapter-num">Our work</p>
-            <h1 className="display mt-6 text-[clamp(3rem,8vw,8rem)] leading-none">
+            <h1 className="display mt-6 text-[clamp(2.75rem,6.4vw,6.25rem)] leading-none">
               Public formats from the showcase.
             </h1>
           </div>
@@ -103,7 +103,7 @@ function PortfolioPage() {
         <div className="mx-auto grid max-w-[1600px] gap-12 md:grid-cols-12">
           <div className="md:col-span-4">
             <p className="chapter-num">Format index</p>
-            <h2 className="display mt-5 text-[clamp(2.25rem,5vw,4.75rem)] leading-none">
+            <h2 className="display mt-5 text-[clamp(2rem,4vw,3.9rem)] leading-none">
               More public showcase names.
             </h2>
           </div>

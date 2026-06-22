@@ -1,16 +1,16 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
+import { PartnerLogoCarousel } from "../components/PartnerLogoCarousel";
+import { MapRevealWindow } from "../components/MapRevealWindow";
+import { SelectedWorkCarousel } from "../components/SelectedWorkCarousel";
 import { ScrollBookHero } from "../components/ScrollBookHero";
 import { bookFlipFrameUrl } from "../lib/bookFlipFrames";
 import {
   CAPACITY_ROWS,
   CERTIFICATIONS,
   COMPANY_FACTS,
-  CONTACT,
   NPD_POINTS,
-  PARTNER_LOGOS,
   PROCESS_IMAGES,
-  SELECTED_WORK,
   SMART_IDEAS,
 } from "../data/dreamContent";
 
@@ -48,7 +48,7 @@ function HomePage() {
         <div className="mx-auto grid max-w-[1600px] gap-14 px-6 py-28 md:grid-cols-12 md:px-10 md:py-40">
           <p className="chapter-num md:col-span-2">Manifesto</p>
           <div className="md:col-span-8 md:col-start-4">
-            <p className="display max-w-4xl text-[clamp(2rem,4.8vw,5.5rem)] leading-none text-foreground">
+            <p className="fluid-reactive display max-w-4xl text-[clamp(1.95rem,4vw,4.5rem)] leading-none text-foreground">
               Every success starts with a Dream.
             </p>
             <p className="mt-8 max-w-2xl text-lg leading-relaxed text-foreground/70">
@@ -61,7 +61,7 @@ function HomePage() {
 
       <section className="border-t border-border/40">
         <div className="mx-auto max-w-[1600px] px-6 py-24 md:px-10 md:py-32">
-          <div className="grid gap-px bg-border/40 md:grid-cols-4">
+          <div className="fluid-reactive grid gap-px bg-border/40 md:grid-cols-4">
             {COMPANY_FACTS.map((fact, index) => (
               <article key={fact.label} className="bg-background p-7">
                 <span
@@ -90,7 +90,7 @@ function HomePage() {
         <div className="mx-auto grid max-w-[1600px] gap-12 px-6 py-28 md:grid-cols-12 md:px-10 md:py-36">
           <div className="md:col-span-4">
             <p className="chapter-num">Capabilities</p>
-            <h2 className="display mt-5 max-w-md text-[clamp(2.4rem,5vw,5rem)] leading-none">
+            <h2 className="fluid-reactive display mt-5 max-w-md text-[clamp(2.1rem,4.2vw,4.25rem)] leading-none">
               First-tier products, built at scale.
             </h2>
             <p className="mt-7 max-w-sm text-foreground/70">
@@ -106,7 +106,7 @@ function HomePage() {
           </div>
 
           <div className="md:col-span-7 md:col-start-6">
-            <div className="grid gap-px bg-border/40 sm:grid-cols-2">
+            <div className="fluid-reactive grid gap-px bg-border/40 sm:grid-cols-2">
               {CAPACITY_ROWS.slice(0, 6).map((row) => (
                 <div key={row.product} className="flex items-end justify-between gap-6 bg-card p-6">
                   <div>
@@ -139,7 +139,7 @@ function HomePage() {
           <div className="flex items-end justify-between gap-6">
             <div>
               <p className="chapter-num">Selected work</p>
-              <h2 className="display mt-5 text-[clamp(2.4rem,5vw,5rem)] leading-none">
+              <h2 className="fluid-reactive display mt-5 text-[clamp(2.1rem,4.2vw,4.25rem)] leading-none">
                 Real formats.
               </h2>
             </div>
@@ -151,28 +151,7 @@ function HomePage() {
             </Link>
           </div>
 
-          <div className="mt-14 grid gap-px bg-border/40 md:grid-cols-5">
-            {SELECTED_WORK.map((work) => (
-              <Link
-                key={work.title}
-                to="/portfolio"
-                className="group block overflow-hidden bg-background"
-              >
-                <img
-                  src={work.image}
-                  alt={work.title}
-                  loading="lazy"
-                  className="aspect-[4/5] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                />
-                <div className="p-5">
-                  <p className="mono text-[10px] uppercase text-muted-foreground">
-                    {work.category}
-                  </p>
-                  <p className="mt-2 text-lg text-foreground">{work.title}</p>
-                </div>
-              </Link>
-            ))}
-          </div>
+          <SelectedWorkCarousel />
         </div>
       </section>
 
@@ -180,7 +159,7 @@ function HomePage() {
         <div className="grid md:grid-cols-2">
           <div className="px-6 py-24 md:px-10 md:py-32">
             <p className="chapter-num">Materials</p>
-            <h2 className="display mt-5 max-w-lg text-[clamp(2.2rem,4.5vw,4.5rem)] leading-none">
+            <h2 className="fluid-reactive display mt-5 max-w-lg text-[clamp(2rem,3.8vw,3.75rem)] leading-none">
               Practical alternatives, not decoration.
             </h2>
             <div className="mt-10 space-y-4">
@@ -217,47 +196,31 @@ function HomePage() {
         <div className="mx-auto grid max-w-[1600px] gap-12 px-6 py-24 md:grid-cols-12 md:px-10 md:py-32">
           <div className="md:col-span-5">
             <p className="chapter-num">Partners</p>
-            <h2 className="display mt-5 text-[clamp(2.2rem,4.5vw,4.5rem)] leading-none">
+            <h2 className="fluid-reactive display mt-5 text-[clamp(2rem,3.8vw,3.75rem)] leading-none">
               Built for demanding publishing teams.
             </h2>
           </div>
-          <div className="grid gap-px bg-border/40 sm:grid-cols-3 md:col-span-6 md:col-start-7">
-            {PARTNER_LOGOS.map((partner) => (
-              <div
-                key={partner.name}
-                className="flex min-h-28 items-center justify-center bg-card p-6"
-              >
-                <img
-                  src={partner.image}
-                  alt={partner.name}
-                  loading="lazy"
-                  className="max-h-12 max-w-36 object-contain grayscale invert opacity-70"
-                />
-              </div>
-            ))}
-          </div>
+          <PartnerLogoCarousel className="md:col-span-6 md:col-start-7" />
         </div>
       </section>
+
+      <MapRevealWindow />
 
       <section className="border-t border-border/40 bg-card">
         <div className="mx-auto grid max-w-[1600px] gap-10 px-6 py-24 md:grid-cols-12 md:px-10 md:py-32">
           <div className="md:col-span-7">
             <p className="chapter-num">Contact</p>
-            <h2 className="display mt-5 text-[clamp(2.4rem,5vw,5rem)] leading-none">
+            <h2 className="fluid-reactive display mt-5 text-[clamp(2.1rem,4.2vw,4.25rem)] leading-none">
               Send the brief. We will route it to the right team.
             </h2>
           </div>
           <div className="md:col-span-4 md:col-start-9">
-            <a href={`mailto:${CONTACT.mailto}`} className="ink-link text-2xl text-foreground">
-              {CONTACT.email}
-            </a>
-            <a href={`tel:${CONTACT.tel}`} className="mt-4 block text-lg text-foreground/70">
-              {CONTACT.phone}
-            </a>
-            <p className="mt-8 text-sm leading-relaxed text-muted-foreground">{CONTACT.location}</p>
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              Dapeng New District, Shenzhen, Guangdong, China
+            </p>
             <Link
               to="/contact"
-              className="mono mt-8 inline-flex border-b border-foreground/40 pb-1 text-[10px] uppercase"
+              className="contact-hover-link mono mt-8 inline-flex border-b border-foreground/40 pb-1 text-[10px] uppercase transition-colors hover:border-ink-yellow hover:text-ink-yellow"
             >
               Start a project
             </Link>

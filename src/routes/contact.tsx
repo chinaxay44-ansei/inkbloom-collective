@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState, type FormEvent, type ReactNode } from "react";
 import { z } from "zod";
 
-import { CONTACT, PROCESS_IMAGES } from "../data/dreamContent";
+import { PROCESS_IMAGES } from "../data/dreamContent";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -88,26 +88,22 @@ function ContactPage() {
   };
 
   const inputClass =
-    "w-full border-b border-border/70 bg-transparent px-0 py-4 text-base text-foreground outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-foreground";
+    "w-full border-b border-foreground/28 bg-transparent px-0 py-5 text-xl text-foreground outline-none transition-colors placeholder:text-foreground/90 focus:border-foreground md:text-2xl";
 
   return (
-    <>
+    <div data-fluid-exclude>
       <section className="px-6 pt-36 pb-20 md:px-10 md:pt-52 md:pb-28">
         <div className="mx-auto grid max-w-[1600px] gap-12 md:grid-cols-12">
           <div className="md:col-span-7">
             <p className="chapter-num">Contact</p>
-            <h1 className="display mt-6 text-[clamp(3rem,8vw,8rem)] leading-none">
+            <h1 className="display mt-6 text-[clamp(2.75rem,6.4vw,6.25rem)] leading-none">
               Send the brief.
             </h1>
           </div>
           <div className="md:col-span-4 md:col-start-9 md:self-end">
-            <a href={`mailto:${CONTACT.mailto}`} className="ink-link text-2xl text-foreground">
-              {CONTACT.email}
-            </a>
-            <a href={`tel:${CONTACT.tel}`} className="mt-4 block text-lg text-foreground/72">
-              {CONTACT.phone}
-            </a>
-            <p className="mt-6 text-sm leading-relaxed text-muted-foreground">{CONTACT.location}</p>
+            <p className="text-base leading-relaxed text-foreground/72">
+              Dapeng New District, Shenzhen, Guangdong, China
+            </p>
           </div>
         </div>
       </section>
@@ -127,12 +123,12 @@ function ContactPage() {
             {submitted ? (
               <div className="max-w-xl">
                 <p className="chapter-num">Received</p>
-                <h2 className="display mt-5 text-[clamp(2.25rem,5vw,4.75rem)] leading-none">
+                <h2 className="display mt-5 text-[clamp(2rem,4vw,3.9rem)] leading-none">
                   Thank you.
                 </h2>
                 <p className="mt-8 text-foreground/72">
                   This local form has recorded the inquiry in the browser console. For production
-                  use, route the same details to {CONTACT.email}.
+                  use, connect the same details to the team workflow.
                 </p>
                 <button
                   type="button"
@@ -189,7 +185,7 @@ function ContactPage() {
                         Select one
                       </option>
                       {PRODUCT_TYPES.map((type) => (
-                        <option key={type} value={type} className="bg-background">
+                        <option key={type} value={type} className="bg-background text-foreground">
                           {type}
                         </option>
                       ))}
@@ -233,7 +229,7 @@ function ContactPage() {
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }
 
@@ -250,7 +246,7 @@ function Field({
 }) {
   return (
     <label className={`block ${className}`}>
-      <span className="mono text-[10px] uppercase text-muted-foreground">{label}</span>
+      <span className="mono text-xs uppercase text-foreground/85 md:text-sm">{label}</span>
       {children}
       {error && <span className="mt-2 block text-xs text-ink-vermilion">{error}</span>}
     </label>

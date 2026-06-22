@@ -36,7 +36,7 @@ function CapabilitiesPage() {
         <div className="mx-auto grid max-w-[1600px] gap-12 md:grid-cols-12">
           <div className="md:col-span-8">
             <p className="chapter-num">Capabilities</p>
-            <h1 className="display mt-6 text-[clamp(3rem,8vw,8rem)] leading-none">
+            <h1 className="display mt-6 text-[clamp(2.75rem,6.4vw,6.25rem)] leading-none">
               Printing, binding, finishing and paper engineering.
             </h1>
           </div>
@@ -94,7 +94,7 @@ function CapabilitiesPage() {
           </div>
           <div className="px-6 py-24 md:px-10 md:py-32">
             <p className="chapter-num">NPD</p>
-            <h2 className="display mt-5 text-[clamp(2.25rem,5vw,4.75rem)] leading-none">
+            <h2 className="display mt-5 text-[clamp(2rem,4vw,3.9rem)] leading-none">
               New product development, measured in days.
             </h2>
             <div className="mt-10 grid gap-3 sm:grid-cols-2">
@@ -119,7 +119,7 @@ function CapabilitiesPage() {
         <div className="mx-auto grid max-w-[1600px] gap-12 md:grid-cols-12">
           <div className="md:col-span-4">
             <p className="chapter-num">Investment</p>
-            <h2 className="display mt-5 text-[clamp(2.25rem,5vw,4.75rem)] leading-none">
+            <h2 className="display mt-5 text-[clamp(2rem,4vw,3.9rem)] leading-none">
               Recent equipment, kept current.
             </h2>
           </div>

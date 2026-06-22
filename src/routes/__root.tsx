@@ -6,6 +6,7 @@ import {
   Outlet,
   Link,
   createRootRouteWithContext,
+  useLocation,
   useRouter,
   HeadContent,
   Scripts,
@@ -21,6 +22,7 @@ import {
 } from "../lib/siteEntryLoader";
 import { SiteHeader, SiteFooter } from "../components/SiteChrome";
 import { SiteEntryLoader } from "../components/SiteEntryLoader";
+import { FluidDistortionOverlay } from "../components/FluidDistortionOverlay";
 import { CONTACT } from "../data/dreamContent";
 
 function NotFoundComponent() {
@@ -140,8 +142,10 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const location = useLocation();
   const [loaderState, setLoaderState] = useState<"active" | "complete">("active");
   const [contentVisible, setContentVisible] = useState(false);
+  const shouldRenderFluid = location.pathname !== "/contact";
 
   useEffect(() => {
     let shouldShow = true;
@@ -174,6 +178,9 @@ function RootComponent() {
         <SiteEntryLoader onRevealContent={revealContent} onExitComplete={completeLoader} />
       )}
       <SiteHeader />
+      {loaderState === "complete" && contentVisible && shouldRenderFluid && (
+        <FluidDistortionOverlay />
+      )}
       <div
         className={`transition-opacity duration-1000 ease-out ${
           contentVisible ? "opacity-100" : "opacity-0"
