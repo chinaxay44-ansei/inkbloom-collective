@@ -32,8 +32,8 @@ Useful query parameters:
 - `?entryLoader=1` forces the first-visit loader for QA.
 - `?entryLoader=0` allows the app to skip the loader after the session has
   already marked it as seen.
-- `?fluidQA=1` triggers a development-only fluid test stroke on pages where the
-  fluid layer is allowed.
+- `?fluidQA=1` triggers a diagnostic fluid test stroke on pages where the fluid
+  layer is allowed.
 
 ## Verification
 
