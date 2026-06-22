@@ -5,7 +5,7 @@ const BASE_URL = ""; // TODO: set once project has a domain
 
 const PATHS = ["/", "/about", "/capabilities", "/portfolio", "/people", "/sustainability", "/future-markets", "/contact"];
 
-export const Route = createFileRoute("/sitemap[.]xml")({
+export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
       GET: async () => {
