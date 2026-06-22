@@ -143,9 +143,9 @@ export function InkIntro() {
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         const fs = Math.min(w * 0.075, 88);
-        ctx.font = `400 ${fs}px Fraunces, Georgia, serif`;
+        ctx.font = `400 ${fs}px Inter, system-ui, sans-serif`;
         ctx.fillText("Dream Colour", cx, cy - fs * 0.1);
-        ctx.font = `400 ${fs * 0.18}px "JetBrains Mono", monospace`;
+        ctx.font = `400 ${fs * 0.18}px Inter, system-ui, sans-serif`;
         ctx.letterSpacing = "0.3em";
         ctx.fillStyle = `rgba(245,242,236,${wordAlpha * 0.7})`;
         ctx.fillText("EST. 1995  ·  GUANGDONG", cx, cy + fs * 0.55);
@@ -167,7 +167,6 @@ export function InkIntro() {
       cancelAnimationFrame(raf);
       clearTimeout(skipTimer);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [visible]);
 
   function finish() {

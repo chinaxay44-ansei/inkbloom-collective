@@ -1,0 +1,143 @@
+# Dream Colour Printing Website
+
+TanStack Start site for Dream Colour Printing. The current build keeps the
+first-visit ink loader and the homepage scroll-scrub book animation, then uses a
+minimal editorial layout for company facts, capabilities, work, sustainability
+and contact content.
+
+## Stack
+
+- React 19
+- TanStack Start / TanStack Router
+- Vite
+- Tailwind CSS v4
+- Inter via `@fontsource/inter`
+
+## Local Development
+
+```powershell
+npm install
+npm run dev
+```
+
+The local development URL is usually:
+
+```text
+http://127.0.0.1:5173/
+```
+
+Useful query parameters:
+
+- `?entryLoader=1` forces the first-visit loader for QA.
+- `?entryLoader=0` allows the app to skip the loader after the session has
+  already marked it as seen.
+
+## Verification
+
+```powershell
+npx tsc --noEmit --pretty false
+npm run build
+```
+
+Targeted lint for the currently maintained site files:
+
+```powershell
+npx eslint src/data/dreamContent.ts src/components/SiteChrome.tsx src/components/InkIntro.tsx src/routes/__root.tsx src/routes/index.tsx src/routes/about.tsx src/routes/capabilities.tsx src/routes/portfolio.tsx src/routes/people.tsx src/routes/sustainability.tsx src/routes/future-markets.tsx src/routes/contact.tsx
+```
+
+Full `npm run lint` currently reports existing CRLF/Prettier errors in many
+untouched generated or UI scaffold files. Treat those as a separate formatting
+cleanup unless the task is specifically to normalize the whole repository.
+
+On this Windows workstation, the bundled Codex Node runtime has been more stable
+for production builds than the system Node install:
+
+```powershell
+$env:PATH = "C:\Users\Administrator\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin;$env:PATH"
+npm run build
+```
+
+## Content Sources
+
+Primary content is centralized in:
+
+```text
+src/data/dreamContent.ts
+```
+
+Use this file for public company facts, capacity rows, capability groups,
+certifications, work categories, partner logos and contact information. Avoid
+hard-coding duplicate business facts inside route components.
+
+Source priorities:
+
+1. The 2026 PDF is the newer source for factory facts, staffing, capacity, NPD
+   and equipment investment details.
+2. The previous Dream Colour website is the source for public service
+   descriptions, showcase categories, certifications, contact details, customer
+   logos and product imagery.
+3. If the two sources conflict, prefer the PDF for operational data and the old
+   website for public-facing marketing assets.
+
+Do not reintroduce unverified people, region-specific personal emails or
+`.example` placeholder contact details.
+
+## Assets
+
+Static assets used by the current site:
+
+```text
+public/book-flip/       Homepage scroll-scrub JPEG sequence
+public/entry-loader/    First-visit loading video
+public/old-site/        Migrated old-site public images and logos
+src/assets/brand-logo.png
+```
+
+Homepage book frames are addressed as:
+
+```text
+/book-flip/frame-0001.jpg
+...
+/book-flip/frame-0145.jpg
+```
+
+The first-visit loader video is addressed as:
+
+```text
+/entry-loader/first-visit.mp4
+```
+
+Keep these paths stable unless the corresponding code in
+`src/lib/bookFlipFrames.ts` or `src/lib/siteEntryLoader.ts` is updated at the
+same time.
+
+## Page Structure
+
+The route files live in `src/routes/`. TanStack Start uses file-based routing;
+see `src/routes/README.md` for route conventions.
+
+Current public pages:
+
+- `/`
+- `/about`
+- `/capabilities`
+- `/portfolio`
+- `/people`
+- `/sustainability`
+- `/future-markets`
+- `/contact`
+
+The global shell, SEO metadata, fixed navigation and entry loader mounting live
+in `src/routes/__root.tsx`. The header and footer live in
+`src/components/SiteChrome.tsx`.
+
+## Design Notes
+
+- Keep the navigation fixed at the top of the viewport.
+- Keep typography clean and sans-serif; the site is standardized on Inter/system
+  sans.
+- Keep copy short, factual and source-backed.
+- Preserve the existing ink loader and book scroll animation behavior unless a
+  task explicitly asks to change them.
+- Do not copy the old site's visual design; only migrate vetted content and
+  public assets.

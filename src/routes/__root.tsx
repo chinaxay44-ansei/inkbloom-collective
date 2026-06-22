@@ -1,9 +1,5 @@
-import "@fontsource/fraunces/400.css";
-import "@fontsource/fraunces/400-italic.css";
-import "@fontsource/fraunces/500.css";
 import "@fontsource/inter/400.css";
 import "@fontsource/inter/500.css";
-import "@fontsource/jetbrains-mono/400.css";
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
@@ -14,27 +10,33 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import {
+  shouldForceSiteEntryLoader,
+  shouldShowSiteEntryLoader,
+  SITE_ENTRY_LOADER_SESSION_KEY,
+} from "../lib/siteEntryLoader";
 import { SiteHeader, SiteFooter } from "../components/SiteChrome";
-import { InkIntro } from "../components/InkIntro";
+import { SiteEntryLoader } from "../components/SiteEntryLoader";
+import { CONTACT } from "../data/dreamContent";
 
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <p className="chapter-num">— Error 404</p>
-        <h1 className="display mt-4 text-7xl">Lost in the bindery.</h1>
+        <h1 className="display mt-4 text-6xl">Page not found.</h1>
         <p className="mt-4 text-sm text-muted-foreground">
-          That page has been trimmed away. Let's find another spread.
+          That page has been moved or removed. Return to the main site.
         </p>
         <Link
           to="/"
           className="mono mt-8 inline-flex items-center gap-2 border border-foreground/40 px-5 py-3 text-xs uppercase tracking-[0.2em] hover:bg-foreground hover:text-background transition-all"
         >
-          Back to home →
+          Back to home
         </Link>
       </div>
     </div>
@@ -52,7 +54,7 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <p className="chapter-num">— Something went wrong</p>
-        <h1 className="display mt-4 text-4xl">This page didn't load.</h1>
+        <h1 className="display mt-4 text-4xl">This page did not load.</h1>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <button
             onClick={() => {
@@ -80,11 +82,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Dream Colour — Custom book manufacturing for ambitious publishers" },
+      { title: "Dream Colour Printing — Custom children's book manufacturing" },
       {
         name: "description",
         content:
-          "Dream Colour Printing engineers high-end children's, novelty, pop-up, and luxury books for the world's most imaginative publishers.",
+          "Dream Colour Printing manufactures children's books, board books, novelty formats, packaging and complex finishing for international publishing partners.",
       },
       { name: "author", content: "Dream Colour Printing" },
       { property: "og:site_name", content: "Dream Colour" },
@@ -92,9 +94,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
       { name: "theme-color", content: "#0A0A0A" },
     ],
-    links: [
-      { rel: "stylesheet", href: appCss },
-    ],
+    links: [{ rel: "stylesheet", href: appCss }],
     scripts: [
       {
         type: "application/ld+json",
@@ -104,13 +104,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           name: "Dream Colour Printing",
           url: "/",
           description:
-            "Custom book manufacturing — children's, pop-up, novelty, luxury packaging, gift sets — for international publishers.",
+            "Custom book manufacturing for children's books, board books, novelty formats, packaging and complex finishing.",
           address: {
             "@type": "PostalAddress",
-            addressLocality: "Dongguan",
+            streetAddress: CONTACT.location,
+            addressLocality: "Shenzhen",
             addressRegion: "Guangdong",
             addressCountry: "CN",
           },
+          email: `mailto:${CONTACT.mailto}`,
+          telephone: CONTACT.phone,
         }),
       },
     ],
@@ -137,15 +140,50 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const [loaderState, setLoaderState] = useState<"active" | "complete">("active");
+  const [contentVisible, setContentVisible] = useState(false);
+
+  useEffect(() => {
+    let shouldShow = true;
+
+    try {
+      shouldShow =
+        shouldForceSiteEntryLoader(window.location.search) ||
+        shouldShowSiteEntryLoader(window.sessionStorage.getItem(SITE_ENTRY_LOADER_SESSION_KEY));
+    } catch {
+      shouldShow = true;
+    }
+
+    if (!shouldShow) {
+      setLoaderState("complete");
+      setContentVisible(true);
+    }
+  }, []);
+
+  const revealContent = useCallback(() => {
+    setContentVisible(true);
+  }, []);
+
+  const completeLoader = useCallback(() => {
+    setLoaderState("complete");
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>
-      <InkIntro />
+      {loaderState === "active" && (
+        <SiteEntryLoader onRevealContent={revealContent} onExitComplete={completeLoader} />
+      )}
       <SiteHeader />
-      <main className="min-h-screen">
-        <Outlet />
-      </main>
-      <SiteFooter />
+      <div
+        className={`transition-opacity duration-1000 ease-out ${
+          contentVisible ? "opacity-100" : "opacity-0"
+        }`}
+      >
+        <main className="min-h-screen">
+          <Outlet />
+        </main>
+        <SiteFooter />
+      </div>
     </QueryClientProvider>
   );
 }
