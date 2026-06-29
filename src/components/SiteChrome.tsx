@@ -3,17 +3,19 @@ import { useState, useEffect } from "react";
 
 import brandLogo from "../assets/brand-logo.png";
 import { CERTIFICATIONS } from "../data/dreamContent";
+import { useCopy, useI18n } from "../lib/i18n";
 
 const NAV = [
-  { to: "/about", label: "About" },
-  { to: "/capabilities", label: "Capabilities" },
-  { to: "/portfolio", label: "Work" },
-  { to: "/people", label: "People" },
-  { to: "/sustainability", label: "Sustainability" },
-  { to: "/future-markets", label: "Future" },
+  { to: "/", labelKey: "home" },
+  { to: "/about", labelKey: "about" },
+  { to: "/capabilities", labelKey: "capabilities" },
+  { to: "/portfolio", labelKey: "work" },
+  { to: "/people", labelKey: "people" },
 ] as const;
 
 export function SiteHeader() {
+  const copy = useCopy();
+  const { language, setLanguage } = useI18n();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -57,21 +59,41 @@ export function SiteHeader() {
               to={item.to}
               className="mono text-[10px] uppercase text-foreground/72 transition-colors hover:text-foreground"
               activeProps={{ className: "text-ink-yellow" }}
+              activeOptions={{ exact: item.to === "/" }}
             >
-              {item.label}
+              {copy.nav[item.labelKey]}
             </Link>
           ))}
         </nav>
 
         <div className="flex items-center gap-3">
+          <div
+            className="hidden items-center gap-1 border border-foreground/20 p-1 md:flex"
+            aria-label={copy.language.label}
+          >
+            {(["en", "zh"] as const).map((item) => (
+              <button
+                key={item}
+                type="button"
+                onClick={() => setLanguage(item)}
+                className={`mono px-2.5 py-1.5 text-[10px] uppercase transition-colors ${
+                  language === item
+                    ? "bg-foreground text-background"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {item === "en" ? copy.language.english : copy.language.chinese}
+              </button>
+            ))}
+          </div>
           <Link
             to="/contact"
             className="mono hidden items-center border border-foreground/30 px-4 py-2 text-[10px] uppercase transition-colors hover:bg-foreground hover:text-background md:inline-flex"
           >
-            Start a project
+            {copy.nav.startProject}
           </Link>
           <button
-            aria-label="Toggle menu"
+            aria-label={copy.nav.toggleMenu}
             className="md:hidden flex h-9 w-9 flex-col items-center justify-center gap-1.5"
             onClick={() => setOpen((v) => !v)}
           >
@@ -94,16 +116,31 @@ export function SiteHeader() {
                 to={item.to}
                 onClick={() => setOpen(false)}
                 className="display py-3 text-2xl"
+                activeOptions={{ exact: item.to === "/" }}
               >
-                {item.label}
+                {copy.nav[item.labelKey]}
               </Link>
             ))}
+            <div className="mt-4 flex items-center gap-2" aria-label={copy.language.label}>
+              {(["en", "zh"] as const).map((item) => (
+                <button
+                  key={item}
+                  type="button"
+                  onClick={() => setLanguage(item)}
+                  className={`mono border border-foreground/20 px-4 py-3 text-[10px] uppercase ${
+                    language === item ? "bg-foreground text-background" : "text-muted-foreground"
+                  }`}
+                >
+                  {item === "en" ? copy.language.english : copy.language.chinese}
+                </button>
+              ))}
+            </div>
             <Link
               to="/contact"
               onClick={() => setOpen(false)}
               className="mono mt-4 inline-flex self-start border border-foreground/30 px-4 py-3 text-[10px] uppercase"
             >
-              Start a project
+              {copy.nav.startProject}
             </Link>
           </nav>
         </div>
@@ -113,24 +150,26 @@ export function SiteHeader() {
 }
 
 export function SiteFooter() {
+  const copy = useCopy();
+
   return (
     <footer className="border-t border-border/40 bg-background mt-32">
       <div className="mx-auto max-w-[1600px] px-6 py-16 md:px-10">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-4">
             <Link to="/contact" className="contact-hover-group group block">
-              <p className="chapter-num">Contact</p>
+              <p className="chapter-num">{copy.common.contact}</p>
               <h2 className="display mt-4 text-[clamp(2rem,4vw,3.75rem)] leading-none">
-                Start with a brief.
+                {copy.footer.title}
               </h2>
               <span className="contact-hover-target mono mt-6 inline-flex border-b border-foreground/40 pb-1 text-[10px] uppercase transition-colors group-hover:border-ink-yellow group-hover:text-ink-yellow">
-                Talk to our team
+                {copy.common.talkToTeam}
               </span>
             </Link>
           </div>
 
           <div className="md:col-span-3 md:col-start-7">
-            <p className="chapter-num mb-6">Explore</p>
+            <p className="chapter-num mb-6">{copy.common.explore}</p>
             <ul className="space-y-3">
               {NAV.map((n) => (
                 <li key={n.to}>
@@ -138,7 +177,7 @@ export function SiteFooter() {
                     to={n.to}
                     className="contact-hover-link ink-link text-sm transition-colors hover:text-ink-yellow"
                   >
-                    {n.label}
+                    {copy.nav[n.labelKey]}
                   </Link>
                 </li>
               ))}
@@ -146,18 +185,19 @@ export function SiteFooter() {
           </div>
 
           <div className="md:col-span-3">
-            <p className="chapter-num mb-6">Reach us</p>
+            <p className="chapter-num mb-6">{copy.common.reachUs}</p>
             <address className="not-italic text-sm text-foreground/80 leading-relaxed">
-              Dream Colour Printing
-              <br />
-              Dapeng New District, Shenzhen
-              <br />
-              Guangdong, China
+              {copy.footer.address.map((line) => (
+                <span key={line}>
+                  {line}
+                  <br />
+                </span>
+              ))}
             </address>
           </div>
 
           <div className="md:col-span-2">
-            <p className="chapter-num mb-6">Compliance</p>
+            <p className="chapter-num mb-6">{copy.common.compliance}</p>
             <p className="text-sm leading-relaxed text-foreground/70">
               {CERTIFICATIONS.slice(0, 5).join(" / ")}
             </p>
@@ -166,7 +206,7 @@ export function SiteFooter() {
 
         <div className="mt-16 flex flex-col-reverse gap-4 border-t border-border/40 pt-6 md:flex-row md:items-center md:justify-between">
           <p className="mono text-[10px] uppercase text-muted-foreground">
-            © {new Date().getFullYear()} Dream Colour Printing
+            © {new Date().getFullYear()} {copy.footer.copyright}
           </p>
           <div className="flex gap-2">
             <span className="h-2 w-2 rounded-full" style={{ background: "var(--ink-cyan)" }} />

@@ -1,8 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { z } from "zod";
 
 import { PROCESS_IMAGES } from "../data/dreamContent";
+import { DATA_TRANSLATIONS, translateValue, useCopy, useI18n } from "../lib/i18n";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -25,18 +26,16 @@ export const Route = createFileRoute("/contact")({
   component: ContactPage,
 });
 
-const inquirySchema = z.object({
-  name: z.string().min(2, "Please add your name."),
-  company: z.string().min(2, "Please add your company."),
-  email: z.string().email("Please add a valid email."),
-  market: z.string().min(2, "Please add your market."),
-  productType: z.string().min(2, "Please choose a product type."),
-  quantity: z.string().min(1, "Please add a quantity range."),
-  timeline: z.string().min(2, "Please add a timeline."),
-  message: z.string().min(12, "Please add a little more detail."),
-});
-
-type Inquiry = z.infer<typeof inquirySchema>;
+type Inquiry = {
+  name: string;
+  company: string;
+  email: string;
+  market: string;
+  productType: string;
+  quantity: string;
+  timeline: string;
+  message: string;
+};
 
 const initialForm: Inquiry = {
   name: "",
@@ -61,9 +60,25 @@ const PRODUCT_TYPES = [
 ] as const;
 
 function ContactPage() {
+  const copy = useCopy();
+  const { language } = useI18n();
   const [form, setForm] = useState<Inquiry>(initialForm);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState(false);
+  const inquirySchema = z.object({
+    name: z.string().min(2, copy.contactPage.errors.name),
+    company: z.string().min(2, copy.contactPage.errors.company),
+    email: z.string().email(copy.contactPage.errors.email),
+    market: z.string().min(2, copy.contactPage.errors.market),
+    productType: z.string().min(2, copy.contactPage.errors.productType),
+    quantity: z.string().min(1, copy.contactPage.errors.quantity),
+    timeline: z.string().min(2, copy.contactPage.errors.timeline),
+    message: z.string().min(12, copy.contactPage.errors.message),
+  });
+
+  useEffect(() => {
+    setErrors({});
+  }, [language]);
 
   const update = (key: keyof Inquiry, value: string) => {
     setForm((current) => ({ ...current, [key]: value }));
@@ -95,14 +110,14 @@ function ContactPage() {
       <section className="px-6 pt-36 pb-20 md:px-10 md:pt-52 md:pb-28">
         <div className="mx-auto grid max-w-[1600px] gap-12 md:grid-cols-12">
           <div className="md:col-span-7">
-            <p className="chapter-num">Contact</p>
+            <p className="chapter-num">{copy.contactPage.eyebrow}</p>
             <h1 className="display mt-6 text-[clamp(2.75rem,6.4vw,6.25rem)] leading-none">
-              Send the brief.
+              {copy.contactPage.title}
             </h1>
           </div>
           <div className="md:col-span-4 md:col-start-9 md:self-end">
             <p className="text-base leading-relaxed text-foreground/72">
-              Dapeng New District, Shenzhen, Guangdong, China
+              {copy.contactPage.location}
             </p>
           </div>
         </div>
@@ -113,7 +128,7 @@ function ContactPage() {
           <div className="relative hidden min-h-[780px] overflow-hidden md:block">
             <img
               src={PROCESS_IMAGES.packaging}
-              alt="Dream Colour packaging production"
+              alt={copy.aria.packaging}
               loading="lazy"
               className="absolute inset-0 h-full w-full object-cover"
             />
@@ -122,99 +137,100 @@ function ContactPage() {
           <div className="px-6 py-20 md:px-10 md:py-28">
             {submitted ? (
               <div className="max-w-xl">
-                <p className="chapter-num">Received</p>
+                <p className="chapter-num">{copy.contactPage.received}</p>
                 <h2 className="display mt-5 text-[clamp(2rem,4vw,3.9rem)] leading-none">
-                  Thank you.
+                  {copy.contactPage.thanks}
                 </h2>
-                <p className="mt-8 text-foreground/72">
-                  This local form has recorded the inquiry in the browser console. For production
-                  use, connect the same details to the team workflow.
-                </p>
+                <p className="mt-8 text-foreground/72">{copy.contactPage.receivedBody}</p>
                 <button
                   type="button"
                   onClick={() => setSubmitted(false)}
                   className="mono mt-8 border border-foreground/35 px-5 py-3 text-[10px] uppercase transition-colors hover:bg-foreground hover:text-background"
                 >
-                  Send another
+                  {copy.contactPage.sendAnother}
                 </button>
               </div>
             ) : (
               <form onSubmit={submit} className="max-w-2xl">
-                <p className="chapter-num">Project details</p>
+                <p className="chapter-num">{copy.contactPage.projectDetails}</p>
                 <div className="mt-10 grid gap-8 md:grid-cols-2">
-                  <Field label="Name" error={errors.name}>
+                  <Field label={copy.contactPage.form.name} error={errors.name}>
                     <input
                       value={form.name}
                       onChange={(event) => update("name", event.target.value)}
                       className={inputClass}
-                      placeholder="Your name"
+                      placeholder={copy.contactPage.placeholders.name}
                     />
                   </Field>
-                  <Field label="Company" error={errors.company}>
+                  <Field label={copy.contactPage.form.company} error={errors.company}>
                     <input
                       value={form.company}
                       onChange={(event) => update("company", event.target.value)}
                       className={inputClass}
-                      placeholder="Publisher / studio"
+                      placeholder={copy.contactPage.placeholders.company}
                     />
                   </Field>
-                  <Field label="Email" error={errors.email}>
+                  <Field label={copy.contactPage.form.email} error={errors.email}>
                     <input
                       type="email"
                       value={form.email}
                       onChange={(event) => update("email", event.target.value)}
                       className={inputClass}
-                      placeholder="name@company.com"
+                      placeholder={copy.contactPage.placeholders.email}
                     />
                   </Field>
-                  <Field label="Market" error={errors.market}>
+                  <Field label={copy.contactPage.form.market} error={errors.market}>
                     <input
                       value={form.market}
                       onChange={(event) => update("market", event.target.value)}
                       className={inputClass}
-                      placeholder="US, UK, EU, AU..."
+                      placeholder={copy.contactPage.placeholders.market}
                     />
                   </Field>
-                  <Field label="Product type" error={errors.productType}>
+                  <Field label={copy.contactPage.form.productType} error={errors.productType}>
                     <select
                       value={form.productType}
                       onChange={(event) => update("productType", event.target.value)}
                       className={inputClass}
                     >
                       <option value="" className="bg-background">
-                        Select one
+                        {copy.contactPage.form.selectOne}
                       </option>
                       {PRODUCT_TYPES.map((type) => (
                         <option key={type} value={type} className="bg-background text-foreground">
-                          {type}
+                          {translateValue(language, DATA_TRANSLATIONS.productTypes, type)}
                         </option>
                       ))}
                     </select>
                   </Field>
-                  <Field label="Quantity" error={errors.quantity}>
+                  <Field label={copy.contactPage.form.quantity} error={errors.quantity}>
                     <input
                       value={form.quantity}
                       onChange={(event) => update("quantity", event.target.value)}
                       className={inputClass}
-                      placeholder="Multiple quantities accepted"
+                      placeholder={copy.contactPage.placeholders.quantity}
                     />
                   </Field>
-                  <Field label="Timeline" error={errors.timeline}>
+                  <Field label={copy.contactPage.form.timeline} error={errors.timeline}>
                     <input
                       value={form.timeline}
                       onChange={(event) => update("timeline", event.target.value)}
                       className={inputClass}
-                      placeholder="Sample date / ship date"
+                      placeholder={copy.contactPage.placeholders.timeline}
                     />
                   </Field>
                 </div>
 
-                <Field label="Message" error={errors.message} className="mt-8">
+                <Field
+                  label={copy.contactPage.form.message}
+                  error={errors.message}
+                  className="mt-8"
+                >
                   <textarea
                     value={form.message}
                     onChange={(event) => update("message", event.target.value)}
                     className={`${inputClass} min-h-36 resize-y`}
-                    placeholder="Format, trim size, page count, binding, finishing, packing and delivery location."
+                    placeholder={copy.contactPage.placeholders.message}
                   />
                 </Field>
 
@@ -222,7 +238,7 @@ function ContactPage() {
                   type="submit"
                   className="mono mt-10 border border-foreground/35 px-6 py-4 text-[10px] uppercase transition-colors hover:bg-foreground hover:text-background"
                 >
-                  Submit inquiry
+                  {copy.contactPage.submit}
                 </button>
               </form>
             )}

@@ -1,3 +1,12 @@
+import capAutomationImage from "../assets/cap-automation.jpg";
+import capInkImage from "../assets/cap-ink.jpg";
+import capMachineryImage from "../assets/cap-machinery.jpg";
+import capPaperImage from "../assets/cap-paper.jpg";
+import cultureDinnerImage from "../assets/culture-dinner.jpg";
+import cultureNaptimeImage from "../assets/culture-naptime.jpg";
+import founderAlbertImage from "../assets/founder-albert.jpg";
+import leaderSnowyImage from "../assets/leader-snowy.jpg";
+
 const oldSiteAsset = (fileName: string) => `/old-site/${fileName}`;
 
 const bindingImage = oldSiteAsset("binding.jpg");
@@ -62,6 +71,151 @@ export const COMPANY_FACTS = [
     label: "Average equipment age",
     note: "A modern children-book manufacturing facility for conventional and hand assembly.",
     source: SOURCE_LINKS.pdf,
+  },
+] as const;
+
+export const LEADERSHIP_STORIES = [
+  {
+    id: "albert",
+    name: "Albert Chan",
+    role: "Founder",
+    image: founderAlbertImage,
+    accent: "var(--ink-yellow)",
+    paragraphs: [
+      "Albert Chan built Dream Colour from the ground up, first by taking care of small briefs, then by learning where ordinary print factories usually said no.",
+      "The logo grew from a simple belief: colour should make work feel open, generous and alive. That belief still shapes how the company treats books, machines and people.",
+    ],
+    details: [
+      "Started with practical problem solving, not ceremony.",
+      "Chose complex craft and custom equipment as the difference.",
+      "Set a culture that values patience, warmth and technical curiosity.",
+    ],
+  },
+  {
+    id: "snowy",
+    name: "Snowy Peng",
+    role: "Vice President",
+    image: leaderSnowyImage,
+    accent: "var(--ink-cyan)",
+    paragraphs: [
+      "Snowy Peng is one of the key leaders carrying that culture into the next stage of Dream Colour.",
+      "Her role is visible in the way teams communicate: direct, careful and practical, with enough room for people to speak up before a difficult project reaches production.",
+    ],
+    details: [
+      "Leads alongside Albert across customer, production and team decisions.",
+      "Represents a modern leadership style without turning care into a slogan.",
+      "Keeps the human side of the factory present in daily work.",
+    ],
+  },
+] as const;
+
+export const CULTURE_MOMENTS = [
+  {
+    id: "naptime",
+    title: "A real pause in the middle of the day.",
+    body: "Lunch break is protected time. Rest chairs can fold down into beds, giving people a proper reset before the afternoon shift.",
+    image: cultureNaptimeImage,
+    accent: "var(--ink-magenta)",
+  },
+  {
+    id: "dinner",
+    title: "Dinner, conversation, then back to craft.",
+    body: "Teams share food and talk naturally after work. It is ordinary, but it says a lot about how the company wants people to feel here.",
+    image: cultureDinnerImage,
+    accent: "var(--ink-yellow)",
+  },
+] as const;
+
+export const PEOPLE_GALLERY = [
+  "/people/ChatGPT_Image_2026年6月29日_21_34_08_(1).png",
+  "/people/ChatGPT_Image_2026年6月29日_21_34_08_(2).png",
+  "/people/ChatGPT_Image_2026年6月29日_21_34_09_(3).png",
+  "/people/ChatGPT_Image_2026年6月29日_21_34_11_(4).png",
+  "/people/ChatGPT_Image_2026年6月29日_21_34_12_(5).png",
+  "/people/ChatGPT_Image_2026年6月29日_21_34_12_(6).png",
+  "/people/ChatGPT_Image_2026年6月29日_21_34_12_(7).png",
+  "/people/ChatGPT_Image_2026年6月29日_21_34_13_(8).png",
+  "/people/ChatGPT_Image_2026年6月29日_21_34_13_(9).png",
+  "/people/ChatGPT_Image_2026年6月29日_21_34_14_(10).png",
+] as const;
+
+export const PEOPLE_PROFILE_FIELDS = [
+  "Name",
+  "Position",
+  "Region",
+  "Email",
+  "Short biography",
+  "Interests",
+  "Personal line",
+] as const;
+
+export const PEOPLE_REGIONS = [
+  {
+    id: "us",
+    name: "United States",
+    mapPosition: { left: "23%", top: "44%" },
+    accent: "var(--ink-magenta)",
+    routing: "Sales and CSR routing for US publishing teams.",
+    placeholder: "Verified US team profile pending.",
+  },
+  {
+    id: "europe",
+    name: "Europe",
+    mapPosition: { left: "50%", top: "36%" },
+    accent: "var(--ink-cyan)",
+    routing: "Project routing for UK and continental European publishers.",
+    placeholder: "Verified European team profile pending.",
+  },
+  {
+    id: "australia",
+    name: "Australia",
+    mapPosition: { left: "79%", top: "70%" },
+    accent: "var(--ink-yellow)",
+    routing: "Quote and production routing for Australia and Pacific partners.",
+    placeholder: "Verified Australia team profile pending.",
+  },
+  {
+    id: "china",
+    name: "China",
+    mapPosition: { left: "70%", top: "48%" },
+    accent: "var(--ink-vermilion)",
+    routing: "Factory, engineering and production communication in China.",
+    placeholder: "Verified China team profile pending.",
+  },
+] as const;
+
+export const FACTORY_VISUALS = [
+  {
+    id: "automation",
+    title: "Automation with hands nearby.",
+    body: "Dream Colour is small enough to solve unusual problems directly, and technical enough to use automation where repeatability matters.",
+    image: capAutomationImage,
+    poster: capAutomationImage,
+    videoSrc: null as string | null,
+  },
+  {
+    id: "custom-machinery",
+    title: "Machines adapted around the book.",
+    body: "For formats that standard lines cannot handle cleanly, the team modifies tools, jigs and process steps around the structure.",
+    image: capMachineryImage,
+    poster: capMachineryImage,
+    videoSrc: null as string | null,
+  },
+  {
+    id: "material-detail",
+    title: "Material decisions stay visible.",
+    body: "Paper, ink, glue, board thickness and finishing are reviewed as part of one object, not as separate production chores.",
+    image: capPaperImage,
+    poster: capPaperImage,
+    videoSrc: null as string | null,
+  },
+  {
+    id: "ink-control",
+    title: "Colour is a production discipline.",
+    body: "The visual promise of the brand becomes practical in press checks, surface tests and controlled finishing choices.",
+    image: capInkImage,
+    poster: capInkImage,
+    videoSrc: null as string | null,
   },
 ] as const;
 
@@ -305,6 +459,25 @@ export const SMART_IDEAS = [
   "Organic materials such as flax for tactile grain",
   "Corner binding and fold-out formats",
   "Embossing and spot UV used to mimic fabric, nets and embroidery",
+] as const;
+
+export const FUTURE_FORMATS = [
+  {
+    title: "Interactive game books",
+    body: "Reusable cling stickers, dice, cards, puzzles and activity-led book formats.",
+  },
+  {
+    title: "Glow and scratch effects",
+    body: "Glow paste, scratch-off panels and reveal mechanics for play-led titles.",
+  },
+  {
+    title: "Sound and audio modules",
+    body: "Custom audio formats and module-led products where sound is part of the story.",
+  },
+  {
+    title: "Miniaturisation",
+    body: "Smaller formats, multi-set programs and deluxe small editions with special finishes.",
+  },
 ] as const;
 
 export const PROCESS_IMAGES = {

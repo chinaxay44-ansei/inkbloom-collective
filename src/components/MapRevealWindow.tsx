@@ -1,8 +1,12 @@
+import { useCopy } from "../lib/i18n";
+
 const CONTACT_MAP_SRC = "/contact-map.png";
 
 export function MapRevealWindow() {
+  const copy = useCopy();
+
   return (
-    <section className="map-reveal-window" aria-label="Dream Colour Guangdong map">
+    <section className="map-reveal-window" aria-label={copy.aria.map}>
       <img
         src={CONTACT_MAP_SRC}
         alt=""
@@ -13,7 +17,7 @@ export function MapRevealWindow() {
       <div
         className="map-reveal-image"
         role="img"
-        aria-label="Satellite map near Dream Colour Printing in Dapeng, Shenzhen"
+        aria-label={copy.aria.mapImage}
         style={{ backgroundImage: `url(${CONTACT_MAP_SRC})` }}
       />
     </section>

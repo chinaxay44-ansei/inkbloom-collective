@@ -130,7 +130,7 @@ function colorToCss(color: ReactiveColor) {
 function classifyReactiveElement(element: HTMLElement, index: number) {
   const className = element.className.toString();
   const reactiveRoot = element.closest<HTMLElement>(".fluid-reactive") ?? element;
-  const isPartner = !!element.closest('[aria-label="Dream Colour publishing partners"]');
+  const isPartner = !!element.closest("[data-fluid-partners]");
   const isSelectedWork =
     reactiveRoot.classList.contains("selected-work-card") ||
     reactiveRoot.classList.contains("selected-work-marquee") ||

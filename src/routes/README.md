@@ -9,12 +9,12 @@ route. Do not create `src/pages/`, `src/routes/_app/index.tsx`, or
 | File                 | URL               | Purpose                                                                  |
 | -------------------- | ----------------- | ------------------------------------------------------------------------ |
 | `index.tsx`          | `/`               | Homepage with book-scroll hero, fluid-reactive sections and contact map  |
-| `about.tsx`          | `/about`          | Company facts, factory scale, operating model and partner logo carousel  |
+| `about.tsx`          | `/about`          | Journey page with company story, culture, sustainability and future copy |
 | `capabilities.tsx`   | `/capabilities`   | Product formats, capacity and NPD details                                |
 | `portfolio.tsx`      | `/portfolio`      | Old-site showcase categories and migrated work imagery                   |
 | `people.tsx`         | `/people`         | Regional routing and public contact entry points                         |
-| `sustainability.tsx` | `/sustainability` | Certifications, materials and measured sustainability copy               |
-| `future-markets.tsx` | `/future-markets` | PDF-backed smart ideas and future product formats                        |
+| `sustainability.tsx` | `/sustainability` | Legacy redirect to `/about#sustainability`                               |
+| `future-markets.tsx` | `/future-markets` | Legacy redirect to `/about#future-markets`                               |
 | `contact.tsx`        | `/contact`        | No-fluid brief form UI with address only; no visible phone or email      |
 | `sitemap[.]xml.ts`   | `/sitemap.xml`    | Static sitemap response                                                  |
 | `__root.tsx`         | App shell         | Metadata, fixed navigation, entry loader, fluid overlay and `<Outlet />` |

@@ -1,5 +1,6 @@
 import "@fontsource/inter/400.css";
 import "@fontsource/inter/500.css";
+import "@fontsource-variable/archivo/wdth.css";
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
@@ -24,21 +25,22 @@ import { SiteHeader, SiteFooter } from "../components/SiteChrome";
 import { SiteEntryLoader } from "../components/SiteEntryLoader";
 import { FluidDistortionOverlay } from "../components/FluidDistortionOverlay";
 import { CONTACT } from "../data/dreamContent";
+import { I18nProvider, useCopy } from "../lib/i18n";
 
 function NotFoundComponent() {
+  const copy = useCopy();
+
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <p className="chapter-num">— Error 404</p>
-        <h1 className="display mt-4 text-6xl">Page not found.</h1>
-        <p className="mt-4 text-sm text-muted-foreground">
-          That page has been moved or removed. Return to the main site.
-        </p>
+        <p className="chapter-num">{copy.notFound.eyebrow}</p>
+        <h1 className="display mt-4 text-6xl">{copy.notFound.title}</h1>
+        <p className="mt-4 text-sm text-muted-foreground">{copy.notFound.body}</p>
         <Link
           to="/"
           className="mono mt-8 inline-flex items-center gap-2 border border-foreground/40 px-5 py-3 text-xs uppercase tracking-[0.2em] hover:bg-foreground hover:text-background transition-all"
         >
-          Back to home
+          {copy.notFound.action}
         </Link>
       </div>
     </div>
@@ -46,6 +48,7 @@ function NotFoundComponent() {
 }
 
 function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+  const copy = useCopy();
   console.error(error);
   const router = useRouter();
   useEffect(() => {
@@ -55,8 +58,8 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <p className="chapter-num">— Something went wrong</p>
-        <h1 className="display mt-4 text-4xl">This page did not load.</h1>
+        <p className="chapter-num">{copy.error.eyebrow}</p>
+        <h1 className="display mt-4 text-4xl">{copy.error.title}</h1>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <button
             onClick={() => {
@@ -65,13 +68,13 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
             }}
             className="mono border border-foreground/40 px-5 py-3 text-xs uppercase tracking-[0.2em] hover:bg-foreground hover:text-background transition-all"
           >
-            Try again
+            {copy.error.retry}
           </button>
           <a
             href="/"
             className="mono border border-foreground/20 px-5 py-3 text-xs uppercase tracking-[0.2em] text-muted-foreground hover:text-foreground"
           >
-            Go home
+            {copy.error.home}
           </a>
         </div>
       </div>
@@ -133,7 +136,7 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body className="bg-background text-foreground antialiased">
-        {children}
+        <I18nProvider>{children}</I18nProvider>
         <Scripts />
       </body>
     </html>

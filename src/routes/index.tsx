@@ -13,6 +13,7 @@ import {
   PROCESS_IMAGES,
   SMART_IDEAS,
 } from "../data/dreamContent";
+import { DATA_TRANSLATIONS, translateValue, useCopy, useI18n } from "../lib/i18n";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -40,20 +41,22 @@ export const Route = createFileRoute("/")({
 });
 
 function HomePage() {
+  const copy = useCopy();
+  const { language } = useI18n();
+
   return (
     <>
       <ScrollBookHero />
 
       <section className="border-t border-border/40">
         <div className="mx-auto grid max-w-[1600px] gap-14 px-6 py-28 md:grid-cols-12 md:px-10 md:py-40">
-          <p className="chapter-num md:col-span-2">Manifesto</p>
+          <p className="chapter-num md:col-span-2">{copy.home.manifesto.eyebrow}</p>
           <div className="md:col-span-8 md:col-start-4">
             <p className="fluid-reactive display max-w-4xl text-[clamp(1.95rem,4vw,4.5rem)] leading-none text-foreground">
-              Every success starts with a Dream.
+              {copy.home.manifesto.title}
             </p>
             <p className="mt-8 max-w-2xl text-lg leading-relaxed text-foreground/70">
-              We understand the importance of printing children's books in fostering imagination and
-              creativity.
+              {copy.home.manifesto.body}
             </p>
           </div>
         </div>
@@ -77,9 +80,15 @@ function HomePage() {
                 />
                 <p className="display mt-8 text-4xl md:text-5xl">{fact.value}</p>
                 <p className="mono mt-3 text-[10px] uppercase text-muted-foreground">
-                  {fact.label}
+                  {language === "zh"
+                    ? (DATA_TRANSLATIONS.companyFacts[fact.label]?.label ?? fact.label)
+                    : fact.label}
                 </p>
-                <p className="mt-5 text-sm leading-relaxed text-foreground/65">{fact.note}</p>
+                <p className="mt-5 text-sm leading-relaxed text-foreground/65">
+                  {language === "zh"
+                    ? (DATA_TRANSLATIONS.companyFacts[fact.label]?.note ?? fact.note)
+                    : fact.note}
+                </p>
               </article>
             ))}
           </div>
@@ -89,19 +98,16 @@ function HomePage() {
       <section className="border-t border-border/40">
         <div className="mx-auto grid max-w-[1600px] gap-12 px-6 py-28 md:grid-cols-12 md:px-10 md:py-36">
           <div className="md:col-span-4">
-            <p className="chapter-num">Capabilities</p>
+            <p className="chapter-num">{copy.home.capabilities.eyebrow}</p>
             <h2 className="fluid-reactive display mt-5 max-w-md text-[clamp(2.1rem,4.2vw,4.25rem)] leading-none">
-              First-tier products, built at scale.
+              {copy.home.capabilities.title}
             </h2>
-            <p className="mt-7 max-w-sm text-foreground/70">
-              Dummy making, board book production and complex finishing are the center of the
-              factory.
-            </p>
+            <p className="mt-7 max-w-sm text-foreground/70">{copy.home.capabilities.body}</p>
             <Link
               to="/capabilities"
               className="mono mt-8 inline-flex border-b border-foreground/40 pb-1 text-[10px] uppercase"
             >
-              View capabilities
+              {copy.common.viewCapabilities}
             </Link>
           </div>
 
@@ -110,9 +116,11 @@ function HomePage() {
               {CAPACITY_ROWS.slice(0, 6).map((row) => (
                 <div key={row.product} className="flex items-end justify-between gap-6 bg-card p-6">
                   <div>
-                    <p className="text-sm text-foreground/80">{row.product}</p>
+                    <p className="text-sm text-foreground/80">
+                      {translateValue(language, DATA_TRANSLATIONS.capacityProducts, row.product)}
+                    </p>
                     <p className="mono mt-2 text-[10px] uppercase text-muted-foreground">
-                      {row.unit}
+                      {translateValue(language, DATA_TRANSLATIONS.units, row.unit)}
                     </p>
                   </div>
                   <p className="display text-4xl text-ink-yellow">{row.capacity}</p>
@@ -126,7 +134,7 @@ function HomePage() {
                   key={point}
                   className="border-l border-border/70 pl-4 text-sm text-foreground/70"
                 >
-                  {point}
+                  {translateValue(language, DATA_TRANSLATIONS.npdPoints, point)}
                 </p>
               ))}
             </div>
@@ -138,16 +146,16 @@ function HomePage() {
         <div className="mx-auto max-w-[1600px] px-6 py-24 md:px-10 md:py-32">
           <div className="flex items-end justify-between gap-6">
             <div>
-              <p className="chapter-num">Selected work</p>
+              <p className="chapter-num">{copy.home.work.eyebrow}</p>
               <h2 className="fluid-reactive display mt-5 text-[clamp(2.1rem,4.2vw,4.25rem)] leading-none">
-                Real formats.
+                {copy.home.work.title}
               </h2>
             </div>
             <Link
               to="/portfolio"
               className="mono hidden border-b border-foreground/40 pb-1 text-[10px] uppercase md:inline-flex"
             >
-              All work
+              {copy.common.allWork}
             </Link>
           </div>
 
@@ -158,9 +166,9 @@ function HomePage() {
       <section className="border-t border-border/40">
         <div className="grid md:grid-cols-2">
           <div className="px-6 py-24 md:px-10 md:py-32">
-            <p className="chapter-num">Materials</p>
+            <p className="chapter-num">{copy.home.materials.eyebrow}</p>
             <h2 className="fluid-reactive display mt-5 max-w-lg text-[clamp(2rem,3.8vw,3.75rem)] leading-none">
-              Practical alternatives, not decoration.
+              {copy.home.materials.title}
             </h2>
             <div className="mt-10 space-y-4">
               {SMART_IDEAS.slice(0, 4).map((idea) => (
@@ -168,7 +176,7 @@ function HomePage() {
                   key={idea}
                   className="max-w-xl border-l border-border/70 pl-4 text-sm leading-relaxed text-foreground/70"
                 >
-                  {idea}
+                  {translateValue(language, DATA_TRANSLATIONS.smartIdeas, idea)}
                 </p>
               ))}
             </div>
@@ -177,13 +185,13 @@ function HomePage() {
           <div className="relative min-h-[520px] overflow-hidden border-t border-border/40 md:border-l md:border-t-0">
             <img
               src={PROCESS_IMAGES.finishing}
-              alt="Surface finishing samples"
+              alt={copy.aria.finishing}
               loading="lazy"
               className="absolute inset-0 h-full w-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-background via-background/35 to-transparent" />
             <div className="absolute bottom-0 left-0 right-0 p-6 md:p-10">
-              <p className="chapter-num">Certifications</p>
+              <p className="chapter-num">{copy.common.certifications}</p>
               <p className="mt-4 max-w-2xl text-sm leading-relaxed text-foreground/80">
                 {CERTIFICATIONS.slice(0, 7).join(" / ")}
               </p>
@@ -195,9 +203,9 @@ function HomePage() {
       <section className="border-t border-border/40">
         <div className="mx-auto grid max-w-[1600px] gap-12 px-6 py-24 md:grid-cols-12 md:px-10 md:py-32">
           <div className="md:col-span-5">
-            <p className="chapter-num">Partners</p>
+            <p className="chapter-num">{copy.common.partners}</p>
             <h2 className="fluid-reactive display mt-5 text-[clamp(2rem,3.8vw,3.75rem)] leading-none">
-              Built for demanding publishing teams.
+              {copy.home.partners.title}
             </h2>
           </div>
           <PartnerLogoCarousel className="md:col-span-6 md:col-start-7" />
@@ -209,20 +217,20 @@ function HomePage() {
       <section className="border-t border-border/40 bg-card">
         <div className="mx-auto grid max-w-[1600px] gap-10 px-6 py-24 md:grid-cols-12 md:px-10 md:py-32">
           <div className="md:col-span-7">
-            <p className="chapter-num">Contact</p>
+            <p className="chapter-num">{copy.common.contact}</p>
             <h2 className="fluid-reactive display mt-5 text-[clamp(2.1rem,4.2vw,4.25rem)] leading-none">
-              Send the brief. We will route it to the right team.
+              {copy.home.contact.title}
             </h2>
           </div>
           <div className="md:col-span-4 md:col-start-9">
             <p className="text-sm leading-relaxed text-muted-foreground">
-              Dapeng New District, Shenzhen, Guangdong, China
+              {copy.home.contact.location}
             </p>
             <Link
               to="/contact"
               className="contact-hover-link mono mt-8 inline-flex border-b border-foreground/40 pb-1 text-[10px] uppercase transition-colors hover:border-ink-yellow hover:text-ink-yellow"
             >
-              Start a project
+              {copy.common.startProject}
             </Link>
           </div>
         </div>

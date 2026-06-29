@@ -6,6 +6,7 @@ import {
   SITE_ENTRY_LOADER_SESSION_KEY,
   SITE_ENTRY_LOADER_VIDEO_SRC,
 } from "../lib/siteEntryLoader";
+import { useCopy } from "../lib/i18n";
 
 type SiteEntryLoaderProps = {
   onExitComplete: () => void;
@@ -13,6 +14,7 @@ type SiteEntryLoaderProps = {
 };
 
 export function SiteEntryLoader({ onExitComplete, onRevealContent }: SiteEntryLoaderProps) {
+  const copy = useCopy();
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const exitStartedRef = useRef(false);
   const autoplayAudioBlockedRef = useRef(false);
@@ -115,7 +117,7 @@ export function SiteEntryLoader({ onExitComplete, onRevealContent }: SiteEntryLo
         exiting ? "-translate-y-full opacity-0" : "translate-y-0 opacity-100"
       }`}
       role="status"
-      aria-label="Loading Dream Colour"
+      aria-label={copy.loader.aria}
       aria-live="polite"
     >
       <video

@@ -8,6 +8,7 @@ import {
   frameIndexFromScrollProgress,
   snapBookFlipFrame,
 } from "../lib/bookFlipFrames";
+import { useCopy, useI18n } from "../lib/i18n";
 
 const INERTIA_PROJECTION_MS = 220;
 const INERTIA_DECAY_MS = 520;
@@ -79,6 +80,8 @@ function findNearestLoadedFrame(
 }
 
 export function ScrollBookHero() {
+  const copy = useCopy();
+  const { language } = useI18n();
   const sectionRef = useRef<HTMLElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const loadedFramesRef = useRef(new Map<number, HTMLImageElement>());
@@ -366,26 +369,30 @@ export function ScrollBookHero() {
         <div className="relative z-10 mx-auto flex h-full max-w-[1600px] flex-col px-6 pb-14 pt-32 md:px-12 md:pb-18 md:pt-40">
           <div className="mt-auto max-w-4xl">
             <p className="mono text-[11px] uppercase tracking-[0.28em] text-foreground/62">
-              Dream Colour Printing · Guangdong
+              {copy.hero.eyebrow}
             </p>
-            <h1 className="fluid-reactive display mt-5 max-w-[12ch] text-[clamp(2.9rem,7.2vw,7rem)] leading-[0.88] text-foreground">
-              Books engineered to unfold.
+            <h1
+              className={`fluid-reactive display mt-5 text-[clamp(2.9rem,7.2vw,7rem)] leading-[0.88] text-foreground ${
+                language === "zh" ? "max-w-[9em]" : "max-w-[12ch]"
+              }`}
+            >
+              {copy.hero.title}
             </h1>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-foreground/76 md:text-lg">
-              Custom printing, paper engineering, and finishing for ambitious publishers.
+              {copy.hero.body}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 to="/contact"
                 className="mono inline-flex items-center gap-3 bg-foreground px-6 py-4 text-[11px] uppercase tracking-[0.25em] text-background transition-colors hover:bg-ink-yellow"
               >
-                Start a project <span aria-hidden>→</span>
+                {copy.hero.start} <span aria-hidden>→</span>
               </Link>
               <Link
                 to="/portfolio"
                 className="mono inline-flex items-center gap-3 border border-foreground/45 bg-black/20 px-6 py-4 text-[11px] uppercase tracking-[0.25em] text-foreground backdrop-blur-sm transition-colors hover:border-foreground"
               >
-                View the work
+                {copy.hero.work}
               </Link>
             </div>
           </div>

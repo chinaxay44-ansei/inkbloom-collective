@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 
 import { PARTNER_LOGOS } from "../data/dreamContent";
+import { useCopy } from "../lib/i18n";
 
 const VISIBLE_PARTNER_SLOTS = 6;
 const PARTNER_ROTATION_MS = 2600;
@@ -10,6 +11,7 @@ type PartnerLogoCarouselProps = {
 };
 
 export function PartnerLogoCarousel({ className = "" }: PartnerLogoCarouselProps) {
+  const copy = useCopy();
   const [page, setPage] = useState(0);
   const pageCount = Math.ceil(PARTNER_LOGOS.length / VISIBLE_PARTNER_SLOTS);
 
@@ -34,7 +36,8 @@ export function PartnerLogoCarousel({ className = "" }: PartnerLogoCarouselProps
   return (
     <div
       className={`fluid-reactive grid gap-px bg-border/40 sm:grid-cols-3 ${className}`}
-      aria-label="Dream Colour publishing partners"
+      data-fluid-partners
+      aria-label={copy.aria.partners}
     >
       {visiblePartners.map((partner, slot) => (
         <div
