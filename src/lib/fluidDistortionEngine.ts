@@ -3,7 +3,7 @@
  *
  * The simulation structure follows the public MIT-licensed WebGL fluid
  * simulation work by Pavel Dobryakov, adapted into a site-specific overlay
- * with window-level pointer input and CMYK display shading.
+ * with window-level pointer input and a solid white display pass.
  *
  * Copyright (c) 2017 Pavel Dobryakov
  * MIT License: https://github.com/PavelDoGreat/WebGL-Fluid-Simulation
@@ -41,9 +41,12 @@ type TextureFormat = {
 };
 
 type PendingSplat = {
+  cap: boolean;
   deltaX: number;
   deltaY: number;
+  dye: boolean;
   intensity: number;
+  radiusScale: number;
   x: number;
   y: number;
 };
@@ -83,7 +86,9 @@ declare global {
 
 export type FluidDistortionOptions = {
   densityDissipation?: number;
+  dyeErosion?: number;
   dyeResolution?: number;
+  dyeVelocityScale?: number;
   maxDevicePixelRatio?: number;
   pressure?: number;
   pressureIterations?: number;
@@ -100,9 +105,18 @@ export type FluidDistortionController = {
   pause: () => void;
   resize: () => void;
   resume: () => void;
+  push: (x: number, y: number, deltaX: number, deltaY: number, intensity?: number) => void;
   setExclusionZones: (zones: FluidExclusionZone[]) => void;
   setReactiveZones: (zones: FluidReactiveZone[]) => void;
-  splat: (x: number, y: number, deltaX: number, deltaY: number, intensity?: number) => void;
+  splat: (
+    x: number,
+    y: number,
+    deltaX: number,
+    deltaY: number,
+    intensity?: number,
+    radiusScale?: number,
+    cap?: boolean,
+  ) => void;
 };
 
 const BASE_VERTEX_SHADER = `
@@ -159,6 +173,26 @@ void main () {
 }
 `;
 
+const DYE_SPLAT_SHADER = `
+precision highp float;
+precision highp sampler2D;
+
+varying vec2 vUv;
+uniform sampler2D uTarget;
+uniform float aspectRatio;
+uniform vec3 color;
+uniform vec2 point;
+uniform float radius;
+
+void main () {
+  vec2 p = vUv - point.xy;
+  p.x *= aspectRatio;
+  vec3 splat = exp(-dot(p, p) / max(radius, 0.000001)) * color;
+  vec3 base = texture2D(uTarget, vUv).xyz;
+  gl_FragColor = vec4(min(base + splat, vec3(0.72)), 1.0);
+}
+`;
+
 const ADVECTION_SHADER = `
 precision highp float;
 precision highp sampler2D;
@@ -170,6 +204,8 @@ uniform vec2 velocityTexelSize;
 uniform vec2 sourceTexelSize;
 uniform float dt;
 uniform float dissipation;
+uniform float erosion;
+uniform float velocityScale;
 
 vec4 bilerp (sampler2D sam, vec2 uv, vec2 tsize) {
   vec2 st = uv / tsize - 0.5;
@@ -185,11 +221,13 @@ vec4 bilerp (sampler2D sam, vec2 uv, vec2 tsize) {
 }
 
 void main () {
-  vec2 velocity = bilerp(uVelocity, vUv, velocityTexelSize).xy;
+  vec2 velocity = bilerp(uVelocity, vUv, velocityTexelSize).xy * velocityScale;
   vec2 coord = vUv - dt * velocity * velocityTexelSize;
   vec4 result = bilerp(uSource, coord, sourceTexelSize);
   float decay = 1.0 + dissipation * dt;
-  gl_FragColor = result / decay;
+  result = result / decay;
+  result.rgb = max(result.rgb - erosion * dt, vec3(0.0));
+  gl_FragColor = result;
 }
 `;
 
@@ -356,41 +394,33 @@ void main () {
     discard;
   }
 
-  vec3 center = texture2D(uTexture, vUv).rgb;
-  vec3 smoothCenter = center * 0.42;
-  smoothCenter += texture2D(uTexture, vUv + vec2(dyeTexelSize.x * 1.8, 0.0)).rgb * 0.145;
-  smoothCenter += texture2D(uTexture, vUv - vec2(dyeTexelSize.x * 1.8, 0.0)).rgb * 0.145;
-  smoothCenter += texture2D(uTexture, vUv + vec2(0.0, dyeTexelSize.y * 1.8)).rgb * 0.145;
-  smoothCenter += texture2D(uTexture, vUv - vec2(0.0, dyeTexelSize.y * 1.8)).rgb * 0.145;
-  center = mix(center, smoothCenter, 0.72);
+  vec3 sampleCenter = texture2D(uTexture, vUv).rgb;
+  float density = max(max(sampleCenter.r, sampleCenter.g), sampleCenter.b);
+  float neighborDensity = density;
+  neighborDensity = max(neighborDensity, max(max(
+    texture2D(uTexture, vUv + vec2(dyeTexelSize.x, 0.0)).r,
+    texture2D(uTexture, vUv - vec2(dyeTexelSize.x, 0.0)).r
+  ), max(
+    texture2D(uTexture, vUv + vec2(0.0, dyeTexelSize.y)).r,
+    texture2D(uTexture, vUv - vec2(0.0, dyeTexelSize.y)).r
+  )) * 0.92);
 
-  vec3 cyan = texture2D(uTexture, vUv + vec2(dyeTexelSize.x * 2.0, -dyeTexelSize.y)).rgb;
-  vec3 magenta = texture2D(uTexture, vUv + vec2(-dyeTexelSize.x * 1.5, dyeTexelSize.y * 1.2)).rgb;
-  vec3 yellow = texture2D(uTexture, vUv + vec2(dyeTexelSize.x * 0.6, dyeTexelSize.y * 2.2)).rgb;
+  float liquid = smoothstep(0.09, 0.125, neighborDensity);
+  float core = smoothstep(0.19, 0.3, density);
+  float presence = max(liquid, core);
 
-  float density = max(max(center.r, center.g), center.b);
-  float body = smoothstep(0.024, 0.46, density);
-  float softEdge = smoothstep(0.012, 0.22, density) * (1.0 - smoothstep(0.38, 0.82, density));
-
-  vec3 color = vec3(1.0);
-  float colorEnergy = max(max(cyan.g + cyan.b, magenta.r + magenta.b), yellow.r + yellow.g);
-  float alpha = clamp(body * 1.15 + softEdge * 0.24 + colorEnergy * 0.015, 0.0, 1.0);
-
-  if (alpha < 0.006) {
+  if (presence < 0.48) {
     discard;
   }
 
-  gl_FragColor = vec4(color, alpha);
+  float alpha = smoothstep(0.5, 0.72, presence);
+  gl_FragColor = vec4(vec3(1.0), alpha);
 }
 `;
 
 const MAX_EXCLUSION_ZONES = 64;
 const MAX_REACTIVE_ZONES = 32;
 const FULLSCREEN_TRIANGLES = new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]);
-const WHITE: FluidColor = [1.0, 1.0, 1.0];
-const CYAN: FluidColor = [0.0, 0.82, 1.0];
-const MAGENTA: FluidColor = [1.0, 0.0, 0.56];
-const YELLOW: FluidColor = [1.0, 0.86, 0.0];
 const DEBUG_ENABLED = import.meta.env.DEV;
 
 function clamp(value: number, min: number, max: number) {
@@ -625,6 +655,9 @@ class FluidDistortion implements FluidDistortionController {
   private displayProgram: ProgramInfo;
   private divergence: FramebufferObject | null = null;
   private dye: DoubleFramebufferObject | null = null;
+  private dyeErosion: number;
+  private dyeSplatProgram: ProgramInfo;
+  private dyeVelocityScale: number;
   private dyeResolution: number;
   private exclusionZoneUniforms = new Float32Array(MAX_EXCLUSION_ZONES * 4);
   private exclusionZones: FluidExclusionZone[] = [];
@@ -668,6 +701,8 @@ class FluidDistortion implements FluidDistortionController {
     this.maxDevicePixelRatio = options.maxDevicePixelRatio ?? 1.35;
     this.simResolution = options.simResolution ?? 128;
     this.dyeResolution = Math.round((options.dyeResolution ?? 720) * (options.qualityScale ?? 1));
+    this.dyeErosion = options.dyeErosion ?? 0;
+    this.dyeVelocityScale = options.dyeVelocityScale ?? 1;
     this.densityDissipation = options.densityDissipation ?? 1.35;
     this.velocityDissipation = options.velocityDissipation ?? 0.22;
     this.pressureStrength = options.pressure ?? 0.8;
@@ -696,6 +731,13 @@ class FluidDistortion implements FluidDistortionController {
       "point",
       "radius",
     ]);
+    this.dyeSplatProgram = createProgram(gl, DYE_SPLAT_SHADER, [
+      "uTarget",
+      "aspectRatio",
+      "color",
+      "point",
+      "radius",
+    ]);
     this.advectionProgram = createProgram(gl, ADVECTION_SHADER, [
       "uVelocity",
       "uSource",
@@ -703,6 +745,8 @@ class FluidDistortion implements FluidDistortionController {
       "sourceTexelSize",
       "dt",
       "dissipation",
+      "erosion",
+      "velocityScale",
     ]);
     this.divergenceProgram = createProgram(gl, DIVERGENCE_SHADER, ["uVelocity"]);
     this.curlProgram = createProgram(gl, CURL_SHADER, ["uVelocity"]);
@@ -741,6 +785,7 @@ class FluidDistortion implements FluidDistortionController {
     for (const program of [
       this.clearProgram,
       this.splatProgram,
+      this.dyeSplatProgram,
       this.advectionProgram,
       this.divergenceProgram,
       this.curlProgram,
@@ -808,13 +853,41 @@ class FluidDistortion implements FluidDistortionController {
     updateDebugState({ exclusionZoneCount: this.exclusionZones.length });
   }
 
-  splat(x: number, y: number, deltaX: number, deltaY: number, intensity = 1) {
+  splat(
+    x: number,
+    y: number,
+    deltaX: number,
+    deltaY: number,
+    intensity = 1,
+    radiusScale = 1,
+    cap = true,
+  ) {
+    this.enqueueSplat(x, y, deltaX, deltaY, intensity, true, radiusScale, cap);
+  }
+
+  push(x: number, y: number, deltaX: number, deltaY: number, intensity = 1) {
+    this.enqueueSplat(x, y, deltaX, deltaY, intensity, false, 1, false);
+  }
+
+  private enqueueSplat(
+    x: number,
+    y: number,
+    deltaX: number,
+    deltaY: number,
+    intensity: number,
+    dye: boolean,
+    radiusScale: number,
+    cap: boolean,
+  ) {
     if (this.destroyed || this.isPointExcluded(x, y)) return;
 
     this.pendingSplats.push({
+      cap,
       deltaX,
       deltaY,
-      intensity: clamp(intensity, 0.12, 1.75),
+      dye,
+      intensity: clamp(intensity, 0.02, 1.75),
+      radiusScale: clamp(radiusScale, 0.12, 1.6),
       x,
       y,
     });
@@ -824,7 +897,7 @@ class FluidDistortion implements FluidDistortionController {
     }
 
     updateDebugState({
-      lastIntensity: clamp(intensity, 0.12, 1.75),
+      lastIntensity: clamp(intensity, 0.02, 1.75),
       lastSplatAt: window.performance.now(),
       pendingSplats: this.pendingSplats.length,
       splatCount: (window.__dreamFluidDebug?.splatCount ?? 0) + 1,
@@ -953,39 +1026,35 @@ class FluidDistortion implements FluidDistortionController {
     const directionX = length > 0 ? splat.deltaX / length : 0;
     const directionY = length > 0 ? -splat.deltaY / length : 0;
     const normalizedSpeed = clamp(splat.intensity, 0, 0.9);
-    const force = this.splatForce * (0.36 + normalizedSpeed * 0.42);
+    const force = this.splatForce * (0.34 + normalizedSpeed * 0.5);
     const velocityX = (splat.deltaX / Math.max(1, rect.width)) * force;
     const velocityY = (-splat.deltaY / Math.max(1, rect.height)) * force;
-    const radius = this.correctRadius(
-      (this.splatRadius * (0.58 + splat.intensity * 0.28 + normalizedSpeed * 0.08)) / 100,
-    );
-    const perpendicularX = length > 0 ? -directionY : 0;
-    const perpendicularY = length > 0 ? directionX : 0;
-    const shift = 0.002 + normalizedSpeed * 0.0035;
+    const radius =
+      this.correctRadius(
+        (this.splatRadius * (0.46 + splat.intensity * 0.42 + normalizedSpeed * 0.12)) / 100,
+      ) * splat.radiusScale;
+    const density = 0.4 + normalizedSpeed * 0.24;
+    const fluidColor: FluidColor = [density, density, density];
+    const capDensity = 0.48 + normalizedSpeed * 0.22;
+    const capColor: FluidColor = [capDensity, capDensity, capDensity];
 
-    this.applySplat(this.velocity, texcoordX, texcoordY, [velocityX, velocityY, 0], radius * 0.92);
-    this.applySplat(this.dye, texcoordX, texcoordY, WHITE, radius * 1.08);
-    this.applySplat(
-      this.dye,
-      texcoordX + perpendicularX * shift,
-      texcoordY + perpendicularY * shift,
-      CYAN,
-      radius * 0.62,
-    );
-    this.applySplat(
-      this.dye,
-      texcoordX - perpendicularX * shift * 0.82,
-      texcoordY - perpendicularY * shift * 0.82,
-      MAGENTA,
-      radius * 0.58,
-    );
-    this.applySplat(
-      this.dye,
-      texcoordX + directionX * shift * 1.4,
-      texcoordY + directionY * shift * 1.4,
-      YELLOW,
-      radius * 0.52,
-    );
+    const velocityRadius = splat.dye ? radius * 0.72 : radius * 2.35;
+    this.applySplat(this.velocity, texcoordX, texcoordY, [velocityX, velocityY, 0], velocityRadius);
+
+    if (!splat.dye) return;
+
+    this.applySplat(this.dye, texcoordX, texcoordY, fluidColor, radius * 1.16, true);
+
+    if (splat.cap && length > 0) {
+      this.applySplat(
+        this.dye,
+        texcoordX + directionX * radius * 6,
+        texcoordY + directionY * radius * 6,
+        capColor,
+        radius * 0.72,
+        true,
+      );
+    }
   }
 
   private applySplat(
@@ -994,15 +1063,17 @@ class FluidDistortion implements FluidDistortionController {
     y: number,
     color: FluidColor,
     radius: number,
+    clampDye = false,
   ) {
     const gl = this.gl;
+    const program = clampDye ? this.dyeSplatProgram : this.splatProgram;
 
-    this.bindProgram(this.splatProgram, target.read.texelSizeX, target.read.texelSizeY);
-    gl.uniform1i(this.splatProgram.uniforms.uTarget, this.bindTexture(target.read.texture, 0));
-    gl.uniform1f(this.splatProgram.uniforms.aspectRatio, this.canvasWidth / this.canvasHeight);
-    gl.uniform2f(this.splatProgram.uniforms.point, clamp(x, 0, 1), clamp(y, 0, 1));
-    gl.uniform3f(this.splatProgram.uniforms.color, color[0], color[1], color[2]);
-    gl.uniform1f(this.splatProgram.uniforms.radius, Math.max(0.00012, radius));
+    this.bindProgram(program, target.read.texelSizeX, target.read.texelSizeY);
+    gl.uniform1i(program.uniforms.uTarget, this.bindTexture(target.read.texture, 0));
+    gl.uniform1f(program.uniforms.aspectRatio, this.canvasWidth / this.canvasHeight);
+    gl.uniform2f(program.uniforms.point, clamp(x, 0, 1), clamp(y, 0, 1));
+    gl.uniform3f(program.uniforms.color, color[0], color[1], color[2]);
+    gl.uniform1f(program.uniforms.radius, Math.max(0.000035, radius));
     this.blit(target.write);
     target.swap();
   }
@@ -1122,6 +1193,8 @@ class FluidDistortion implements FluidDistortionController {
     );
     gl.uniform1f(this.advectionProgram.uniforms.dt, deltaTime);
     gl.uniform1f(this.advectionProgram.uniforms.dissipation, this.velocityDissipation);
+    gl.uniform1f(this.advectionProgram.uniforms.erosion, 0);
+    gl.uniform1f(this.advectionProgram.uniforms.velocityScale, 1);
     this.blit(this.velocity.write);
     this.velocity.swap();
 
@@ -1146,6 +1219,8 @@ class FluidDistortion implements FluidDistortionController {
     );
     gl.uniform1f(this.advectionProgram.uniforms.dt, deltaTime);
     gl.uniform1f(this.advectionProgram.uniforms.dissipation, this.densityDissipation);
+    gl.uniform1f(this.advectionProgram.uniforms.erosion, this.dyeErosion);
+    gl.uniform1f(this.advectionProgram.uniforms.velocityScale, this.dyeVelocityScale);
     this.blit(this.dye.write);
     this.dye.swap();
   }

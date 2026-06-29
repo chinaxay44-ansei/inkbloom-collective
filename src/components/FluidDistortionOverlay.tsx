@@ -43,6 +43,16 @@ const FLUID_EXCLUSION_PADDING = 8;
 const TEXT_MASK_VISIBLE_MS = 2600;
 const TEXT_LAYER_SYNC_MS = 120;
 const MASK_REFRESH_MS = 32;
+const MOTION_PUSH_FORCE_SCALE = 1.28;
+const MOTION_PUSH_MID_FORCE_SCALE = 0.58;
+const MOTION_PUSH_MIN_DISTANCE = 2;
+const INERTIA_IDLE_DELAY_MS = 18;
+const INERTIA_MAX_DURATION_MS = 540;
+const INERTIA_MIN_SPEED = 0.12;
+const INERTIA_DECAY = 0.9;
+const INERTIA_FORCE_SCALE = 1.02;
+const INERTIA_DYE_SCALE = 0.24;
+const INERTIA_MAX_STEP_DISTANCE = 28;
 const FLUID_EXCLUSION_SELECTOR = [
   "a[href]",
   "button",
@@ -390,16 +400,18 @@ export function FluidDistortionOverlay() {
     }
 
     const controller = createFluidDistortion(canvas, {
-      densityDissipation: 5.2,
+      densityDissipation: 2.55,
+      dyeErosion: 0.15,
       dyeResolution: 720,
+      dyeVelocityScale: 0.13,
       maxDevicePixelRatio: 1.3,
-      pressure: 0.8,
-      pressureIterations: 20,
-      simResolution: 128,
-      splatForce: 2600,
-      splatRadius: 0.1,
-      velocityDissipation: 0.55,
-      vorticity: 1.5,
+      pressure: 0.86,
+      pressureIterations: 26,
+      simResolution: 176,
+      splatForce: 4100,
+      splatRadius: 0.078,
+      velocityDissipation: 1.02,
+      vorticity: 0.18,
     });
 
     if (!controller) return;
@@ -416,6 +428,14 @@ export function FluidDistortionOverlay() {
     let lastTextMaskSplatAt = 0;
     let reactiveFrame = 0;
     let textMaskFrame = 0;
+    let inertiaFrame = 0;
+    let inertiaX = previousX;
+    let inertiaY = previousY;
+    let inertiaVelocityX = 0;
+    let inertiaVelocityY = 0;
+    let inertiaIntensity = 0;
+    let inertiaStartedAt = 0;
+    let inertiaLastAt = 0;
     let textMaskHasContent = false;
     let fluidExclusionZones = collectFluidExclusionZones();
     let reactiveTextTargets = collectReactiveTextTargets();
@@ -470,8 +490,109 @@ export function FluidDistortionOverlay() {
       textMaskFrame = window.requestAnimationFrame(renderTextMask);
     };
 
+    const cancelInertia = () => {
+      if (inertiaFrame) {
+        window.cancelAnimationFrame(inertiaFrame);
+        inertiaFrame = 0;
+      }
+    };
+
+    const isExcludedPoint = (x: number, y: number) =>
+      isPointInFluidExclusionZone(x, y, fluidExclusionZones, window.innerWidth, window.innerHeight);
+
+    const runInertia = (frameTime: number) => {
+      const idleTime = frameTime - lastPointerMoveTime;
+
+      if (idleTime < INERTIA_IDLE_DELAY_MS) {
+        inertiaFrame = window.requestAnimationFrame(runInertia);
+        return;
+      }
+
+      if (inertiaStartedAt === 0) {
+        inertiaStartedAt = frameTime;
+        inertiaLastAt = frameTime;
+      }
+
+      const age = frameTime - inertiaStartedAt;
+      if (age > INERTIA_MAX_DURATION_MS) {
+        inertiaFrame = 0;
+        return;
+      }
+
+      const elapsed = Math.max(8, frameTime - inertiaLastAt);
+      inertiaLastAt = frameTime;
+
+      const speed = Math.hypot(inertiaVelocityX, inertiaVelocityY);
+      if (speed < INERTIA_MIN_SPEED || inertiaIntensity < 0.08) {
+        inertiaFrame = 0;
+        return;
+      }
+
+      const travelScale = Math.min(1, INERTIA_MAX_STEP_DISTANCE / Math.max(1, speed * elapsed));
+      const deltaX = inertiaVelocityX * elapsed * travelScale;
+      const deltaY = inertiaVelocityY * elapsed * travelScale;
+      const nextX = inertiaX + deltaX;
+      const nextY = inertiaY + deltaY;
+
+      if (isExcludedPoint(nextX, nextY)) {
+        inertiaFrame = 0;
+        return;
+      }
+
+      controller.push(
+        nextX,
+        nextY,
+        deltaX * INERTIA_FORCE_SCALE,
+        deltaY * INERTIA_FORCE_SCALE,
+        inertiaIntensity,
+      );
+      controller.splat(
+        nextX,
+        nextY,
+        deltaX * INERTIA_DYE_SCALE,
+        deltaY * INERTIA_DYE_SCALE,
+        inertiaIntensity * 0.46,
+      );
+      lastTextMaskSplatAt = window.performance.now();
+
+      inertiaX = nextX;
+      inertiaY = nextY;
+      inertiaVelocityX *= INERTIA_DECAY;
+      inertiaVelocityY *= INERTIA_DECAY;
+      inertiaIntensity *= INERTIA_DECAY;
+      inertiaFrame = window.requestAnimationFrame(runInertia);
+    };
+
+    const scheduleInertia = (
+      x: number,
+      y: number,
+      velocityX: number,
+      velocityY: number,
+      intensity: number,
+    ) => {
+      const speed = Math.hypot(velocityX, velocityY);
+
+      if (speed < INERTIA_MIN_SPEED) {
+        cancelInertia();
+        return;
+      }
+
+      inertiaX = x;
+      inertiaY = y;
+      inertiaVelocityX = velocityX;
+      inertiaVelocityY = velocityY;
+      inertiaIntensity = Math.min(0.68, Math.max(0.12, intensity * 0.76));
+      inertiaStartedAt = 0;
+      inertiaLastAt = 0;
+
+      if (!inertiaFrame) {
+        inertiaFrame = window.requestAnimationFrame(runInertia);
+      }
+    };
+
     const feedPointer = (clientX: number, clientY: number, timeStamp: number) => {
       const now = timeStamp || window.performance.now();
+      lastPointerMoveTime = window.performance.now();
 
       if (window.performance.now() - lastCloneSync > TEXT_LAYER_SYNC_MS) {
         syncReactiveTargets();
@@ -486,6 +607,7 @@ export function FluidDistortionOverlay() {
           window.innerHeight,
         )
       ) {
+        cancelInertia();
         previousX = clientX;
         previousY = clientY;
         previousTime = now;
@@ -509,8 +631,8 @@ export function FluidDistortionOverlay() {
 
       const elapsed = Math.max(8, now - previousTime);
       const speed = distance / elapsed;
-      const intensity = Math.min(0.78, Math.max(0.08, speed / 2.25));
-      const steps = Math.min(12, Math.max(1, Math.ceil(distance / 14)));
+      const intensity = Math.min(0.88, Math.max(0.18, speed / 1.65));
+      const steps = Math.min(22, Math.max(1, Math.ceil(distance / 6)));
       let didSplat = false;
 
       for (let step = 1; step <= steps; step += 1) {
@@ -530,11 +652,55 @@ export function FluidDistortionOverlay() {
           continue;
         }
 
-        controller.splat(x, y, deltaX / steps, deltaY / steps, intensity);
+        const taper = progress * progress * progress;
+        const trailIntensity = Math.max(0.018, intensity * (0.045 + taper * 0.28));
+        const trailRadiusScale = 0.025 + taper * 0.72;
+
+        controller.splat(
+          x,
+          y,
+          deltaX / steps,
+          deltaY / steps,
+          trailIntensity,
+          trailRadiusScale,
+          false,
+        );
         didSplat = true;
       }
 
       if (didSplat) {
+        if (distance >= MOTION_PUSH_MIN_DISTANCE) {
+          const pushIntensity = Math.min(1, Math.max(0.2, intensity * 0.95 + 0.08));
+          const midX = previousX + deltaX * 0.55;
+          const midY = previousY + deltaY * 0.55;
+
+          controller.push(
+            midX,
+            midY,
+            deltaX * MOTION_PUSH_MID_FORCE_SCALE,
+            deltaY * MOTION_PUSH_MID_FORCE_SCALE,
+            pushIntensity * 0.78,
+          );
+          controller.push(
+            clientX,
+            clientY,
+            deltaX * MOTION_PUSH_FORCE_SCALE,
+            deltaY * MOTION_PUSH_FORCE_SCALE,
+            pushIntensity,
+          );
+        }
+
+        const headIntensity = Math.min(0.82, intensity + 0.08);
+        controller.splat(
+          clientX,
+          clientY,
+          deltaX * 0.18,
+          deltaY * 0.18,
+          headIntensity,
+          1.02,
+          false,
+        );
+        scheduleInertia(clientX, clientY, deltaX / elapsed, deltaY / elapsed, intensity);
         lastTextMaskSplatAt = window.performance.now();
       }
 
@@ -598,11 +764,10 @@ export function FluidDistortionOverlay() {
     if (new URLSearchParams(window.location.search).get("fluidQA") === "1") {
       qaTimers.push(
         window.setTimeout(() => {
-          const points = Array.from({ length: 28 }, (_, index) => {
-            const progress = index / 27;
+          const points = Array.from({ length: 32 }, (_, index) => {
+            const progress = index / 31;
             const x = window.innerWidth * (0.12 + progress * 0.72);
-            const y =
-              window.innerHeight * (0.46 + Math.sin(progress * Math.PI * 1.35 - 0.55) * 0.16);
+            const y = window.innerHeight * (0.52 + Math.sin(progress * Math.PI) * 0.035);
             return [x, y];
           });
 
@@ -611,8 +776,7 @@ export function FluidDistortionOverlay() {
             const [x, y] = points[index];
             qaTimers.push(
               window.setTimeout(() => {
-                controller.splat(x, y, x - previousX, y - previousY, 0.58);
-                lastTextMaskSplatAt = window.performance.now();
+                feedPointer(x, y, window.performance.now() + index * 16);
               }, index * 22),
             );
           }
@@ -640,6 +804,7 @@ export function FluidDistortionOverlay() {
       if (textMaskFrame) {
         window.cancelAnimationFrame(textMaskFrame);
       }
+      cancelInertia();
       qaTimers.forEach((timer) => window.clearTimeout(timer));
       controller.destroy();
       controllerRef.current = null;
