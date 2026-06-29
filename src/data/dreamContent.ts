@@ -28,14 +28,14 @@ const workTouchfeel = oldSiteAsset("work-touchfeel.png");
 const workWheelBooks = oldSiteAsset("work-wheel-books.png");
 
 export const SOURCE_LINKS = {
-  home: "http://www.dcprinthk.com/",
-  about: "http://www.dcprinthk.com/about/",
-  services: "http://www.dcprinthk.com/services/",
-  showcase: "http://www.dcprinthk.com/showcase/",
-  showcaseUpdated: "http://www.dcprinthk.com/showcase-updated/",
-  sustainability: "http://www.dcprinthk.com/sustainability/",
-  materials: "http://www.dcprinthk.com/materials-surface-finishing/",
-  contact: "http://www.dcprinthk.com/contact/",
+  home: "https://www.dcprinthk.com/",
+  about: "https://www.dcprinthk.com/about/",
+  services: "https://www.dcprinthk.com/services/",
+  showcase: "https://www.dcprinthk.com/showcase/",
+  showcaseUpdated: "https://www.dcprinthk.com/showcase-updated/",
+  sustainability: "https://www.dcprinthk.com/sustainability/",
+  materials: "https://www.dcprinthk.com/materials-surface-finishing/",
+  contact: "https://www.dcprinthk.com/contact/",
   pdf: "E:/LiuLanQi/DC__Leiturinha-2026_-_3.17.pdf",
 } as const;
 
@@ -139,16 +139,6 @@ export const PEOPLE_GALLERY = [
   "/people/ChatGPT_Image_2026年6月29日_21_34_14_(10).png",
 ] as const;
 
-export const PEOPLE_PROFILE_FIELDS = [
-  "Name",
-  "Position",
-  "Region",
-  "Email",
-  "Short biography",
-  "Interests",
-  "Personal line",
-] as const;
-
 export const PEOPLE_REGIONS = [
   {
     id: "us",
@@ -156,7 +146,15 @@ export const PEOPLE_REGIONS = [
     mapPosition: { left: "23%", top: "44%" },
     accent: "var(--ink-magenta)",
     routing: "Sales and CSR routing for US publishing teams.",
-    placeholder: "Verified US team profile pending.",
+    focus:
+      "Schedules, retail requirements, safety testing, carton packing and repeat seasonal programs.",
+    handoff:
+      "Briefs are reviewed for format, quantity and compliance needs before sample and costing questions move to production.",
+    briefTips: [
+      "Target retail or school channel",
+      "Quantity breaks and delivery window",
+      "Testing, labeling and packing requirements",
+    ],
   },
   {
     id: "europe",
@@ -164,7 +162,15 @@ export const PEOPLE_REGIONS = [
     mapPosition: { left: "50%", top: "36%" },
     accent: "var(--ink-cyan)",
     routing: "Project routing for UK and continental European publishers.",
-    placeholder: "Verified European team profile pending.",
+    focus:
+      "Board books, novelty structures, paper substitution, certification documents and multi-language editions.",
+    handoff:
+      "Publishing, material and documentation questions are grouped early so costing can reflect the full title requirement.",
+    briefTips: [
+      "Language versions and shared components",
+      "Paper, board and finishing preferences",
+      "Certification or audit documents needed",
+    ],
   },
   {
     id: "australia",
@@ -172,7 +178,15 @@ export const PEOPLE_REGIONS = [
     mapPosition: { left: "79%", top: "70%" },
     accent: "var(--ink-yellow)",
     routing: "Quote and production routing for Australia and Pacific partners.",
-    placeholder: "Verified Australia team profile pending.",
+    focus:
+      "Freight-aware schedules, compact formats, special finishes and clear sample approval milestones.",
+    handoff:
+      "Project notes are organized around sampling, shipping route, packing plan and final delivery timing.",
+    briefTips: [
+      "Required sample date",
+      "Port or delivery destination",
+      "Packing format and carton limits",
+    ],
   },
   {
     id: "china",
@@ -180,7 +194,15 @@ export const PEOPLE_REGIONS = [
     mapPosition: { left: "70%", top: "48%" },
     accent: "var(--ink-vermilion)",
     routing: "Factory, engineering and production communication in China.",
-    placeholder: "Verified China team profile pending.",
+    focus:
+      "Paper engineering, dummy making, tooling, production planning, press checks and final assembly.",
+    handoff:
+      "Once the brief is clear, factory teams align structure, materials, equipment path and quality control checkpoints.",
+    briefTips: [
+      "Trim size, page count and binding",
+      "Special components or mechanisms",
+      "Finishing, packing and QC concerns",
+    ],
   },
 ] as const;
 
@@ -364,66 +386,77 @@ export const SELECTED_WORK = [
   {
     title: "Normal books with die-cuts",
     category: "Picture Books",
+    description: "Picture-book production with die-cut pages and controlled finishing.",
     image: workNormalDieCuts,
-    source: "http://www.dcprinthk.com/project/normal-books-with-die-cuts/",
+    source: "https://www.dcprinthk.com/project/normal-books-with-die-cuts/",
   },
   {
     title: "Novelty books",
     category: "Board Books",
+    description: "Engineered board-book structures for interactive children's formats.",
     image: workNoveltyBooks,
-    source: "http://www.dcprinthk.com/project/novelty-books/",
+    source: "https://www.dcprinthk.com/project/novelty-books/",
   },
   {
     title: "Pop-up books",
     category: "Board Books",
+    description: "Hand-assembled pop-up spreads with structure-led production review.",
     image: workPopUp,
-    source: "http://www.dcprinthk.com/project/pop-up-books/",
+    source: "https://www.dcprinthk.com/project/pop-up-books/",
   },
   {
     title: "Slider books",
     category: "Board Books",
+    description: "Moving paper mechanisms built around smooth repeatable interaction.",
     image: workSliderBooks,
-    source: "http://www.dcprinthk.com/project/slider-books/",
+    source: "https://www.dcprinthk.com/project/slider-books/",
   },
   {
     title: "Sound module books",
     category: "Board Books",
+    description: "Board-book formats prepared for sound modules and component assembly.",
     image: workSoundModule,
-    source: "http://www.dcprinthk.com/project/sound-module-books/",
+    source: "https://www.dcprinthk.com/project/sound-module-books/",
   },
   {
     title: "Tabbed books",
     category: "Board Books",
+    description: "Tabbed board books requiring accurate cutting, binding and durability checks.",
     image: workTabbedBooks,
-    source: "http://www.dcprinthk.com/project/tabbed-books/",
+    source: "https://www.dcprinthk.com/project/tabbed-books/",
   },
   {
     title: "Touch&feel books",
     category: "Board Books",
+    description: "Tactile material applications reviewed with safety and bonding in mind.",
     image: workTouchfeel,
-    source: "http://www.dcprinthk.com/project/touchfeel-books/",
+    source: "https://www.dcprinthk.com/project/touchfeel-books/",
   },
   {
     title: "Wheel books",
     category: "Board Books",
+    description: "Rotating paper components aligned for clean movement and assembly.",
     image: workWheelBooks,
-    source: "http://www.dcprinthk.com/project/wheel-books/",
+    source: "https://www.dcprinthk.com/project/wheel-books/",
   },
   {
     title: "Boxset",
     category: "Boxsets",
+    description: "Book-plus packaging formats with coordinated print and packing review.",
     image: workBoxset,
-    source: "http://www.dcprinthk.com/project/boxset/",
+    source: "https://www.dcprinthk.com/project/boxset/",
   },
   {
     title: "Sound Modules",
     category: "Components",
+    description: "Component-led projects where audio hardware becomes part of the product plan.",
     image: workSoundModules,
-    source: "http://www.dcprinthk.com/project/sound-modules/",
+    source: "https://www.dcprinthk.com/project/sound-modules/",
   },
 ] satisfies Array<{
   title: string;
   category: Exclude<WorkCategory, "All">;
+  description: string;
   image: string;
   source: string;
 }>;

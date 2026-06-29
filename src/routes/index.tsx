@@ -5,6 +5,7 @@ import { MapRevealWindow } from "../components/MapRevealWindow";
 import { SelectedWorkCarousel } from "../components/SelectedWorkCarousel";
 import { ScrollBookHero } from "../components/ScrollBookHero";
 import { bookFlipFrameUrl } from "../lib/bookFlipFrames";
+import { absoluteUrl } from "../lib/seo";
 import {
   CAPACITY_ROWS,
   CERTIFICATIONS,
@@ -22,18 +23,18 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Dream Colour Printing manufactures children's books, board books, novelty formats, packaging and complex finishing for international publishing partners.",
+          "Dream Colour Printing manufactures children's books, novelty formats, paper engineering, special finishing and packaging for international publishing teams.",
       },
       { property: "og:title", content: "Dream Colour Printing" },
       {
         property: "og:description",
         content:
-          "Books engineered to unfold. Children's book printing, paper engineering and finishing in Guangdong.",
+          "Children's book manufacturing, paper engineering, special binding and finishing in Guangdong.",
       },
-      { property: "og:url", content: "/" },
+      { property: "og:url", content: absoluteUrl("/") },
     ],
     links: [
-      { rel: "canonical", href: "/" },
+      { rel: "canonical", href: absoluteUrl("/") },
       { rel: "preload", as: "image", href: bookFlipFrameUrl(0) },
     ],
   }),

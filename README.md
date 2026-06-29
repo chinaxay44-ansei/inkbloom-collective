@@ -6,6 +6,18 @@ minimal editorial layout for company facts, capabilities, work, sustainability
 and contact content. Non-excluded editorial pages also use a lightweight WebGL
 fluid layer for white liquid motion and CMYK text reactions.
 
+## Current Frontend Scope
+
+- `/contact` is a frontend-only project brief draft flow. It validates the
+  inquiry, shows a reusable summary, supports copy/edit/start-another actions
+  and does not send email, write a database row or call a form service.
+- `/portfolio` keeps migrated old-site imagery as source material, but public
+  cards route to `/contact?format=...` instead of opening legacy HTTP pages.
+- `/people` presents leadership, culture and regional handoff guidance without
+  placeholder personal profiles, public private contacts or pending labels.
+- `/sustainability` and `/future-markets` are legacy redirects into `/about`,
+  not standalone public pages.
+
 ## Stack
 
 - React 19
@@ -54,7 +66,7 @@ node src/lib/fluidExclusionZones.test.ts
 Targeted lint for the currently maintained site files:
 
 ```powershell
-npx eslint src/data/dreamContent.ts src/components/SiteChrome.tsx src/components/InkIntro.tsx src/components/ScrollBookHero.tsx src/components/FluidDistortionOverlay.tsx src/components/PartnerLogoCarousel.tsx src/components/SelectedWorkCarousel.tsx src/components/MapRevealWindow.tsx src/routes/__root.tsx src/routes/index.tsx src/routes/about.tsx src/routes/capabilities.tsx src/routes/portfolio.tsx src/routes/people.tsx src/routes/sustainability.tsx src/routes/future-markets.tsx src/routes/contact.tsx
+npx eslint src/data/dreamContent.ts src/components/SiteChrome.tsx src/components/InkIntro.tsx src/components/ScrollBookHero.tsx src/components/FluidDistortionOverlay.tsx src/components/PartnerLogoCarousel.tsx src/components/SelectedWorkCarousel.tsx src/components/MapRevealWindow.tsx src/lib/seo.ts src/routes/__root.tsx src/routes/index.tsx src/routes/about.tsx src/routes/capabilities.tsx src/routes/portfolio.tsx src/routes/people.tsx src/routes/sustainability.tsx src/routes/future-markets.tsx src/routes/contact.tsx src/routes/sitemap[.]xml.ts
 ```
 
 Full `npm run lint` currently reports existing CRLF/Prettier errors in many
@@ -94,6 +106,20 @@ Source priorities:
 
 Do not reintroduce unverified people, region-specific personal emails, visible
 phone/email blocks or `.example` placeholder contact details.
+
+## SEO Configuration
+
+Canonical URLs, Open Graph URLs, JSON-LD URLs and sitemap `<loc>` values are
+generated through `src/lib/seo.ts`.
+
+Set the production origin with:
+
+```text
+VITE_SITE_URL=https://www.dreamcolourprint.com
+```
+
+When `VITE_SITE_URL` is missing, local sitemap requests use the current request
+origin and page metadata falls back to `https://www.dreamcolourprint.com`.
 
 ## Assets
 
@@ -137,9 +163,12 @@ Current public pages:
 - `/capabilities`
 - `/portfolio`
 - `/people`
-- `/sustainability`
-- `/future-markets`
 - `/contact`
+
+Legacy redirects kept for old links:
+
+- `/sustainability` -> `/about#sustainability`
+- `/future-markets` -> `/about#future-markets`
 
 The global shell, SEO metadata, fixed navigation and entry loader mounting live
 in `src/routes/__root.tsx`. The header and footer live in

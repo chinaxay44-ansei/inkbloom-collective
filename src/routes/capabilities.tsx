@@ -9,6 +9,7 @@ import {
   PROCESS_IMAGES,
 } from "../data/dreamContent";
 import { DATA_TRANSLATIONS, translateValue, useCopy, useI18n } from "../lib/i18n";
+import { absoluteUrl } from "../lib/seo";
 
 export const Route = createFileRoute("/capabilities")({
   head: () => ({
@@ -17,16 +18,17 @@ export const Route = createFileRoute("/capabilities")({
       {
         name: "description",
         content:
-          "Board books, novelty books, automation, adapted machinery, binding, printing, samples, finishing and packaging at Dream Colour Printing.",
+          "Board books, novelty formats, samples, printing, binding, paper engineering, finishing and packaging at Dream Colour Printing.",
       },
       { property: "og:title", content: "Capabilities — Dream Colour Printing" },
       {
         property: "og:description",
-        content: "Production scope, monthly capacity, NPD speed and recent equipment investment.",
+        content:
+          "Production scope, monthly capacity, NPD speed, adapted equipment and special finishing capability.",
       },
-      { property: "og:url", content: "/capabilities" },
+      { property: "og:url", content: absoluteUrl("/capabilities") },
     ],
-    links: [{ rel: "canonical", href: "/capabilities" }],
+    links: [{ rel: "canonical", href: absoluteUrl("/capabilities") }],
   }),
   component: CapabilitiesPage,
 });

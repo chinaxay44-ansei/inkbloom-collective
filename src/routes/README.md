@@ -11,12 +11,12 @@ route. Do not create `src/pages/`, `src/routes/_app/index.tsx`, or
 | `index.tsx`          | `/`               | Homepage with book-scroll hero, fluid-reactive sections and contact map  |
 | `about.tsx`          | `/about`          | Journey page with company story, culture, sustainability and future copy |
 | `capabilities.tsx`   | `/capabilities`   | Product formats, capacity and NPD details                                |
-| `portfolio.tsx`      | `/portfolio`      | Old-site showcase categories and migrated work imagery                   |
-| `people.tsx`         | `/people`         | Regional routing and public contact entry points                         |
+| `portfolio.tsx`      | `/portfolio`      | Showcase categories, work imagery and brief-ready format references      |
+| `people.tsx`         | `/people`         | Leadership, culture and regional handoff information                     |
 | `sustainability.tsx` | `/sustainability` | Legacy redirect to `/about#sustainability`                               |
 | `future-markets.tsx` | `/future-markets` | Legacy redirect to `/about#future-markets`                               |
-| `contact.tsx`        | `/contact`        | No-fluid brief form UI with address only; no visible phone or email      |
-| `sitemap[.]xml.ts`   | `/sitemap.xml`    | Static sitemap response                                                  |
+| `contact.tsx`        | `/contact`        | No-fluid brief draft UI with address only; no visible phone or email     |
+| `sitemap[.]xml.ts`   | `/sitemap.xml`    | Sitemap response with absolute URLs                                      |
 | `__root.tsx`         | App shell         | Metadata, fixed navigation, entry loader, fluid overlay and `<Outlet />` |
 
 ## Conventions

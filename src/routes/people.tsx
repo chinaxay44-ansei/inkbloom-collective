@@ -4,10 +4,10 @@ import {
   CULTURE_MOMENTS,
   LEADERSHIP_STORIES,
   PEOPLE_GALLERY,
-  PEOPLE_PROFILE_FIELDS,
   PEOPLE_REGIONS,
 } from "../data/dreamContent";
 import { DATA_TRANSLATIONS, useCopy, useI18n } from "../lib/i18n";
+import { absoluteUrl } from "../lib/seo";
 
 export const Route = createFileRoute("/people")({
   head: () => ({
@@ -16,17 +16,17 @@ export const Route = createFileRoute("/people")({
       {
         name: "description",
         content:
-          "Meet the human side of Dream Colour Printing through leadership, daily culture, regional routing, team atmosphere and profile-ready people cards.",
+          "Meet Dream Colour Printing's leadership, factory culture, team atmosphere and regional handoff model for publishing projects.",
       },
       { property: "og:title", content: "People — Dream Colour Printing" },
       {
         property: "og:description",
         content:
-          "Leadership, daily culture and regional routing without publishing unverified personal contacts.",
+          "Leadership, daily culture, team atmosphere and practical regional handoff for publishing partners.",
       },
-      { property: "og:url", content: "/people" },
+      { property: "og:url", content: absoluteUrl("/people") },
     ],
-    links: [{ rel: "canonical", href: "/people" }],
+    links: [{ rel: "canonical", href: absoluteUrl("/people") }],
   }),
   component: PeoplePage,
 });
@@ -238,35 +238,48 @@ function PeoplePage() {
                   language === "zh" ? DATA_TRANSLATIONS.peopleRegions[region.id] : null;
                 const name = translated?.name ?? region.name;
                 const routing = translated?.routing ?? region.routing;
-                const placeholder = translated?.placeholder ?? region.placeholder;
+                const focus = translated?.focus ?? region.focus;
+                const handoff = translated?.handoff ?? region.handoff;
+                const briefTips = translated?.briefTips ?? region.briefTips;
 
                 return (
                   <article key={region.id} className="bg-background p-7">
                     <span className="block h-1 w-10" style={{ backgroundColor: region.accent }} />
-                    <div className="mt-7 grid gap-8 md:grid-cols-[0.8fr_1.2fr]">
+                    <div className="mt-7 grid gap-8 md:grid-cols-[0.9fr_1.1fr]">
                       <div>
                         <h3 className="display text-3xl leading-tight">{name}</h3>
                         <p className="mt-5 text-sm leading-relaxed text-foreground/68">{routing}</p>
-                        <p className="mono mt-6 text-[10px] uppercase text-muted-foreground">
-                          {copy.people.statusLabel}
-                        </p>
-                        <p className="mt-2 text-sm text-foreground/80">
-                          {language === "zh" ? placeholder : copy.people.statusPending}
-                        </p>
                       </div>
-                      <div className="grid gap-2 sm:grid-cols-2">
-                        {PEOPLE_PROFILE_FIELDS.map((field) => (
-                          <div key={field} className="border-t border-border/50 pt-3">
-                            <p className="mono text-[10px] uppercase text-muted-foreground">
-                              {language === "zh"
-                                ? (DATA_TRANSLATIONS.peopleProfileFields[field] ?? field)
-                                : field}
-                            </p>
-                            <p className="mt-2 text-sm text-foreground/62">
-                              {copy.people.statusPending}
-                            </p>
-                          </div>
-                        ))}
+                      <div className="grid gap-5">
+                        <div className="border-t border-border/50 pt-4">
+                          <p className="mono text-[10px] uppercase text-muted-foreground">
+                            {copy.people.focusLabel}
+                          </p>
+                          <p className="mt-2 text-sm leading-relaxed text-foreground/72">{focus}</p>
+                        </div>
+                        <div className="border-t border-border/50 pt-4">
+                          <p className="mono text-[10px] uppercase text-muted-foreground">
+                            {copy.people.handoffLabel}
+                          </p>
+                          <p className="mt-2 text-sm leading-relaxed text-foreground/72">
+                            {handoff}
+                          </p>
+                        </div>
+                        <div className="border-t border-border/50 pt-4">
+                          <p className="mono text-[10px] uppercase text-muted-foreground">
+                            {copy.people.briefTipsLabel}
+                          </p>
+                          <ul className="mt-3 grid gap-2">
+                            {briefTips.map((tip) => (
+                              <li
+                                key={tip}
+                                className="border-l border-border/70 pl-4 text-sm text-foreground/68"
+                              >
+                                {tip}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
                       </div>
                     </div>
                   </article>

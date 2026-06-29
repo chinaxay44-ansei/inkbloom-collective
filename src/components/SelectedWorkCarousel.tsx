@@ -16,6 +16,13 @@ export function SelectedWorkCarousel() {
       <div className="selected-work-track flex w-max">
         {loopedWork.map((work, index) => {
           const duplicated = index >= SELECTED_WORK.length;
+          const title = translateValue(language, DATA_TRANSLATIONS.workTitles, work.title);
+          const description =
+            language === "zh"
+              ? ((DATA_TRANSLATIONS.workDescriptions as Partial<Record<string, string>>)[
+                  work.title
+                ] ?? work.description)
+              : work.description;
 
           return (
             <Link
@@ -27,17 +34,17 @@ export function SelectedWorkCarousel() {
             >
               <img
                 src={work.image}
-                alt={translateValue(language, DATA_TRANSLATIONS.workTitles, work.title)}
-                loading={index < 5 ? "eager" : "lazy"}
+                alt={title}
+                loading={index < 2 ? "eager" : "lazy"}
+                decoding="async"
                 className="aspect-[4/5] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
               />
               <div className="border-t border-border/40 p-5">
                 <p className="mono text-[10px] uppercase text-muted-foreground">
                   {translateValue(language, DATA_TRANSLATIONS.workCategories, work.category)}
                 </p>
-                <p className="mt-2 text-lg text-foreground">
-                  {translateValue(language, DATA_TRANSLATIONS.workTitles, work.title)}
-                </p>
+                <p className="mt-2 text-lg text-foreground">{title}</p>
+                <p className="mt-3 text-sm leading-relaxed text-foreground/58">{description}</p>
               </div>
             </Link>
           );

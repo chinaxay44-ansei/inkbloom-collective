@@ -9,6 +9,7 @@ import {
   SMART_IDEAS,
 } from "../data/dreamContent";
 import { DATA_TRANSLATIONS, translateValue, useCopy, useI18n } from "../lib/i18n";
+import { absoluteUrl } from "../lib/seo";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -17,17 +18,17 @@ export const Route = createFileRoute("/about")({
       {
         name: "description",
         content:
-          "The Dream Colour Printing journey: founder story, culture, factory focus, sustainability and future book formats.",
+          "Dream Colour Printing's journey, factory culture, certified production, material thinking and future paper-led book formats.",
       },
       { property: "og:title", content: "Journey — Dream Colour Printing" },
       {
         property: "og:description",
         content:
-          "A human factory story across leadership, culture, children-book manufacturing, sustainability and future formats.",
+          "A human factory story across leadership, culture, children's book manufacturing, sustainability and future formats.",
       },
-      { property: "og:url", content: "/about" },
+      { property: "og:url", content: absoluteUrl("/about") },
     ],
-    links: [{ rel: "canonical", href: "/about" }],
+    links: [{ rel: "canonical", href: absoluteUrl("/about") }],
   }),
   component: AboutPage,
 });

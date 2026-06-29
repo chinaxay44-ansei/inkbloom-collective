@@ -8,6 +8,7 @@ import {
   type WorkCategory,
 } from "../data/dreamContent";
 import { DATA_TRANSLATIONS, translateValue, useCopy, useI18n, type Language } from "../lib/i18n";
+import { absoluteUrl } from "../lib/seo";
 
 type WorkItem = (typeof SELECTED_WORK)[number];
 
@@ -48,17 +49,17 @@ export const Route = createFileRoute("/portfolio")({
       {
         name: "description",
         content:
-          "A restrained selection from Dream Colour Printing's public showcase: board books, boxsets, components and picture books.",
+          "Selected Dream Colour Printing formats across board books, novelty books, components, boxsets, picture books and paper-led production ideas.",
       },
       { property: "og:title", content: "Work — Dream Colour Printing" },
       {
         property: "og:description",
         content:
-          "Public showcase formats and selected production images from Dream Colour Printing.",
+          "Selected production formats and brief-ready references from Dream Colour Printing.",
       },
-      { property: "og:url", content: "/portfolio" },
+      { property: "og:url", content: absoluteUrl("/portfolio") },
     ],
-    links: [{ rel: "canonical", href: "/portfolio" }],
+    links: [{ rel: "canonical", href: absoluteUrl("/portfolio") }],
   }),
   component: PortfolioPage,
 });
@@ -145,6 +146,12 @@ function PortfolioPage() {
 
 function PortfolioWorkCard({ work, language }: { work: WorkItem; language: Language }) {
   const [hoverTone, setHoverTone] = useState<WorkHoverTone>(WORK_HOVER_TONES[0]);
+  const title = translateValue(language, DATA_TRANSLATIONS.workTitles, work.title);
+  const description =
+    language === "zh"
+      ? ((DATA_TRANSLATIONS.workDescriptions as Partial<Record<string, string>>)[work.title] ??
+        work.description)
+      : work.description;
 
   const style = {
     "--work-hover-bg": hoverTone.background,
@@ -154,9 +161,7 @@ function PortfolioWorkCard({ work, language }: { work: WorkItem; language: Langu
 
   return (
     <a
-      href={work.source}
-      target="_blank"
-      rel="noreferrer"
+      href={`/contact?format=${encodeURIComponent(work.title)}`}
       style={style}
       onMouseEnter={() => setHoverTone((current) => getRandomWorkTone(current))}
       className="group block overflow-hidden bg-background transition-colors duration-300 hover:bg-[var(--work-hover-bg)]"
@@ -164,8 +169,9 @@ function PortfolioWorkCard({ work, language }: { work: WorkItem; language: Langu
       <div className="flex aspect-[5/4] items-center justify-center bg-card/70 p-4 transition-colors duration-300 group-hover:bg-[var(--work-hover-bg)] md:p-5">
         <img
           src={work.image}
-          alt={translateValue(language, DATA_TRANSLATIONS.workTitles, work.title)}
+          alt={title}
           loading="lazy"
+          decoding="async"
           className="h-full w-full object-contain transition-transform duration-700 group-hover:scale-[1.04]"
         />
       </div>
@@ -173,9 +179,13 @@ function PortfolioWorkCard({ work, language }: { work: WorkItem; language: Langu
         <p className="mono text-[10px] uppercase text-muted-foreground transition-colors duration-300 group-hover:text-[var(--work-hover-muted)]">
           {translateValue(language, DATA_TRANSLATIONS.workCategories, work.category)}
         </p>
-        <h2 className="mt-2 text-xl leading-tight">
-          {translateValue(language, DATA_TRANSLATIONS.workTitles, work.title)}
-        </h2>
+        <h2 className="mt-2 text-xl leading-tight">{title}</h2>
+        <p className="mt-4 text-sm leading-relaxed text-foreground/62 transition-colors duration-300 group-hover:text-[var(--work-hover-muted)]">
+          {description}
+        </p>
+        <span className="mono mt-5 inline-flex border-b border-current pb-1 text-[10px] uppercase">
+          {language === "zh" ? "用于简报" : "Use in brief"}
+        </span>
       </div>
     </a>
   );

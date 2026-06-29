@@ -26,6 +26,7 @@ import { SiteEntryLoader } from "../components/SiteEntryLoader";
 import { FluidDistortionOverlay } from "../components/FluidDistortionOverlay";
 import { CONTACT } from "../data/dreamContent";
 import { I18nProvider, useCopy } from "../lib/i18n";
+import { absoluteUrl } from "../lib/seo";
 
 function NotFoundComponent() {
   const copy = useCopy();
@@ -107,7 +108,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "@context": "https://schema.org",
           "@type": "Organization",
           name: "Dream Colour Printing",
-          url: "/",
+          url: absoluteUrl("/"),
           description:
             "Custom book manufacturing for children's books, board books, novelty formats, packaging and complex finishing.",
           address: {
@@ -117,8 +118,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
             addressRegion: "Guangdong",
             addressCountry: "CN",
           },
-          email: `mailto:${CONTACT.mailto}`,
-          telephone: CONTACT.phone,
         }),
       },
     ],

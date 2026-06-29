@@ -303,10 +303,39 @@ function applyCloneTextColor(element: HTMLElement, color: ReactiveColor) {
   for (const item of elements) {
     item.removeAttribute("id");
     item.setAttribute("aria-hidden", "true");
+    item.setAttribute("tabindex", "-1");
     item.style.setProperty("color", colorCss, "important");
     item.style.setProperty("-webkit-text-fill-color", colorCss, "important");
     item.style.setProperty("text-decoration-color", colorCss, "important");
     item.style.setProperty("caret-color", "transparent", "important");
+  }
+}
+
+function disableCloneInteractions(element: HTMLElement) {
+  const controls = [
+    element,
+    ...Array.from(
+      element.querySelectorAll<HTMLElement>(
+        "a, button, input, select, textarea, summary, [role='button'], [role='link'], [tabindex]",
+      ),
+    ),
+  ];
+
+  for (const control of controls) {
+    control.removeAttribute("href");
+    control.removeAttribute("target");
+    control.removeAttribute("rel");
+    control.removeAttribute("role");
+    control.setAttribute("tabindex", "-1");
+
+    if (
+      control instanceof HTMLButtonElement ||
+      control instanceof HTMLInputElement ||
+      control instanceof HTMLSelectElement ||
+      control instanceof HTMLTextAreaElement
+    ) {
+      control.disabled = true;
+    }
   }
 }
 
@@ -316,6 +345,8 @@ function createTextClone(target: ReactiveTextTarget) {
   const clone = target.element.cloneNode(true) as HTMLElement;
 
   wrapper.className = "fluid-text-mask-clone";
+  wrapper.setAttribute("aria-hidden", "true");
+  wrapper.setAttribute("inert", "");
   wrapper.style.left = `${rect.left}px`;
   wrapper.style.top = `${rect.top}px`;
   wrapper.style.width = `${rect.width}px`;
@@ -328,6 +359,7 @@ function createTextClone(target: ReactiveTextTarget) {
   clone.removeAttribute("target");
   clone.removeAttribute("rel");
   clone.setAttribute("aria-hidden", "true");
+  clone.setAttribute("tabindex", "-1");
   clone.style.setProperty("margin", "0", "important");
   clone.style.setProperty("max-width", "none", "important");
   clone.style.setProperty("width", `${rect.width}px`, "important");
@@ -337,6 +369,7 @@ function createTextClone(target: ReactiveTextTarget) {
   clone.style.setProperty("transition", "none", "important");
 
   applyCloneTextColor(clone, target.color);
+  disableCloneInteractions(clone);
   wrapper.appendChild(clone);
 
   return wrapper;
