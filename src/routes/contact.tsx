@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
 import { z } from "zod";
 
-import { PROCESS_IMAGES } from "../data/dreamContent";
+import { PAPER_MATERIAL_SAMPLE_IMAGE } from "../data/dreamContent";
 import { DATA_TRANSLATIONS, translateValue, useCopy, useI18n } from "../lib/i18n";
 import { absoluteUrl } from "../lib/seo";
 
@@ -217,8 +217,8 @@ function ContactPage() {
         <div className="grid md:grid-cols-2">
           <div className="relative hidden min-h-[780px] overflow-hidden md:block">
             <img
-              src={PROCESS_IMAGES.packaging}
-              alt={copy.aria.packaging}
+              src={PAPER_MATERIAL_SAMPLE_IMAGE}
+              alt={copy.aria.paperMaterials}
               loading="lazy"
               className="absolute inset-0 h-full w-full object-cover"
             />

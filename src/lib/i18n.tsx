@@ -252,6 +252,7 @@ export const COPY = {
       printing: "Dream Colour printing equipment",
       samples: "Dream Colour samples and mock-ups",
       finishing: "Finishing and material reference samples",
+      paperMaterials: "Paper material and finishing sample fan",
     },
   },
   zh: {
@@ -479,6 +480,7 @@ export const COPY = {
       printing: "Dream Colour 印刷设备",
       samples: "Dream Colour 样品与 mock-up",
       finishing: "后道工艺和材料参考样品",
+      paperMaterials: "纸张材料和后道工艺样张扇面",
     },
   },
 } as const;

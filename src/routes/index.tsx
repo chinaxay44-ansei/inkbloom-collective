@@ -11,6 +11,7 @@ import {
   CERTIFICATIONS,
   COMPANY_FACTS,
   NPD_POINTS,
+  PAPER_MATERIAL_SAMPLE_IMAGE,
   PROCESS_IMAGES,
   SMART_IDEAS,
 } from "../data/dreamContent";
@@ -185,8 +186,8 @@ function HomePage() {
 
           <div className="relative min-h-[520px] overflow-hidden border-t border-border/40 md:border-l md:border-t-0">
             <img
-              src={PROCESS_IMAGES.finishing}
-              alt={copy.aria.finishing}
+              src={PAPER_MATERIAL_SAMPLE_IMAGE}
+              alt={copy.aria.paperMaterials}
               loading="lazy"
               className="absolute inset-0 h-full w-full object-cover"
             />

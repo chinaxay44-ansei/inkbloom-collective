@@ -9,6 +9,8 @@ import leaderSnowyImage from "../assets/leader-snowy.jpg";
 
 const oldSiteAsset = (fileName: string) => `/old-site/${fileName}`;
 
+export const PAPER_MATERIAL_SAMPLE_IMAGE = "/paper-material-samples.png";
+
 const bindingImage = oldSiteAsset("binding.jpg");
 const boardBooksImage = oldSiteAsset("board-books.jpg");
 const finishingImage = oldSiteAsset("finishing.jpg");
