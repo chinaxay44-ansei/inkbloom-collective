@@ -446,6 +446,7 @@ export function FluidDistortionOverlay() {
     let lastPointerMoveTime = 0;
     let lastCloneSync = 0;
     let lastMaskUpdate = 0;
+    let lastTextMaskSplatAt = 0;
     let reactiveFrame = 0;
     let textMaskFrame = 0;
     let textMaskHasContent = false;
@@ -480,8 +481,8 @@ export function FluidDistortionOverlay() {
     };
 
     const renderTextMask = (now: number) => {
-      const lastSplatAt = window.__dreamFluidDebug?.lastSplatAt ?? 0;
-      const shouldDrawMask = lastSplatAt > 0 && now - lastSplatAt < TEXT_MASK_VISIBLE_MS;
+      const shouldDrawMask =
+        lastTextMaskSplatAt > 0 && now - lastTextMaskSplatAt < TEXT_MASK_VISIBLE_MS;
 
       if (shouldDrawMask) {
         if (now - lastCloneSync > TEXT_LAYER_SYNC_MS) {
@@ -543,6 +544,7 @@ export function FluidDistortionOverlay() {
       const speed = distance / elapsed;
       const intensity = Math.min(0.78, Math.max(0.08, speed / 2.25));
       const steps = Math.min(12, Math.max(1, Math.ceil(distance / 14)));
+      let didSplat = false;
 
       for (let step = 1; step <= steps; step += 1) {
         const progress = step / steps;
@@ -562,6 +564,11 @@ export function FluidDistortionOverlay() {
         }
 
         controller.splat(x, y, deltaX / steps, deltaY / steps, intensity);
+        didSplat = true;
+      }
+
+      if (didSplat) {
+        lastTextMaskSplatAt = window.performance.now();
       }
 
       previousX = clientX;
@@ -638,6 +645,7 @@ export function FluidDistortionOverlay() {
             qaTimers.push(
               window.setTimeout(() => {
                 controller.splat(x, y, x - previousX, y - previousY, 0.58);
+                lastTextMaskSplatAt = window.performance.now();
               }, index * 22),
             );
           }
