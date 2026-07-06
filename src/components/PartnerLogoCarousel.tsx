@@ -35,14 +35,13 @@ export function PartnerLogoCarousel({ className = "" }: PartnerLogoCarouselProps
 
   return (
     <div
-      className={`fluid-reactive grid gap-px bg-border/40 sm:grid-cols-3 ${className}`}
-      data-fluid-partners
+      className={`grid gap-px bg-border/40 sm:grid-cols-3 ${className}`}
       aria-label={copy.aria.partners}
     >
       {visiblePartners.map((partner, slot) => (
         <div
           key={`${slot}-${partner.name}`}
-          className="fluid-reactive flex min-h-28 items-center justify-center overflow-hidden bg-white p-6"
+          className="flex min-h-28 items-center justify-center overflow-hidden bg-white p-6"
         >
           <div
             key={`${page}-${slot}-${partner.name}`}

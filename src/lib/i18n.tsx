@@ -67,8 +67,8 @@ export const COPY = {
     },
     hero: {
       eyebrow: "Dream Colour Printing · Guangdong",
-      title: "Books engineered to unfold.",
-      body: "Custom printing, paper engineering, and finishing for ambitious publishers.",
+      title: "Where master paper craftsmanship meets high-speed German automation.",
+      body: "Precision manufacturing for premier publishers, from interactive children's pop-ups and coffee table art books to religious editions, sprayed-edge trade titles, gift sets and luxury packaging.",
       start: "Start a project",
       work: "View the work",
     },
@@ -76,12 +76,22 @@ export const COPY = {
       manifesto: {
         eyebrow: "Manifesto",
         title: "Every success starts with a Dream.",
-        body: "We understand the importance of printing children's books in fostering imagination and creativity.",
+        body: "At Dream Colour Printing, every extraordinary book begins with a partnership built on trust, precision and kindness.",
+      },
+      narrative: {
+        eyebrow: "Factory story",
+        title: "A 24,000 sqm campus built for books that need both speed and soul.",
+        body:
+          "Operating from our Dapeng campus, Dream Colour combines German Heidelberg printing technology, edge-printing investment and custom-rigged automated assembly lines. Whether producing sprayed edges for adult trade bestsellers, fine art coffee table books, religious editions, intricate pop-ups, gift sets or luxury packaging, the work is planned around precision at global scale.",
+      },
+      showcase: {
+        eyebrow: "Cinematic showcase",
+        title: "Ink, hands and moving machinery.",
       },
       capabilities: {
         eyebrow: "Capabilities",
-        title: "First-tier products, built at scale.",
-        body: "Dummy making, board book production and complex finishing are the center of the factory.",
+        title: "German automation, human paper craft.",
+        body: "Heidelberg presses, custom assembly lines, fast white dummies and complex finishing sit behind the factory scale.",
       },
       work: {
         eyebrow: "Selected work",
@@ -115,6 +125,10 @@ export const COPY = {
       cultureTitle: "Warm routines make difficult work easier.",
       cultureIntro:
         "The culture is visible in small habits: proper rest, shared food, practical conversations and respect for the people who make complex books possible.",
+      wellbeingEyebrow: "Factory culture",
+      wellbeingTitle: "A culture of kindness, well-being and uncompromised craftsmanship.",
+      wellbeingBody:
+        "A world-class product is built by people who feel valued and refreshed. Since 2000, Dream Colour has cultivated a family-first philosophy where artisans, machine operators and customer support desks take personal pride in every book. Every afternoon after a communal hot lunch, the lights dim across the factory for a one-hour midday rest, keeping safety, focus and quality inspection sharp across the next shift.",
       partnersTitle: "Qualified for demanding clients.",
       briefTitle: "For new briefs, use one line.",
       briefBody:
@@ -128,11 +142,32 @@ export const COPY = {
       factoryTitle: "Small enough to adapt. Strong enough to scale.",
       factoryBody:
         "Dream Colour's advantage is not a bigger warehouse. It is the mix of automation, hand knowledge, modified tooling and production teams who understand unusual book structures.",
+      scaleEyebrow: "Scale",
+      scaleTitle: "Heidelberg precision, measured in millions of sheets.",
+      scaleBody:
+        "The press fleet pairs an XL-106-8P 8-colour Heidelberg with 5-colour and 4-colour Heidelberg presses, giving the factory more than 15 million precision sheets of monthly equipment capacity.",
+      pressFleet: "Heidelberg press fleet",
+      assemblyEyebrow: "Custom automation",
+      assemblyTitle: "Five assembly lines built around novelty and board-book structures.",
+      assemblyBody:
+        "Dream Colour modifies automated cementing, locating and paper-feeding lines around complex paper formats so repeat structures can move faster than traditional hand assembly alone.",
+      speedEyebrow: "Speed engineered in",
+      speedTitle: "Custom automation removes bottlenecks before they reach production.",
+      speedBody:
+        "While many factories rely on slow manual hand assembly for interactive, novelty and pop-up books, Dream Colour modifies automated assembly, cementing and locating lines around complex paper structures. The result is faster folding, gluing and placement with more consistent repeat quality.",
+      edgeEyebrow: "Advanced finishing",
+      edgeTitle: "Engineered for complexity: edge printing, hardcovers and clean scale.",
+      edgeBody:
+        "Beyond board books and novelty formats, the factory is prepared for adult trade titles, collector editions, religious publishing, coffee table art books and premium book-plus-packaging work.",
+      sourceMachineList: "Equipment data from Dream Colour machine list.",
+      mediaFrame: "Production photography frame",
+      productCapacityNote:
+        "Product capacity follows the 2026 company deck. Equipment-level capacity is shown separately from the machine list.",
       capacity: "Monthly capacity",
       npd: "NPD",
       npdTitle: "New product development, measured in days.",
       npdBody:
-        "The PDF describes the NPD model as speed, sourcing and suggestions: fast mock-ups, component alternatives and paper-engineering review before mass production.",
+        "Speed is engineered before mass production begins: seven master dummy artisans and two senior paper engineers build white dummies, assess die-cut guides and flag production risk early.",
       investment: "Investment",
       investmentTitle: "Recent equipment, kept current.",
       availability: "Ask about current availability",
@@ -141,7 +176,7 @@ export const COPY = {
       eyebrow: "Our work",
       title: "Public formats from the showcase.",
       intro:
-        "Board books, boxsets, components and picture books. The private work stays private; the format range is visible here.",
+        "Board books, boxsets, components, picture books, luxury slipcases, custom packaging, advent calendars and puzzle sets. Private titles stay private; the format range is visible here.",
       formatIndex: "Format index",
       moreNames: "More public showcase names.",
     },
@@ -160,6 +195,17 @@ export const COPY = {
       profileTitle: "Send one clear brief. The right team takes it from there.",
       contactBody:
         "Each region card explains how project questions are routed, what details help first, and how factory teams join the conversation.",
+      territoryEyebrow: "Global territory desks",
+      territoryTitle: "Regional leads with dedicated CSR support.",
+      territoryBody:
+        "Each desk combines a territory lead with customer service representatives who keep overseas publishers informed, calm and supported through complex production decisions.",
+      leadLabel: "Territory lead",
+      csrLabel: "CSR team",
+      supportLabel: "How they support clients",
+      craftEyebrow: "Factory culture & craft",
+      craftTitle: "Well-rested people make sharper books.",
+      craftBody:
+        "The factory culture is built around care, shared routines and skilled hands. The same warmth that protects lunch, rest and community also supports the dummy room when clients need fast structural answers.",
       focusLabel: "Focus",
       handoffLabel: "Handoff",
       briefTipsLabel: "Useful brief details",
@@ -189,6 +235,18 @@ export const COPY = {
       smartTitle: "Replace material complexity with design intelligence.",
       directions: "Product directions",
       discuss: "Discuss a new format",
+    },
+    malaysia: {
+      eyebrow: "Malaysia manufacturing partner",
+      title: "A China-plus manufacturing option for global publishers.",
+      body:
+        "Dream Colour is preparing a Malaysia manufacturing partner option for publishers who need additional regional flexibility outside mainland China. The offer is positioned around supply-chain resilience, practical routing choices and careful quality alignment with the Dapeng team.",
+      points: [
+        "Additional manufacturing route outside mainland China",
+        "Useful option for North American, European and UK supply planning",
+        "Quality alignment led by Dream Colour engineering and inspection standards",
+      ],
+      mediaLabel: "Malaysia facility and production floor",
     },
     contactPage: {
       eyebrow: "Contact",
@@ -308,8 +366,8 @@ export const COPY = {
     },
     hero: {
       eyebrow: "Dream Colour Printing · 广东",
-      title: "让书本以结构展开。",
-      body: "为国际出版团队提供定制印刷、纸艺工程与后道工艺。",
+      title: "精湛纸艺手工，与高速德国自动化在这里相遇。",
+      body: "为高端出版客户提供精准制造，从互动儿童立体书、咖啡桌艺术书，到宗教出版物、喷边大众贸易书、礼品套装和奢侈包装。",
       start: "开始项目",
       work: "查看作品",
     },
@@ -317,12 +375,22 @@ export const COPY = {
       manifesto: {
         eyebrow: "宣言",
         title: "每一次成功，都始于一个 Dream。",
-        body: "我们理解儿童图书印刷对于激发想象力和创造力的重要性。",
+        body: "在 Dream Colour Printing，每一本出色的书都始于建立在信任、精度与善意之上的合作关系。",
+      },
+      narrative: {
+        eyebrow: "工厂故事",
+        title: "24,000 平方米厂区，为既要速度也要灵魂的图书而建。",
+        body:
+          "Dream Colour 以大鹏厂区为基础，将德国海德堡印刷技术、喷边设备投入和定制自动装配线结合起来。无论是成人大众畅销书喷边、艺术画册、宗教出版物、复杂立体书、礼品套装还是奢侈包装，生产计划都围绕全球规模下的精准交付展开。",
+      },
+      showcase: {
+        eyebrow: "影像展示",
+        title: "油墨、双手与运转中的机器。",
       },
       capabilities: {
         eyebrow: "生产能力",
-        title: "一线产品能力，规模化交付。",
-        body: "打样、板纸书生产和复杂后道工艺，是工厂的核心能力。",
+        title: "德国自动化，与人的纸艺手感。",
+        body: "海德堡印刷机、定制装配线、快速白样和复杂后道，共同支撑工厂规模。",
       },
       work: {
         eyebrow: "精选作品",
@@ -356,6 +424,10 @@ export const COPY = {
       cultureTitle: "温暖的日常，让困难的工作更容易完成。",
       cultureIntro:
         "企业文化藏在小习惯里：真正的休息、一起吃饭、自然沟通，以及对完成复杂图书的人保持尊重。",
+      wellbeingEyebrow: "工厂文化",
+      wellbeingTitle: "善意、身心照顾与不妥协手艺构成的文化。",
+      wellbeingBody:
+        "世界级产品来自真正被重视、得到恢复的人。自 2000 年以来，Dream Colour 持续建立以家庭感为先的理念，让工匠、机器操作员和客户支持团队都为每一本书投入个人责任感。每天下午共享热午餐后，工厂会进入一小时午休，让安全、专注和质检敏锐度延续到下一班工作。",
       partnersTitle: "满足高要求客户的资质与能力。",
       briefTitle: "新项目，请先发一份简报。",
       briefBody: "请附上产品形态、数量、时间计划和目标市场。前台团队会转给合适的负责人。",
@@ -368,11 +440,31 @@ export const COPY = {
       factoryTitle: "足够灵活，也足够有规模。",
       factoryBody:
         "Dream Colour 的优势不是更大的仓库，而是自动化、手工经验、改造工具和懂复杂结构书的生产团队结合在一起。",
+      scaleEyebrow: "规模",
+      scaleTitle: "以百万张计算的海德堡精度。",
+      scaleBody:
+        "印刷机队由 XL-106-8P 8 色海德堡、5 色海德堡和 4 色海德堡组成，设备月产能超过 1500 万张精准印张。",
+      pressFleet: "海德堡印刷机队",
+      assemblyEyebrow: "定制自动化",
+      assemblyTitle: "围绕异形书和板纸书结构配置的 5 条装配线。",
+      assemblyBody:
+        "Dream Colour 会围绕复杂纸艺形态改造自动上胶、定位和送纸产线，让可重复结构比单纯手工装配更快、更稳定。",
+      speedEyebrow: "速度被设计进流程",
+      speedTitle: "定制自动化，在生产瓶颈形成前就把它移除。",
+      speedBody:
+        "许多工厂仍依赖缓慢的手工装配来完成互动书、异形书和立体书，而 Dream Colour 会围绕复杂纸艺结构改造自动装配、上胶和定位产线，让折叠、上胶和放置更快，也让重复质量更稳定。",
+      edgeEyebrow: "高级后道",
+      edgeTitle: "为复杂项目而建：喷边、精装与洁净规模。",
+      edgeBody:
+        "除板纸书和异形结构书外，工厂也为成人大众书、收藏版、宗教出版物、咖啡桌艺术书和高端书加包装项目准备生产路径。",
+      sourceMachineList: "设备数据来自 Dream Colour 机器清单。",
+      mediaFrame: "生产影像框架",
+      productCapacityNote: "产品产能沿用 2026 公司资料；设备级产能单独来自机器清单。",
       capacity: "月产能",
       npd: "新品开发",
       npdTitle: "以天为单位推进新品开发。",
       npdBody:
-        "2026 公司资料将 NPD 概括为速度、采购和建议：快速 mock-up、部件替代方案，以及量产前的纸艺工程评审。",
+        "速度在量产前就被设计进流程：7 位熟练样品师和 2 位资深纸艺工程师会制作白样、评估刀线，并提前标记生产风险。",
       investment: "设备投入",
       investmentTitle: "持续更新的近期设备。",
       availability: "咨询当前产能",
@@ -380,7 +472,8 @@ export const COPY = {
     portfolio: {
       eyebrow: "作品",
       title: "来自公开展示的产品形态。",
-      intro: "板纸书、盒装套装、组件和图画书。私密项目仍然保密，这里只展示可公开的形态范围。",
+      intro:
+        "板纸书、盒装套装、组件、图画书、奢侈书套、定制包装、降临节日历和益智套装。私密项目仍然保密，这里只展示可公开的形态范围。",
       formatIndex: "形态索引",
       moreNames: "更多公开展示名称。",
     },
@@ -396,6 +489,17 @@ export const COPY = {
       profileEyebrow: "区域协作",
       profileTitle: "先发一份清晰简报，后续由合适团队承接。",
       contactBody: "每个区域卡片说明项目问题如何分流、哪些信息最有帮助，以及工厂团队如何加入沟通。",
+      territoryEyebrow: "全球区域协作桌",
+      territoryTitle: "区域负责人，与专属 CSR 支持团队。",
+      territoryBody:
+        "每个区域桌都由负责人和客户服务代表共同支持，让海外出版团队在复杂生产决策中始终清楚、安心、有回应。",
+      leadLabel: "区域负责人",
+      csrLabel: "CSR 团队",
+      supportLabel: "客户支持方式",
+      craftEyebrow: "工厂文化与手艺",
+      craftTitle: "休息充分的人，做出更敏锐的书。",
+      craftBody:
+        "工厂文化建立在关心、共同日常和熟练手艺之上。保护午餐、午休和社区感的同一种温度，也支撑样品室为客户快速回答结构问题。",
       focusLabel: "关注重点",
       handoffLabel: "交接方式",
       briefTipsLabel: "建议提供的信息",
@@ -421,6 +525,18 @@ export const COPY = {
       smartTitle: "用设计智慧替代材料复杂度。",
       directions: "产品方向",
       discuss: "讨论新形态",
+    },
+    malaysia: {
+      eyebrow: "马来西亚制造合作伙伴",
+      title: "为全球出版客户提供 China-plus 制造选项。",
+      body:
+        "Dream Colour 正在准备马来西亚制造合作伙伴选项，服务需要中国大陆以外区域灵活性的出版客户。这个选项聚焦供应链韧性、实际生产路径选择，以及与大鹏团队保持一致的质量协同。",
+      points: [
+        "中国大陆以外的补充制造路径",
+        "适合北美、欧洲和英国出版客户做供应链规划",
+        "由 Dream Colour 工程和检验标准牵引质量协同",
+      ],
+      mediaLabel: "马来西亚设施与生产空间",
     },
     contactPage: {
       eyebrow: "联系",
@@ -552,6 +668,133 @@ export const DATA_TRANSLATIONS = {
     "7 skilled dummy workers": "7 名熟练样品师",
     "2 professional paper engineers": "2 名专业纸艺工程师",
   },
+  pressFleetTotal: {
+    label: "精准印张 / 月",
+    note: "来自海德堡 8 色、5 色和 4 色单张纸印刷机队的合计设备产能。",
+  },
+  homepageFlagshipMetrics: {
+    "24,000+": {
+      label: "平方米大鹏厂区",
+      note: "服务印刷、手工工艺、装配和检验的洁净制造园区。",
+    },
+    "15.4M+": {
+      label: "精准印张 / 月",
+      note: "来自海德堡 8 色、5 色和 4 色印刷机队的设备级产能。",
+    },
+    "25+": {
+      label: "年工艺经验",
+      note: "自 2000 年起延续的家族经营纸艺工程与制造经验。",
+    },
+  },
+  homepageShowcaseFrames: {
+    "ink-rollers": {
+      title: "CMYK 油墨与海德堡滚筒",
+      body: "用于呈现饱满油墨、滚筒运动和印刷机队精度的电影感特写空间。",
+    },
+    "artisan-hands": {
+      title: "资深工匠的双手",
+      body: "用于纸艺工程师打开立体书、测试折叠结构并在暖光下检查机构的工艺画面。",
+    },
+    "automated-line": {
+      title: "自动装配线运动",
+      body: "用于展示上胶、定位和板纸书装配线高速运转的横向长画幅。",
+    },
+  },
+  heidelbergPressFleet: {
+    "xl-106-8p": {
+      role: "旗舰 8 色精准印刷机，服务高色彩出版印张和高要求插画作品。",
+    },
+    "xl-105-5l": {
+      role: "支持上光的 5 色单张纸生产，适合高级图书和包装项目。",
+    },
+    "cx-102-4": {
+      role: "服务复单出版、专单增长和稳定印张输出的 4 色产能。",
+    },
+  },
+  automatedAssemblyLines: {
+    "hm-600e": {
+      process: "自动上胶与定位",
+      role: "面向重复性板纸书装配任务的高速定位和上胶产线。",
+    },
+    "hm-850a": {
+      process: "自动送纸与上胶",
+      role: "为长形互动结构提供送纸和上胶支持。",
+    },
+    "fsj-850": {
+      process: "自动送纸与上胶",
+      role: "服务复杂组件和超大结构的大幅面送纸与上胶产线。",
+    },
+    "hm-650a": {
+      process: "自动送纸与上胶",
+      role: "为需要稳定重复定位的纸艺结构提供补充送纸产能。",
+    },
+    "jy-d-yjj": {
+      process: "自动大上胶",
+      role: "支持书加包装和特殊纸艺装配的大幅面上胶能力。",
+    },
+  },
+  edgePrintingFeatures: {
+    sprayed: {
+      title: "喷边",
+      body: "面向成人大众畅销书、幻想文学版本和高级零售项目的受控喷边生产。",
+    },
+    gilded: {
+      title: "镀金与金属边",
+      body: "适合收藏版、宗教出版物和礼品型图书的高级书口后道路径。",
+    },
+    illustrated: {
+      title: "多色书口图案",
+      body: "设计型书口图案可以让闭合书芯成为封面体验的一部分。",
+    },
+  },
+  advancedEquipmentFeatures: {
+    "edge-printing": {
+      eyebrow: "高级喷边",
+      title: "为特别版提供喷边、金属边和图案书口。",
+      body: "为回应成人大众书、幻想文学、宗教出版和收藏版需求，Dream Colour 预留高级书口后道能力，用于喷边、金属边和多色闭合书口效果。2025 设备投入计划列出喷边产能为每天 3,000 本。",
+      statLabel: "2025 投资计划列出的喷边产能",
+    },
+    "hardcover-lines": {
+      eyebrow: "精装与书壳",
+      title: "自动书壳和精装装订路径。",
+      body: "书壳机、精装装订设备和三面刀裁切支持高级精装、咖啡桌书、宗教出版物和书加包装项目。",
+      statLabel: "机器清单中的精装装订月产能",
+    },
+    "clean-campus": {
+      eyebrow: "洁净厂区规模",
+      title: "24,000 平方米厂区服务合规型生产。",
+      body: "洁净通道、检验节点和有序生产区域，支撑高要求国际出版客户，也为后续机械拍摄预留展示基础。",
+      statLabel: "大鹏新区厂房",
+    },
+  },
+  prototypingStats: {
+    "24-48h": {
+      label: "工作白样目标",
+      note: "定制结构 mock-up 可以在量产决策锁定前快速推进。",
+    },
+    "7": {
+      label: "资深样品师",
+      note: "熟练样品师在紧张排期下测量、裁切、折叠并手工装订早期结构。",
+    },
+    "2": {
+      label: "资深纸艺工程师",
+      note: "纸艺工程师会评审刀线、机关、材料风险和生产可行性。",
+    },
+  },
+  craftFeatures: {
+    "dummy-room": {
+      title: "样品室跑在生产前面。",
+      body: "7 位熟练样品师和 2 位纸艺工程师会快速把概念变成实体白样，帮助客户在进入产线前看见风险。",
+    },
+    "midday-rest": {
+      title: "休息也是质量控制的一部分。",
+      body: "共享热午餐之后，午休传统让操作员、检验员和办公室团队在下午班前真正恢复。",
+    },
+    "human-handoff": {
+      title: "善意沟通让复杂工作保持稳定。",
+      body: "CSR、工程师和生产负责人会让问题保持可见，让海外出版客户在紧张排期中仍然感到被支持。",
+    },
+  },
   investmentLines: {
     "2024: automatic deboss/emboss, auto-gluing, touch-and-feel application, section-sewn, saddle stitch, paperback binding, novelty binding and spot UV.":
       "2024：自动压凹/压凸、自动上胶、触摸材料应用、锁线、骑马钉、平装装订、异形装订和局部 UV。",
@@ -576,6 +819,10 @@ export const DATA_TRANSLATIONS = {
     Boxsets: "盒装套装",
     Components: "组件",
     "Picture Books": "图画书",
+    "Luxury Slipcases": "奢侈书套",
+    "Custom Packaging": "定制包装",
+    "Advent Calendars": "降临节日历",
+    "Puzzle & Game Sets": "益智套装",
   },
   workTitles: {
     "Normal books with die-cuts": "带模切的普通图书",
@@ -588,6 +835,10 @@ export const DATA_TRANSLATIONS = {
     "Wheel books": "转盘书",
     Boxset: "盒装套装",
     "Sound Modules": "声音模块",
+    "Luxury slipcases": "奢侈滑套",
+    "Custom packaging": "定制包装",
+    "Advent calendars": "降临节日历",
+    "Puzzle and game sets": "益智与游戏套装",
   },
   workDescriptions: {
     "Normal books with die-cuts": "带模切页面和受控后道的图画书生产。",
@@ -600,6 +851,10 @@ export const DATA_TRANSLATIONS = {
     "Wheel books": "用于干净转动和装配一致性的纸质旋转组件。",
     Boxset: "将图书与包装一起评审的书加产品套装。",
     "Sound Modules": "当音频硬件成为产品计划一部分时的组件型项目。",
+    "Luxury slipcases": "面向特别版、收藏套装和高价值零售展示的高级书套项目。",
+    "Custom packaging": "天地盒、展示结构和书加包装系统，会作为一个完整成品统一评审。",
+    "Advent calendars": "结合纸艺工程、包装控制和礼品展示的多门季节性产品形态。",
+    "Puzzle and game sets": "围绕耐用组件和清晰装配计划构建的图书、拼图、卡片和活动套装。",
   },
   showcaseNames: {
     "Normal books with die-cuts": "带模切的普通图书",
@@ -623,31 +878,85 @@ export const DATA_TRANSLATIONS = {
     "Colouring books": "涂色书",
     Puzzles: "拼图",
     "Wire-O & Spiral": "Wire-O 与螺旋装",
+    "Luxury slipcases": "奢侈滑套",
+    "Custom packaging": "定制包装",
+    "Advent calendars": "降临节日历",
+    "Puzzle and game sets": "益智与游戏套装",
+    "Coffee table art books": "咖啡桌艺术书",
+    "Religious editions": "宗教出版物",
+    "Sprayed-edge trade titles": "喷边大众贸易书",
+    "Gift sets": "礼品套装",
   },
   leadershipStories: {
     albert: {
       role: "创始人",
       paragraphs: [
-        "Albert Chan 从零开始建立 Dream Colour，先从认真照顾一个个小项目做起，再慢慢找到普通印刷厂常常说“不”的地方。",
-        "Logo 的出发点很简单：色彩应该让工作显得开放、慷慨、有生命力。这个信念至今仍影响公司看待书本、机器和人的方式。",
+        "Albert Chan 于 2000 年从零开始建立 Dream Colour，先从认真照顾一个个小项目做起，再慢慢找到普通印刷厂常常说“不”的地方。",
+        "他的承诺至今仍然很实际：把耐心手艺、定制设备和善良的工厂文化结合起来，让有野心的书从想法走到成品时不失去灵魂。",
       ],
       details: [
-        "从实际解决问题起步，而不是从仪式感起步。",
-        "选择复杂工艺和定制设备作为差异化方向。",
-        "形成了重视耐心、温和与技术好奇心的文化。",
+        "围绕实际解决问题建立公司，而不是围绕仪式感。",
+        "选择复杂工艺、定制设备和新的高端出版类别作为差异化方向。",
+        "形成了重视耐心、温和、技术好奇心，以及女性在领导、CSR 和检验团队中发挥力量的文化。",
       ],
     },
     snowy: {
       role: "副总裁",
       paragraphs: [
-        "Snowy Peng 是把这种文化带入 Dream Colour 下一阶段的关键领导者之一。",
-        "她的作用体现在团队沟通方式里：直接、谨慎、务实，也让人在复杂项目进入生产前有空间把问题说清楚。",
+        "Snowy Peng 以战略严谨、共情沟通和不妥协的质量监督，把 Dream Colour 的文化带入下一阶段。",
+        "她的领导方式连接德国精密工程和有回应的出版客户服务，让 CSR 团队、检验团队和样品室都有空间提前解决问题。",
       ],
       details: [
         "与 Albert 共同参与客户、生产和团队决策。",
-        "代表一种现代领导方式，而不是把关怀写成口号。",
-        "让工厂日常里始终保留人的温度。",
+        "在办公室与生产团队之间推动包容、以家庭感为先的工厂文化。",
+        "即使项目技术要求很高，也让工厂日常里始终保留人的温度。",
       ],
+    },
+  },
+  territoryDesks: {
+    us: {
+      region: "美国",
+      leadRole: "美国销售负责人",
+      csrTeam: "美国 CSR 团队",
+      summary:
+        "Christin 将北美出版市场洞察与快速沟通结合起来，连接出版客户和工厂工程团队。",
+      support:
+        "美国区域桌让交期、零售要求、安全测试、外箱包装和季节性复单项目保持清楚可见。",
+      personal:
+        "在版面和排期之外，Christin 关注现代视觉设计，也留意那些家庭会反复翻阅的图书。",
+    },
+    europe: {
+      region: "欧洲",
+      leadRole: "欧洲区域负责人",
+      csrTeam: "欧洲 CSR 团队",
+      summary:
+        "Elise 会围绕语言版本、共用组件、纸张选择和认证需求整理英国与欧洲项目简报。",
+      support:
+        "欧洲区域桌会在早期合并出版、材料和文件问题，让报价能反映完整项目要求。",
+      personal:
+        "她喜欢触感书、样品室里安静的讨论，以及那些让复杂版本看起来轻松的小细节。",
+    },
+    australia: {
+      region: "澳大利亚",
+      leadRole: "澳大利亚区域负责人",
+      csrTeam: "澳大利亚 CSR 团队",
+      summary:
+        "Luca 会把澳洲和太平洋地区项目转化成考虑运输节奏的排期、样品节点和清晰包装决策。",
+      support:
+        "澳大利亚区域桌从一开始就同步紧凑形态、特殊后道、港口要求和最终交付窗口。",
+      personal:
+        "Luca 喜欢干净的白样、浓咖啡，以及能让下一步决策更容易的生产记录。",
+    },
+    china: {
+      region: "中国与亚洲",
+      leadRole: "中国与亚洲区域负责人",
+      csrTeam: "中国 CSR 协调桌",
+      summary:
+        "Mia 会在简报进入结构、治具和装配阶段后，保持工厂、工程和生产沟通紧密。",
+      support:
+        "中国区域桌协调纸艺工程、白样制作、看色、生产计划和最终质检节点。",
+      personal:
+        "她喜欢材料样张、精准手工样，以及一个困难机关终于顺畅运作的时刻。",
     },
   },
   cultureMoments: {
@@ -733,6 +1042,12 @@ export const DATA_TRANSLATIONS = {
     "Touch & feel": "触摸书",
     "Sound module books": "声音模块书",
     Boxsets: "盒装套装",
+    "Luxury slipcases": "奢侈滑套",
+    "Custom packaging": "定制包装",
+    "Advent calendars": "降临节日历",
+    "Puzzle and game sets": "益智与游戏套装",
+    "Coffee table art books": "咖啡桌艺术书",
+    "Religious editions": "宗教出版物",
     Packaging: "包装",
     Other: "其他",
   },

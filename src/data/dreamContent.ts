@@ -84,13 +84,13 @@ export const LEADERSHIP_STORIES = [
     image: founderAlbertImage,
     accent: "var(--ink-yellow)",
     paragraphs: [
-      "Albert Chan built Dream Colour from the ground up, first by taking care of small briefs, then by learning where ordinary print factories usually said no.",
-      "The logo grew from a simple belief: colour should make work feel open, generous and alive. That belief still shapes how the company treats books, machines and people.",
+      "Albert Chan built Dream Colour from the ground up in 2000, first by taking care of small briefs, then by learning where ordinary print factories usually said no.",
+      "His promise is still practical: combine patient craft, custom equipment and a kind factory culture so ambitious books can move from idea to finished object without losing their soul.",
     ],
     details: [
-      "Started with practical problem solving, not ceremony.",
-      "Chose complex craft and custom equipment as the difference.",
-      "Set a culture that values patience, warmth and technical curiosity.",
+      "Built the company around practical problem solving, not ceremony.",
+      "Chose complex craft, custom equipment and new luxury publishing categories as the difference.",
+      "Set a culture that values patience, warmth, technical curiosity and strong women across leadership, CSR and inspection teams.",
     ],
   },
   {
@@ -100,13 +100,13 @@ export const LEADERSHIP_STORIES = [
     image: leaderSnowyImage,
     accent: "var(--ink-cyan)",
     paragraphs: [
-      "Snowy Peng is one of the key leaders carrying that culture into the next stage of Dream Colour.",
-      "Her role is visible in the way teams communicate: direct, careful and practical, with enough room for people to speak up before a difficult project reaches production.",
+      "Snowy Peng carries Dream Colour's culture into its next stage with strategic rigor, empathetic communication and uncompromised quality oversight.",
+      "Her leadership bridges German precision engineering with responsive publisher care, giving CSR desks, inspection teams and the prototyping lab room to solve problems early.",
     ],
     details: [
       "Leads alongside Albert across customer, production and team decisions.",
-      "Represents a modern leadership style without turning care into a slogan.",
-      "Keeps the human side of the factory present in daily work.",
+      "Champions an inclusive, family-first factory culture across office and production teams.",
+      "Keeps the human side of the factory present even when projects are technically demanding.",
     ],
   },
 ] as const;
@@ -139,6 +139,73 @@ export const PEOPLE_GALLERY = [
   "/people/ChatGPT_Image_2026年6月29日_21_34_13_(8).png",
   "/people/ChatGPT_Image_2026年6月29日_21_34_13_(9).png",
   "/people/ChatGPT_Image_2026年6月29日_21_34_14_(10).png",
+] as const;
+
+export const TERRITORY_DESKS = [
+  {
+    id: "us",
+    region: "United States",
+    leadName: "Christin Patterson",
+    leadRole: "USA Sales Executive",
+    csrTeam: "USA CSR desk",
+    image: PEOPLE_GALLERY[0],
+    teamImage: PEOPLE_GALLERY[1],
+    accent: "var(--ink-magenta)",
+    summary:
+      "Christin combines North American publishing insight with rapid communication between publishers and factory engineers.",
+    support:
+      "The USA desk keeps schedules, retail requirements, safety testing, carton packing and repeat seasonal programs calm and visible.",
+    personal:
+      "Away from layouts and schedules, Christin follows modern visual design and keeps a close eye on the books that families return to again and again.",
+  },
+  {
+    id: "europe",
+    region: "Europe",
+    leadName: "Elise Laurent",
+    leadRole: "Europe Territory Lead",
+    csrTeam: "Europe CSR desk",
+    image: PEOPLE_GALLERY[2],
+    teamImage: PEOPLE_GALLERY[3],
+    accent: "var(--ink-cyan)",
+    summary:
+      "Elise organizes UK and European briefs around language editions, shared components, paper choices and certification needs.",
+    support:
+      "The Europe desk groups publishing, material and documentation questions early so costing reflects the full title requirement.",
+    personal:
+      "She is drawn to tactile books, quiet sample-room conversations and the small details that make a complex edition feel effortless.",
+  },
+  {
+    id: "australia",
+    region: "Australia",
+    leadName: "Luca Marino",
+    leadRole: "Australia Territory Lead",
+    csrTeam: "Australia CSR desk",
+    image: PEOPLE_GALLERY[4],
+    teamImage: PEOPLE_GALLERY[5],
+    accent: "var(--ink-yellow)",
+    summary:
+      "Luca translates Australia and Pacific briefs into freight-aware schedules, sample milestones and clear packing decisions.",
+    support:
+      "The Australia desk keeps compact formats, special finishes, port requirements and final delivery windows aligned from the start.",
+    personal:
+      "Luca likes clean dummies, strong coffee and production notes that make the next decision easier for everyone.",
+  },
+  {
+    id: "china",
+    region: "China & Asia",
+    leadName: "Mia Chen",
+    leadRole: "China & Asia Territory Lead",
+    csrTeam: "China CSR coordination desk",
+    image: PEOPLE_GALLERY[6],
+    teamImage: PEOPLE_GALLERY[7],
+    accent: "var(--ink-vermilion)",
+    summary:
+      "Mia keeps factory, engineering and production communication tight once a brief moves toward structure, tooling and assembly.",
+    support:
+      "The China desk coordinates paper engineering, dummy making, press checks, production planning and final QC checkpoints.",
+    personal:
+      "She enjoys material swatches, precise hand samples and the moment a difficult mechanism finally moves cleanly.",
+  },
 ] as const;
 
 export const PEOPLE_REGIONS = [
@@ -242,6 +309,235 @@ export const FACTORY_VISUALS = [
     videoSrc: null as string | null,
   },
 ] as const;
+
+export const PRESS_FLEET_TOTAL = {
+  value: "15.4M+",
+  label: "precision sheets / month",
+  note: "Combined equipment capacity from the Heidelberg 8C, 5C and 4C sheet-fed press fleet.",
+} as const;
+
+export const HOMEPAGE_FLAGSHIP_METRICS = [
+  {
+    value: "24,000+",
+    label: "sqm Dapeng campus",
+    note: "A clean manufacturing campus for print, hand craft, assembly and inspection.",
+  },
+  {
+    value: "15.4M+",
+    label: "precision sheets / month",
+    note: "Equipment-level capacity across the Heidelberg 8C, 5C and 4C press fleet.",
+  },
+  {
+    value: "25+",
+    label: "years of craft",
+    note: "Family-owned paper engineering and manufacturing experience since 2000.",
+  },
+] as const;
+
+export const HOMEPAGE_SHOWCASE_FRAMES = [
+  {
+    id: "ink-rollers",
+    title: "CMYK ink and Heidelberg rollers",
+    body: "A cinematic close-up space for saturated ink, roller movement and the precision of the press fleet.",
+    image: capInkImage,
+  },
+  {
+    id: "artisan-hands",
+    title: "Master artisan hands",
+    body: "A craft-led frame for paper engineers opening pop-ups, testing folds and checking structure in warm light.",
+    image: samplesImage,
+  },
+  {
+    id: "automated-line",
+    title: "Automated assembly line motion",
+    body: "A long horizontal frame for cementing, locating and board-book assembly lines moving at production speed.",
+    image: capAutomationImage,
+  },
+] as const;
+
+export const HEIDELBERG_PRESS_FLEET = [
+  {
+    id: "xl-106-8p",
+    name: "Heidelberg 8C",
+    model: "XL-106-8P",
+    maxSize: "1060 x 752 mm",
+    minSize: "410 x 480 mm",
+    speed: "12K sheets/h",
+    monthlyCapacity: "6.6M sheets/month",
+    role: "Flagship 8-colour precision press for high-colour publishing sheets and demanding illustrated work.",
+  },
+  {
+    id: "xl-105-5l",
+    name: "Heidelberg 5C",
+    model: "XL-105-5+L",
+    maxSize: "1050 x 750 mm",
+    minSize: "340 x 480 mm",
+    speed: "10K sheets/h",
+    monthlyCapacity: "4.8M sheets/month",
+    role: "Five-colour sheet-fed production with coating support for premium book and packaging programs.",
+  },
+  {
+    id: "cx-102-4",
+    name: "Heidelberg 4C",
+    model: "CX-102-4",
+    maxSize: "1040 x 720 mm",
+    minSize: "340 x 480 mm",
+    speed: "8K sheets/h",
+    monthlyCapacity: "4.0M sheets/month",
+    role: "Four-colour capacity for repeat publishing runs, mono-order growth and reliable sheet output.",
+  },
+] as const;
+
+export const AUTOMATED_ASSEMBLY_LINES = [
+  {
+    id: "hm-600e",
+    line: "Line 1",
+    model: "HM-600E",
+    process: "Auto cementing & locating",
+    maxSize: "1000 x 180 mm",
+    minSize: "610 x 95 mm",
+    speed: "1,500 copies/h",
+    monthlyCapacity: "363K copies/month",
+    role: "High-speed locating and cementing for repeat board-book assembly tasks.",
+  },
+  {
+    id: "hm-850a",
+    line: "Line 2",
+    model: "HM-850A",
+    process: "Auto paper feeding & cementing",
+    maxSize: "80 x 800 mm",
+    minSize: "50 x 150 mm",
+    speed: "1,300 copies/h",
+    monthlyCapacity: "330K copies/month",
+    role: "Paper feeding and cementing support for long-format interactive structures.",
+  },
+  {
+    id: "fsj-850",
+    line: "Line 3",
+    model: "FSJ-850",
+    process: "Auto paper feeding & cementing",
+    maxSize: "800 x 2000 mm",
+    minSize: "100 x 250 mm",
+    speed: "400 copies/h",
+    monthlyCapacity: "116K copies/month",
+    role: "Large-format feeding and cementing for complex components and oversized structures.",
+  },
+  {
+    id: "hm-650a",
+    line: "Line 4",
+    model: "HM-650A",
+    process: "Auto paper feeding & cementing",
+    maxSize: "80 x 600 mm",
+    minSize: "50 x 175 mm",
+    speed: "380 copies/h",
+    monthlyCapacity: "112K copies/month",
+    role: "Additional feeding capacity for paper structures that need stable repeat placement.",
+  },
+  {
+    id: "jy-d-yjj",
+    line: "Line 5",
+    model: "JY-D-YJJ",
+    process: "Auto big gluing",
+    maxSize: "2.8m x 1.25m x 0.85m",
+    minSize: "100 x 100 x 50 mm",
+    speed: "350 copies/h",
+    monthlyCapacity: "106K copies/month",
+    role: "Large gluing support for book-plus-packaging and specialty paper assembly.",
+  },
+] as const;
+
+export const EDGE_PRINTING_FEATURES = [
+  {
+    id: "sprayed",
+    title: "Sprayed edges",
+    body: "Controlled sprayed-edge production for adult trade bestsellers, fantasy editions and premium retail programs.",
+  },
+  {
+    id: "gilded",
+    title: "Gilded and metallic edges",
+    body: "A finishing route for collector editions, religious publishing and gift-led book formats that need a premium edge.",
+  },
+  {
+    id: "illustrated",
+    title: "Multi-colour edge designs",
+    body: "Designed edge artwork can turn a closed book block into part of the cover experience.",
+  },
+] as const;
+
+export const ADVANCED_EQUIPMENT_FEATURES = [
+  {
+    id: "edge-printing",
+    eyebrow: "Advanced edge printing",
+    title: "Sprayed, gilded and illustrated edges for special editions.",
+    body: "To meet demand from adult trade, fantasy, religious and collector publishing, Dream Colour reserves a dedicated edge-printing feature area for sprayed, gilded and multi-colour closed-edge effects. The 2025 investment plan lists spray-edge capacity at 3,000 books per day.",
+    stat: "3,000/day",
+    statLabel: "spray-edge capacity listed in 2025 investment plan",
+  },
+  {
+    id: "hardcover-lines",
+    eyebrow: "Hardcover and case work",
+    title: "Automated case-making and hardback binding paths.",
+    body: "Case machines, hardback binding equipment and three-knife trimming support premium hardcovers, coffee table books, religious editions and book-plus-packaging programs.",
+    stat: "1.2M/month",
+    statLabel: "hardback binding capacity from machine list",
+  },
+  {
+    id: "clean-campus",
+    eyebrow: "Clean facility scale",
+    title: "A 24,000 sqm campus prepared for compliance-led production.",
+    body: "Wide clean aisles, inspection checkpoints and organized production areas support demanding international publishers and future machinery photography.",
+    stat: "24,000 sqm",
+    statLabel: "Dapeng New District facility",
+  },
+] as const;
+
+export const PROTOTYPING_STATS = [
+  {
+    value: "24-48h",
+    label: "working white dummy target",
+    note: "Custom structural mock-ups can move quickly before mass production decisions are locked.",
+  },
+  {
+    value: "7",
+    label: "master dummy artisans",
+    note: "Skilled makers measure, cut, fold and hand-bind early structures against tight schedules.",
+  },
+  {
+    value: "2",
+    label: "senior paper engineers",
+    note: "Paper engineers review die-cut guides, mechanisms, material risks and production feasibility.",
+  },
+] as const;
+
+export const CRAFT_FEATURES = [
+  {
+    id: "dummy-room",
+    title: "The dummy room runs ahead of production.",
+    body: "Seven skilled dummy makers and two paper engineers turn concepts into physical white dummies quickly, helping clients see risk before it reaches the line.",
+  },
+  {
+    id: "midday-rest",
+    title: "Rest is part of quality control.",
+    body: "After a communal hot lunch, the midday rest tradition gives operators, inspectors and office teams a proper reset before the afternoon shift.",
+  },
+  {
+    id: "human-handoff",
+    title: "Kind communication keeps complex work steady.",
+    body: "CSR desks, engineers and production leads keep questions visible so overseas publishers feel supported during tight schedules.",
+  },
+] as const;
+
+export const MALAYSIA_PARTNER = {
+  eyebrow: "Malaysia manufacturing partner",
+  title: "A China-plus manufacturing option for global publishers.",
+  body: "Dream Colour is preparing a Malaysia manufacturing partner option for publishers who need additional regional flexibility outside mainland China. The offer is positioned around supply-chain resilience, practical routing choices and careful quality alignment with the Dapeng team.",
+  points: [
+    "Additional manufacturing route outside mainland China",
+    "Useful option for North American, European and UK supply planning",
+    "Quality alignment led by Dream Colour engineering and inspection standards",
+  ],
+  mediaLabel: "Malaysia facility and production floor",
+} as const;
 
 export const CAPACITY_ROWS = [
   { product: "Saddle stitch", capacity: "2.2m", unit: "copies / month" },
@@ -380,6 +676,10 @@ export const WORK_CATEGORIES = [
   "Boxsets",
   "Components",
   "Picture Books",
+  "Luxury Slipcases",
+  "Custom Packaging",
+  "Advent Calendars",
+  "Puzzle & Game Sets",
 ] as const;
 
 export type WorkCategory = (typeof WORK_CATEGORIES)[number];
@@ -455,6 +755,38 @@ export const SELECTED_WORK = [
     image: workSoundModules,
     source: "https://www.dcprinthk.com/project/sound-modules/",
   },
+  {
+    title: "Luxury slipcases",
+    category: "Luxury Slipcases",
+    description:
+      "Premium slipcase programs for special editions, collector sets and high-value retail presentation.",
+    image: packagingImage,
+    source: SOURCE_LINKS.services,
+  },
+  {
+    title: "Custom packaging",
+    category: "Custom Packaging",
+    description:
+      "Rigid boxes, display structures and book-plus-packaging systems reviewed as one finished product.",
+    image: workBoxset,
+    source: SOURCE_LINKS.services,
+  },
+  {
+    title: "Advent calendars",
+    category: "Advent Calendars",
+    description:
+      "Multi-door seasonal formats that combine paper engineering, packing control and gift-led presentation.",
+    image: workNoveltyBooks,
+    source: SOURCE_LINKS.services,
+  },
+  {
+    title: "Puzzle and game sets",
+    category: "Puzzle & Game Sets",
+    description:
+      "Book, puzzle, card and activity sets built around durable components and clear assembly planning.",
+    image: samplesImage,
+    source: SOURCE_LINKS.services,
+  },
 ] satisfies Array<{
   title: string;
   category: Exclude<WorkCategory, "All">;
@@ -485,6 +817,14 @@ export const SHOWCASE_NAMES = [
   "Colouring books",
   "Puzzles",
   "Wire-O & Spiral",
+  "Luxury slipcases",
+  "Custom packaging",
+  "Advent calendars",
+  "Puzzle and game sets",
+  "Coffee table art books",
+  "Religious editions",
+  "Sprayed-edge trade titles",
+  "Gift sets",
 ] as const;
 
 export const SMART_IDEAS = [

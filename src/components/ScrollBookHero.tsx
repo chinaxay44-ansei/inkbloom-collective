@@ -350,7 +350,6 @@ export function ScrollBookHero() {
 
   return (
     <section
-      data-fluid-exclude
       ref={sectionRef}
       className="relative bg-black"
       style={{
@@ -372,8 +371,8 @@ export function ScrollBookHero() {
               {copy.hero.eyebrow}
             </p>
             <h1
-              className={`fluid-reactive display mt-5 text-[clamp(2.9rem,7.2vw,7rem)] leading-[0.88] text-foreground ${
-                language === "zh" ? "max-w-[9em]" : "max-w-[12ch]"
+              className={`cmyk-title display mt-5 text-[clamp(2.45rem,6.3vw,6.35rem)] leading-[0.9] ${
+                language === "zh" ? "max-w-[10em]" : "max-w-[16ch]"
               }`}
             >
               {copy.hero.title}

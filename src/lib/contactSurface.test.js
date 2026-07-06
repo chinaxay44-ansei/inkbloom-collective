@@ -30,10 +30,6 @@ assert(
   "home contact Start a project link should turn yellow when hovered",
 );
 assert(
-  contactRoute.includes("data-fluid-exclude"),
-  "the contact page should disable the fluid effect across the whole page",
-);
-assert(
   contactRoute.includes("text-xl") && contactRoute.includes("md:text-2xl"),
   "contact form field text should be larger",
 );

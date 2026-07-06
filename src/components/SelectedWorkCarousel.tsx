@@ -10,7 +10,7 @@ export function SelectedWorkCarousel() {
 
   return (
     <div
-      className="fluid-reactive selected-work-marquee mt-14 overflow-hidden"
+      className="selected-work-marquee mt-14 overflow-hidden"
       aria-label={copy.aria.selectedWork}
     >
       <div className="selected-work-track flex w-max">
@@ -30,7 +30,7 @@ export function SelectedWorkCarousel() {
               to="/portfolio"
               aria-hidden={duplicated || undefined}
               tabIndex={duplicated ? -1 : undefined}
-              className="fluid-reactive selected-work-card group block w-[78vw] max-w-[420px] shrink-0 overflow-hidden border-r border-border/40 bg-background sm:w-[46vw] md:w-[30vw] lg:w-[24vw] xl:w-[20vw]"
+              className="selected-work-card group block w-[78vw] max-w-[420px] shrink-0 overflow-hidden border-r border-border/40 bg-background sm:w-[46vw] md:w-[30vw] lg:w-[24vw] xl:w-[20vw]"
             >
               <img
                 src={work.image}

@@ -107,7 +107,7 @@ function PortfolioPage() {
 
       <section className="px-6 py-12 md:px-10 md:py-20">
         <div className="mx-auto max-w-[1600px]">
-          <div className="grid gap-px bg-border/40 md:grid-cols-5">
+          <div className="grid gap-6 md:grid-cols-3 xl:grid-cols-4">
             {filtered.map((work) => (
               <PortfolioWorkCard key={work.title} work={work} language={language} />
             ))}
@@ -164,9 +164,9 @@ function PortfolioWorkCard({ work, language }: { work: WorkItem; language: Langu
       href={`/contact?format=${encodeURIComponent(work.title)}`}
       style={style}
       onMouseEnter={() => setHoverTone((current) => getRandomWorkTone(current))}
-      className="group block overflow-hidden bg-background transition-colors duration-300 hover:bg-[var(--work-hover-bg)]"
+      className="group block overflow-hidden border border-border/50 bg-background transition-colors duration-300 hover:bg-[var(--work-hover-bg)]"
     >
-      <div className="flex aspect-[5/4] items-center justify-center bg-card/70 p-4 transition-colors duration-300 group-hover:bg-[var(--work-hover-bg)] md:p-5">
+      <div className="flex aspect-[5/4] items-center justify-center bg-card/70 p-7 transition-colors duration-300 group-hover:bg-[var(--work-hover-bg)] md:p-8">
         <img
           src={work.image}
           alt={title}

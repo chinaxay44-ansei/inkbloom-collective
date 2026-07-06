@@ -59,6 +59,12 @@ const PRODUCT_TYPES = [
   "Touch & feel",
   "Sound module books",
   "Boxsets",
+  "Luxury slipcases",
+  "Custom packaging",
+  "Advent calendars",
+  "Puzzle and game sets",
+  "Coffee table art books",
+  "Religious editions",
   "Packaging",
   "Other",
 ] as const;
@@ -196,7 +202,7 @@ function ContactPage() {
     "w-full border-b border-foreground/28 bg-transparent px-0 py-5 text-xl text-foreground outline-none transition-colors placeholder:text-foreground/90 focus:border-foreground md:text-2xl";
 
   return (
-    <div data-fluid-exclude>
+    <div>
       <section className="px-6 pt-36 pb-20 md:px-10 md:pt-52 md:pb-28">
         <div className="mx-auto grid max-w-[1600px] gap-12 md:grid-cols-12">
           <div className="md:col-span-7">

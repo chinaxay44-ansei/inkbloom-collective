@@ -4,6 +4,8 @@ import { PartnerLogoCarousel } from "../components/PartnerLogoCarousel";
 import {
   CERTIFICATIONS,
   COMPANY_FACTS,
+  CRAFT_FEATURES,
+  CULTURE_MOMENTS,
   FUTURE_FORMATS,
   PROCESS_IMAGES,
   SMART_IDEAS,
@@ -103,6 +105,113 @@ function AboutPage() {
         </div>
       </section>
 
+      <section className="border-t border-border/40 px-6 py-24 md:px-10 md:py-32">
+        <div className="mx-auto grid max-w-[1600px] gap-12 md:grid-cols-12">
+          <div className="md:col-span-5">
+            <p className="chapter-num">{copy.about.wellbeingEyebrow}</p>
+            <h2 className="display cmyk-title mt-5 text-[clamp(2.25rem,4.2vw,4.4rem)] leading-none">
+              {copy.about.wellbeingTitle}
+            </h2>
+          </div>
+          <div className="md:col-span-6 md:col-start-7">
+            <p className="text-base leading-relaxed text-foreground/74">
+              {copy.about.wellbeingBody}
+            </p>
+            <div className="mt-10 grid gap-5 md:grid-cols-3">
+              {CRAFT_FEATURES.map((feature) => {
+                const translated =
+                  language === "zh" ? DATA_TRANSLATIONS.craftFeatures[feature.id] : null;
+
+                return (
+                  <article key={feature.id} className="border border-border/55 bg-card p-5">
+                    <h3 className="display text-2xl leading-tight">
+                      {translated?.title ?? feature.title}
+                    </h3>
+                    <p className="mt-5 text-sm leading-relaxed text-foreground/68">
+                      {translated?.body ?? feature.body}
+                    </p>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+        <div className="mx-auto mt-12 grid max-w-[1600px] gap-6 md:grid-cols-2">
+          {CULTURE_MOMENTS.map((moment) => {
+            const translated =
+              language === "zh" ? DATA_TRANSLATIONS.cultureMoments[moment.id] : null;
+            const title = translated?.title ?? moment.title;
+            const body = translated?.body ?? moment.body;
+
+            return (
+              <article key={moment.id} className="overflow-hidden border border-border/55 bg-card">
+                <div className="relative aspect-[16/9] overflow-hidden">
+                  <img
+                    src={moment.image}
+                    alt={title}
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full object-cover"
+                  />
+                </div>
+                <div className="p-6">
+                  <span className="block h-1 w-10" style={{ backgroundColor: moment.accent }} />
+                  <h3 className="display mt-7 text-3xl leading-tight">{title}</h3>
+                  <p className="mt-5 text-sm leading-relaxed text-foreground/68">{body}</p>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="border-t border-border/40 bg-card px-6 py-24 md:px-10 md:py-32">
+        <div className="mx-auto grid max-w-[1600px] gap-12 md:grid-cols-12">
+          <div className="md:col-span-5">
+            <p className="chapter-num">{copy.malaysia.eyebrow}</p>
+            <h2 className="display cmyk-title mt-5 text-[clamp(2.25rem,4.2vw,4.4rem)] leading-none">
+              {copy.malaysia.title}
+            </h2>
+          </div>
+          <div className="md:col-span-6 md:col-start-7">
+            <p className="text-sm leading-relaxed text-foreground/72">{copy.malaysia.body}</p>
+            <div className="mt-8 grid gap-3">
+              {copy.malaysia.points.map((point) => (
+                <p
+                  key={point}
+                  className="border-l border-border/70 pl-4 text-sm text-foreground/70"
+                >
+                  {point}
+                </p>
+              ))}
+            </div>
+            <div className="mt-10 grid gap-4 md:grid-cols-2">
+              <div className="border border-dashed border-border/70 p-5">
+                <p className="chapter-num">{copy.malaysia.mediaLabel}</p>
+                <div
+                  className="mt-10 aspect-[4/3] border border-border/45"
+                  aria-hidden="true"
+                  style={{
+                    background:
+                      "linear-gradient(135deg, rgb(0 181 226 / 0.12), transparent 40%), rgb(255 255 255 / 0.03)",
+                  }}
+                />
+              </div>
+              <div className="border border-dashed border-border/70 p-5">
+                <p className="chapter-num">{copy.common.compliance}</p>
+                <div
+                  className="mt-10 aspect-[4/3] border border-border/45"
+                  aria-hidden="true"
+                  style={{
+                    background:
+                      "linear-gradient(135deg, rgb(255 212 0 / 0.14), transparent 40%), rgb(255 255 255 / 0.03)",
+                  }}
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="border-t border-border/40 bg-card">
         <div className="mx-auto grid max-w-[1600px] gap-12 px-6 py-24 md:grid-cols-12 md:px-10 md:py-32">
           <div className="md:col-span-4">
@@ -122,7 +231,7 @@ function AboutPage() {
         <div className="mx-auto grid max-w-[1600px] gap-12 md:grid-cols-12">
           <div className="md:col-span-4">
             <p className="chapter-num">{copy.sustainability.eyebrow}</p>
-            <h2 className="display fluid-reactive mt-5 text-[clamp(2.25rem,4.2vw,4.4rem)] leading-none">
+            <h2 className="display cmyk-title mt-5 text-[clamp(2.25rem,4.2vw,4.4rem)] leading-none">
               {copy.sustainability.title}
             </h2>
             <p className="mt-8 text-sm leading-relaxed text-foreground/68">
@@ -154,7 +263,7 @@ function AboutPage() {
         <div className="grid md:grid-cols-2">
           <div className="px-6 py-24 md:px-10 md:py-32">
             <p className="chapter-num">{copy.future.eyebrow}</p>
-            <h2 className="display fluid-reactive mt-5 text-[clamp(2.25rem,4.2vw,4.4rem)] leading-none">
+            <h2 className="display cmyk-title mt-5 text-[clamp(2.25rem,4.2vw,4.4rem)] leading-none">
               {copy.future.title}
             </h2>
             <p className="mt-8 max-w-xl text-sm leading-relaxed text-foreground/68">

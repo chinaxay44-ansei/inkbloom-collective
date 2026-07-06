@@ -5,9 +5,9 @@ import { useEffect, useRef, useState } from "react";
  * Canvas 2D simulation of CMYK droplets falling, splashing, and blooming
  * into a vivid ink pool that resolves into the Dream Colour wordmark.
  *
- * Strategy: avoids heavy WebGL fluid sim (which is fragile and large) while
- * still feeling premium. Respects prefers-reduced-motion and sessionStorage
- * to skip on repeat visits within a session.
+ * Strategy: stays in lightweight Canvas 2D while still feeling premium.
+ * Respects prefers-reduced-motion and sessionStorage to skip on repeat visits
+ * within a session.
  */
 export function InkIntro() {
   const [visible, setVisible] = useState(() => {

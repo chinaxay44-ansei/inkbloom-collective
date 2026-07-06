@@ -3,8 +3,8 @@
 TanStack Start site for Dream Colour Printing. The current build keeps the
 first-visit ink loader and the homepage scroll-scrub book animation, then uses a
 minimal editorial layout for company facts, capabilities, work, sustainability
-and contact content. Non-excluded editorial pages also use a lightweight WebGL
-fluid layer for white liquid motion and CMYK text reactions.
+and contact content. Large editorial titles use permanent CMYK color treatment,
+while supporting body copy stays in the white and muted-white reading system.
 
 ## Current Frontend Scope
 
@@ -44,8 +44,6 @@ Useful query parameters:
 - `?entryLoader=1` forces the first-visit loader for QA.
 - `?entryLoader=0` allows the app to skip the loader after the session has
   already marked it as seen.
-- `?fluidQA=1` triggers a development-only fluid test stroke on pages where the
-  fluid layer is allowed.
 
 ## Verification
 
@@ -59,14 +57,12 @@ Targeted behavioral checks for the custom interaction surfaces:
 ```powershell
 node src/lib/titleScale.test.js
 node src/lib/contactSurface.test.js
-node src/lib/fluidNoGoSurfaces.test.js
-node src/lib/fluidExclusionZones.test.ts
 ```
 
 Targeted lint for the currently maintained site files:
 
 ```powershell
-npx eslint src/data/dreamContent.ts src/components/SiteChrome.tsx src/components/InkIntro.tsx src/components/ScrollBookHero.tsx src/components/FluidDistortionOverlay.tsx src/components/PartnerLogoCarousel.tsx src/components/SelectedWorkCarousel.tsx src/components/MapRevealWindow.tsx src/lib/seo.ts src/routes/__root.tsx src/routes/index.tsx src/routes/about.tsx src/routes/capabilities.tsx src/routes/portfolio.tsx src/routes/people.tsx src/routes/sustainability.tsx src/routes/future-markets.tsx src/routes/contact.tsx src/routes/sitemap[.]xml.ts
+npx eslint src/data/dreamContent.ts src/components/SiteChrome.tsx src/components/InkIntro.tsx src/components/ScrollBookHero.tsx src/components/PartnerLogoCarousel.tsx src/components/SelectedWorkCarousel.tsx src/components/MapRevealWindow.tsx src/lib/seo.ts src/routes/__root.tsx src/routes/index.tsx src/routes/about.tsx src/routes/capabilities.tsx src/routes/portfolio.tsx src/routes/people.tsx src/routes/sustainability.tsx src/routes/future-markets.tsx src/routes/contact.tsx src/routes/sitemap[.]xml.ts
 ```
 
 Full `npm run lint` currently reports existing CRLF/Prettier errors in many
@@ -180,20 +176,16 @@ in `src/routes/__root.tsx`. The header and footer live in
   `/book-flip/frame-0001.jpg` through `/book-flip/frame-0145.jpg`.
 - The first-visit ink loader is independent from the homepage book animation and
   should remain the first visual entrance when enabled.
-- The fluid layer is mounted from `src/routes/__root.tsx` only after the loader
-  completes. It is disabled on `/contact`, reduced-motion environments,
-  coarse-pointer devices and Save-Data connections.
-- Elements matching links, buttons, inputs, images, video and
-  `[data-fluid-exclude]` are exclusion zones. The fixed header and homepage book
-  hero must always stay excluded.
-- Text color reactions are produced by the fluid text mask layer. Top navigation
-  text should never be included in those reactions.
+- The previous mouse-following fluid layer has been removed. Large editorial
+  headings that used the reveal effect now use the permanent `cmyk-title` class.
+- Keep body copy, captions, form labels and small metadata in the existing
+  foreground or muted-foreground white palette.
 - Homepage partner logos and selected work cards are carousels using old-site
   assets. Keep partner cells white and logos in their original color.
 - `MapRevealWindow` appears before the homepage contact section and uses
   `public/contact-map.png` as a half-height fixed-background reveal.
-- The `/contact` route is a no-fluid page. It does not render the public email
-  or phone number and keeps the form text large, white and readable.
+- The `/contact` route does not render the public email or phone number and keeps
+  the form text large, white and readable.
 
 ## Design Notes
 
