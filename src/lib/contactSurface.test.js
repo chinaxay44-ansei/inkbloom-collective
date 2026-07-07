@@ -27,7 +27,7 @@ assert(
 );
 assert(
   homeRoute.includes("hover:text-ink-yellow"),
-  "home contact Start a project link should turn yellow when hovered",
+  "home project brief link should turn yellow when hovered",
 );
 assert(
   contactRoute.includes("text-xl") && contactRoute.includes("md:text-2xl"),

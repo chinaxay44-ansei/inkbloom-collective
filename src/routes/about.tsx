@@ -2,31 +2,28 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { PartnerLogoCarousel } from "../components/PartnerLogoCarousel";
 import {
-  CERTIFICATIONS,
   COMPANY_FACTS,
   CRAFT_FEATURES,
   CULTURE_MOMENTS,
-  FUTURE_FORMATS,
   PROCESS_IMAGES,
-  SMART_IDEAS,
 } from "../data/dreamContent";
-import { DATA_TRANSLATIONS, translateValue, useCopy, useI18n } from "../lib/i18n";
+import { DATA_TRANSLATIONS, useCopy, useI18n } from "../lib/i18n";
 import { absoluteUrl } from "../lib/seo";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "Journey — Dream Colour Printing" },
+      { title: "About — Dream Colour Printing" },
       {
         name: "description",
         content:
-          "Dream Colour Printing's journey, factory culture, certified production, material thinking and future paper-led book formats.",
+          "Dream Colour Printing is a family-owned Guangdong printing company founded in 2000, with certified production, factory culture and trusted publishing partnerships.",
       },
-      { property: "og:title", content: "Journey — Dream Colour Printing" },
+      { property: "og:title", content: "About — Dream Colour Printing" },
       {
         property: "og:description",
         content:
-          "A human factory story across leadership, culture, children's book manufacturing, sustainability and future formats.",
+          "Company story, family ownership, Dapeng campus culture, certifications and publishing partner trust at Dream Colour Printing.",
       },
       { property: "og:url", content: absoluteUrl("/about") },
     ],
@@ -164,54 +161,6 @@ function AboutPage() {
         </div>
       </section>
 
-      <section className="border-t border-border/40 bg-card px-6 py-24 md:px-10 md:py-32">
-        <div className="mx-auto grid max-w-[1600px] gap-12 md:grid-cols-12">
-          <div className="md:col-span-5">
-            <p className="chapter-num">{copy.malaysia.eyebrow}</p>
-            <h2 className="display cmyk-title mt-5 text-[clamp(2rem,4.2vw,4.25rem)] leading-none">
-              {copy.malaysia.title}
-            </h2>
-          </div>
-          <div className="md:col-span-6 md:col-start-7">
-            <p className="text-sm leading-relaxed text-foreground/72">{copy.malaysia.body}</p>
-            <div className="mt-8 grid gap-3">
-              {copy.malaysia.points.map((point) => (
-                <p
-                  key={point}
-                  className="border-l border-border/70 pl-4 text-sm text-foreground/70"
-                >
-                  {point}
-                </p>
-              ))}
-            </div>
-            <div className="mt-10 grid gap-4 md:grid-cols-2">
-              <div className="border border-dashed border-border/70 p-5">
-                <p className="chapter-num">{copy.malaysia.mediaLabel}</p>
-                <div
-                  className="mt-10 aspect-[4/3] border border-border/45"
-                  aria-hidden="true"
-                  style={{
-                    background:
-                      "linear-gradient(135deg, rgb(0 181 226 / 0.12), transparent 40%), rgb(255 255 255 / 0.03)",
-                  }}
-                />
-              </div>
-              <div className="border border-dashed border-border/70 p-5">
-                <p className="chapter-num">{copy.common.compliance}</p>
-                <div
-                  className="mt-10 aspect-[4/3] border border-border/45"
-                  aria-hidden="true"
-                  style={{
-                    background:
-                      "linear-gradient(135deg, rgb(255 212 0 / 0.14), transparent 40%), rgb(255 255 255 / 0.03)",
-                  }}
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <section className="border-t border-border/40 bg-card">
         <div className="mx-auto grid max-w-[1600px] gap-12 px-6 py-24 md:grid-cols-12 md:px-10 md:py-32">
           <div className="md:col-span-4">
@@ -221,92 +170,6 @@ function AboutPage() {
             </h2>
           </div>
           <PartnerLogoCarousel className="md:col-span-7 md:col-start-6" />
-        </div>
-      </section>
-
-      <section
-        id="sustainability"
-        className="border-t border-border/40 px-6 py-24 md:px-10 md:py-32"
-      >
-        <div className="mx-auto grid max-w-[1600px] gap-12 md:grid-cols-12">
-          <div className="md:col-span-4">
-            <p className="chapter-num">{copy.sustainability.eyebrow}</p>
-            <h2 className="display cmyk-title mt-5 text-[clamp(2rem,4.2vw,4.25rem)] leading-none">
-              {copy.sustainability.title}
-            </h2>
-            <p className="mt-8 text-sm leading-relaxed text-foreground/68">
-              {copy.sustainability.intro}
-            </p>
-          </div>
-          <div className="md:col-span-7 md:col-start-6">
-            <p className="chapter-num">{copy.common.certifications}</p>
-            <div className="mt-8 grid gap-px bg-border/40 sm:grid-cols-2 lg:grid-cols-3">
-              {CERTIFICATIONS.map((cert) => (
-                <p key={cert} className="bg-background p-5 text-base text-foreground/86">
-                  {cert}
-                </p>
-              ))}
-            </div>
-            <div className="mt-10 grid gap-px bg-border/40 md:grid-cols-2">
-              <p className="bg-background p-7 text-sm leading-relaxed text-foreground/72">
-                {copy.sustainability.proofOne}
-              </p>
-              <p className="bg-background p-7 text-sm leading-relaxed text-foreground/72">
-                {copy.sustainability.proofTwo}
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="future-markets" className="border-t border-border/40 bg-card">
-        <div className="grid md:grid-cols-2">
-          <div className="px-6 py-24 md:px-10 md:py-32">
-            <p className="chapter-num">{copy.future.eyebrow}</p>
-            <h2 className="display cmyk-title mt-5 text-[clamp(2rem,4.2vw,4.25rem)] leading-none">
-              {copy.future.title}
-            </h2>
-            <p className="mt-8 max-w-xl text-sm leading-relaxed text-foreground/68">
-              {copy.future.intro}
-            </p>
-            <div className="mt-10 space-y-4">
-              {SMART_IDEAS.map((idea) => (
-                <p
-                  key={idea}
-                  className="border-l border-border/70 pl-4 text-sm leading-relaxed text-foreground/72"
-                >
-                  {translateValue(language, DATA_TRANSLATIONS.smartIdeas, idea)}
-                </p>
-              ))}
-            </div>
-          </div>
-          <div className="relative min-h-[520px] overflow-hidden border-t border-border/40 md:border-l md:border-t-0">
-            <img
-              src={PROCESS_IMAGES.samples}
-              alt={copy.aria.samples}
-              loading="lazy"
-              className="absolute inset-0 h-full w-full object-cover"
-            />
-          </div>
-        </div>
-        <div className="mx-auto max-w-[1600px] px-6 pb-24 md:px-10 md:pb-32">
-          <p className="chapter-num">{copy.future.directions}</p>
-          <div className="mt-10 grid gap-px bg-border/40 md:grid-cols-4">
-            {FUTURE_FORMATS.map((format) => (
-              <article key={format.title} className="bg-background p-7">
-                <h3 className="display text-3xl leading-tight">
-                  {language === "zh"
-                    ? (DATA_TRANSLATIONS.futureFormats[format.title]?.title ?? format.title)
-                    : format.title}
-                </h3>
-                <p className="mt-6 text-sm leading-relaxed text-foreground/68">
-                  {language === "zh"
-                    ? (DATA_TRANSLATIONS.futureFormats[format.title]?.body ?? format.body)
-                    : format.body}
-                </p>
-              </article>
-            ))}
-          </div>
         </div>
       </section>
 

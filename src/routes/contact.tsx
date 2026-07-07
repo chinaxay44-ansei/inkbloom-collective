@@ -9,13 +9,13 @@ import { absoluteUrl } from "../lib/seo";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact — Dream Colour Printing" },
+      { title: "Project Brief — Dream Colour Printing" },
       {
         name: "description",
         content:
           "Prepare a printing brief for Dream Colour Printing with format, quantity, market, timeline, binding, finishing, packing and delivery details.",
       },
-      { property: "og:title", content: "Contact — Dream Colour Printing" },
+      { property: "og:title", content: "Project Brief — Dream Colour Printing" },
       {
         property: "og:description",
         content:

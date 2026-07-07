@@ -91,11 +91,9 @@ export function ScrollBookHero() {
   const previousScrollTimeRef = useRef(0);
   const projectedMomentumRef = useRef(0);
   const drawnFrameRef = useRef(0);
-  const frameStateRef = useRef(0);
   const scrollAnimationFrameRef = useRef(0);
   const playbackAnimationFrameRef = useRef(0);
   const lastPlaybackTimeRef = useRef(0);
-  const [frame, setFrame] = useState(0);
   const reducedMotion = usePrefersReducedMotion();
 
   useEffect(() => {
@@ -126,11 +124,6 @@ export function ScrollBookHero() {
       const nextFrame = clampFrameIndex(targetFrame);
 
       drawFrame(nextFrame);
-
-      if (frameStateRef.current !== nextFrame) {
-        frameStateRef.current = nextFrame;
-        setFrame(nextFrame);
-      }
     };
 
     const currentProjectedMomentum = (now: number) => {
@@ -345,8 +338,6 @@ export function ScrollBookHero() {
     };
   }, [reducedMotion]);
 
-  const progress = BOOK_FLIP_FRAME_COUNT > 1 ? frame / (BOOK_FLIP_FRAME_COUNT - 1) : 0;
-
   return (
     <section
       ref={sectionRef}
@@ -365,30 +356,19 @@ export function ScrollBookHero() {
           }}
         />
         <div className="relative z-10 mx-auto flex h-full max-w-[1600px] flex-col px-6 pb-14 pt-32 md:px-12 md:pb-18 md:pt-40">
-          <div className="mt-auto max-w-4xl">
+          <div className="mx-auto mt-auto max-w-3xl text-center md:mb-10">
             <h1
-              className={`cmyk-title display text-[clamp(2rem,4.2vw,4.25rem)] leading-none ${
-                language === "zh" ? "max-w-[10em]" : "max-w-[16ch]"
+              className={`font-normal leading-[1.04] tracking-normal text-foreground ${
+                language === "zh"
+                  ? "mx-auto max-w-[11em] text-[clamp(2.25rem,4.1vw,4.5rem)]"
+                  : "mx-auto max-w-[15ch] text-[clamp(2.45rem,4.4vw,4.8rem)]"
               }`}
             >
               {copy.hero.title}
             </h1>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-foreground/76 md:text-lg">
+            <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-foreground/72 md:text-lg">
               {copy.hero.body}
             </p>
-          </div>
-
-          <div
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-foreground/16"
-            aria-hidden="true"
-          >
-            <div
-              className="h-full bg-ink-yellow"
-              style={{
-                transform: `scaleX(${progress})`,
-                transformOrigin: "left center",
-              }}
-            />
           </div>
         </div>
       </div>

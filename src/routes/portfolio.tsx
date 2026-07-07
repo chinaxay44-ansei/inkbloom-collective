@@ -45,17 +45,17 @@ function getRandomWorkTone(current: WorkHoverTone) {
 export const Route = createFileRoute("/portfolio")({
   head: () => ({
     meta: [
-      { title: "Work — Dream Colour Printing" },
+      { title: "Formats — Dream Colour Printing" },
       {
         name: "description",
         content:
-          "Selected Dream Colour Printing formats across board books, novelty books, components, boxsets, picture books and paper-led production ideas.",
+          "Brief-ready Dream Colour Printing product formats across board books, novelty books, components, boxsets, picture books, slipcases, packaging and paper-led ideas.",
       },
-      { property: "og:title", content: "Work — Dream Colour Printing" },
+      { property: "og:title", content: "Formats — Dream Colour Printing" },
       {
         property: "og:description",
         content:
-          "Selected production formats and brief-ready references from Dream Colour Printing.",
+          "Public product format references for shaping a Dream Colour Printing project brief.",
       },
       { property: "og:url", content: absoluteUrl("/portfolio") },
     ],

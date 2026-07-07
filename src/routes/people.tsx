@@ -28,13 +28,13 @@ import { absoluteUrl } from "../lib/seo";
 export const Route = createFileRoute("/people")({
   head: () => ({
     meta: [
-      { title: "People — Dream Colour Printing" },
+      { title: "Team — Dream Colour Printing" },
       {
         name: "description",
         content:
-          "Meet Dream Colour Printing's leadership, global territory desks, CSR support teams, factory culture and skilled dummy makers.",
+          "Meet Dream Colour Printing's leadership, global territory desks, CSR support teams, regional handoff model, factory culture and skilled dummy makers.",
       },
-      { property: "og:title", content: "People — Dream Colour Printing" },
+      { property: "og:title", content: "Team — Dream Colour Printing" },
       {
         property: "og:description",
         content:

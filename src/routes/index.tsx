@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useMemo, useRef } from "react";
 
 import { PartnerLogoCarousel } from "../components/PartnerLogoCarousel";
 import { MapRevealWindow } from "../components/MapRevealWindow";
@@ -7,14 +8,11 @@ import { ScrollBookHero } from "../components/ScrollBookHero";
 import { bookFlipFrameUrl } from "../lib/bookFlipFrames";
 import { absoluteUrl } from "../lib/seo";
 import {
-  CAPACITY_ROWS,
-  CERTIFICATIONS,
   COMPANY_FACTS,
+  FACTORY_VISUALS,
   HOMEPAGE_FLAGSHIP_METRICS,
   HOMEPAGE_SHOWCASE_FRAMES,
-  NPD_POINTS,
   PAPER_MATERIAL_SAMPLE_IMAGE,
-  PRESS_FLEET_TOTAL,
   SMART_IDEAS,
 } from "../data/dreamContent";
 import { DATA_TRANSLATIONS, translateValue, useCopy, useI18n } from "../lib/i18n";
@@ -66,41 +64,7 @@ function HomePage() {
         </div>
       </section>
 
-      <section className="border-t border-border/40 bg-card">
-        <div className="mx-auto grid max-w-[1600px] gap-12 px-6 py-24 md:grid-cols-12 md:px-10 md:py-32">
-          <div className="md:col-span-5">
-            <p className="chapter-num">{copy.home.narrative.eyebrow}</p>
-            <h2 className="cmyk-title display mt-5 text-[clamp(2rem,4.2vw,4.25rem)] leading-none">
-              {copy.home.narrative.title}
-            </h2>
-          </div>
-          <div className="md:col-span-6 md:col-start-7">
-            <p className="text-base leading-relaxed text-foreground/74">
-              {copy.home.narrative.body}
-            </p>
-            <div className="mt-10 grid gap-4 md:grid-cols-3">
-              {HOMEPAGE_FLAGSHIP_METRICS.map((metric) => {
-                const translated =
-                  language === "zh"
-                    ? DATA_TRANSLATIONS.homepageFlagshipMetrics[metric.value]
-                    : null;
-
-                return (
-                  <article key={metric.value} className="border border-border/55 bg-background p-5">
-                    <p className="display text-4xl text-ink-yellow">{metric.value}</p>
-                    <p className="mono mt-3 text-[10px] uppercase text-muted-foreground">
-                      {translated?.label ?? metric.label}
-                    </p>
-                    <p className="mt-4 text-sm leading-relaxed text-foreground/64">
-                      {translated?.note ?? metric.note}
-                    </p>
-                  </article>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </section>
+      <HomeScrollStorySection />
 
       <section className="border-t border-border/40">
         <div className="mx-auto max-w-[1600px] px-6 py-24 md:px-10 md:py-32">
@@ -131,71 +95,6 @@ function HomePage() {
                 </p>
               </article>
             ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="border-t border-border/40">
-        <div className="mx-auto grid max-w-[1600px] gap-12 px-6 py-28 md:grid-cols-12 md:px-10 md:py-36">
-          <div className="md:col-span-4">
-            <p className="chapter-num">{copy.home.capabilities.eyebrow}</p>
-            <h2 className="cmyk-title display mt-5 max-w-md text-[clamp(2rem,4.2vw,4.25rem)] leading-none">
-              {copy.home.capabilities.title}
-            </h2>
-            <p className="mt-7 max-w-sm text-foreground/70">{copy.home.capabilities.body}</p>
-            <Link
-              to="/capabilities"
-              className="mono mt-8 inline-flex border-b border-foreground/40 pb-1 text-[10px] uppercase"
-            >
-              {copy.common.viewCapabilities}
-            </Link>
-          </div>
-
-          <div className="md:col-span-7 md:col-start-6">
-            <div className="mb-8 border border-border/50 bg-card p-6">
-              <p className="chapter-num">{copy.capabilities.pressFleet}</p>
-              <div className="mt-5 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-                <div>
-                  <p className="display text-5xl text-ink-yellow">{PRESS_FLEET_TOTAL.value}</p>
-                  <p className="mono mt-2 text-[10px] uppercase text-muted-foreground">
-                    {language === "zh"
-                      ? DATA_TRANSLATIONS.pressFleetTotal.label
-                      : PRESS_FLEET_TOTAL.label}
-                  </p>
-                </div>
-                <p className="max-w-md text-sm leading-relaxed text-foreground/68">
-                  {language === "zh"
-                    ? DATA_TRANSLATIONS.pressFleetTotal.note
-                    : PRESS_FLEET_TOTAL.note}
-                </p>
-              </div>
-            </div>
-            <div className="grid gap-px bg-border/40 sm:grid-cols-2">
-              {CAPACITY_ROWS.slice(0, 6).map((row) => (
-                <div key={row.product} className="flex items-end justify-between gap-6 bg-card p-6">
-                  <div>
-                    <p className="text-sm text-foreground/80">
-                      {translateValue(language, DATA_TRANSLATIONS.capacityProducts, row.product)}
-                    </p>
-                    <p className="mono mt-2 text-[10px] uppercase text-muted-foreground">
-                      {translateValue(language, DATA_TRANSLATIONS.units, row.unit)}
-                    </p>
-                  </div>
-                  <p className="display text-4xl text-ink-yellow">{row.capacity}</p>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-10 grid gap-3 sm:grid-cols-2">
-              {NPD_POINTS.map((point) => (
-                <p
-                  key={point}
-                  className="border-l border-border/70 pl-4 text-sm text-foreground/70"
-                >
-                  {translateValue(language, DATA_TRANSLATIONS.npdPoints, point)}
-                </p>
-              ))}
-            </div>
           </div>
         </div>
       </section>
@@ -260,43 +159,6 @@ function HomePage() {
       </section>
 
       <section className="border-t border-border/40">
-        <div className="grid md:grid-cols-2">
-          <div className="px-6 py-24 md:px-10 md:py-32">
-            <p className="chapter-num">{copy.home.materials.eyebrow}</p>
-            <h2 className="cmyk-title display mt-5 max-w-lg text-[clamp(2rem,3.8vw,3.75rem)] leading-none">
-              {copy.home.materials.title}
-            </h2>
-            <div className="mt-10 space-y-4">
-              {SMART_IDEAS.slice(0, 4).map((idea) => (
-                <p
-                  key={idea}
-                  className="max-w-xl border-l border-border/70 pl-4 text-sm leading-relaxed text-foreground/70"
-                >
-                  {translateValue(language, DATA_TRANSLATIONS.smartIdeas, idea)}
-                </p>
-              ))}
-            </div>
-          </div>
-
-          <div className="relative min-h-[520px] overflow-hidden border-t border-border/40 md:border-l md:border-t-0">
-            <img
-              src={PAPER_MATERIAL_SAMPLE_IMAGE}
-              alt={copy.aria.paperMaterials}
-              loading="lazy"
-              className="absolute inset-0 h-full w-full object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-background via-background/35 to-transparent" />
-            <div className="absolute bottom-0 left-0 right-0 p-6 md:p-10">
-              <p className="chapter-num">{copy.common.certifications}</p>
-              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-foreground/80">
-                {CERTIFICATIONS.slice(0, 7).join(" / ")}
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="border-t border-border/40">
         <div className="mx-auto grid max-w-[1600px] gap-12 px-6 py-24 md:grid-cols-12 md:px-10 md:py-32">
           <div className="md:col-span-5">
             <p className="chapter-num">{copy.common.partners}</p>
@@ -332,5 +194,353 @@ function HomePage() {
         </div>
       </section>
     </>
+  );
+}
+
+type HomeScrollStoryKind = "factory" | "manufacturing" | "materials";
+
+type HomeScrollStoryChapter = {
+  id: string;
+  eyebrow: string;
+  body: string;
+  image: string;
+  imageAlt: string;
+  secondaryImage?: string;
+  secondaryImageAlt?: string;
+  kind: HomeScrollStoryKind;
+  cta?: {
+    to: "/capabilities";
+    label: string;
+  };
+};
+
+function HomeScrollStorySection() {
+  const copy = useCopy();
+  const { language } = useI18n();
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const factoryVisual =
+    FACTORY_VISUALS.find((visual) => visual.id === "custom-machinery") ?? FACTORY_VISUALS[0];
+  const manufacturingVisual =
+    FACTORY_VISUALS.find((visual) => visual.id === "automation") ?? factoryVisual;
+  const materialVisual =
+    FACTORY_VISUALS.find((visual) => visual.id === "material-detail") ?? manufacturingVisual;
+  const translatedFactoryVisual =
+    language === "zh" ? DATA_TRANSLATIONS.factoryVisuals[factoryVisual.id] : null;
+  const translatedManufacturingVisual =
+    language === "zh" ? DATA_TRANSLATIONS.factoryVisuals[manufacturingVisual.id] : null;
+  const translatedMaterialVisual =
+    language === "zh" ? DATA_TRANSLATIONS.factoryVisuals[materialVisual.id] : null;
+
+  const chapters = useMemo<HomeScrollStoryChapter[]>(
+    () => [
+      {
+        id: "factory",
+        eyebrow: copy.home.narrative.eyebrow,
+        body: copy.home.narrative.body,
+        image: factoryVisual.image,
+        imageAlt: translatedFactoryVisual?.title ?? factoryVisual.title,
+        kind: "factory",
+      },
+      {
+        id: "manufacturing",
+        eyebrow: copy.home.capabilities.eyebrow,
+        body: copy.home.capabilities.body,
+        image: manufacturingVisual.image,
+        imageAlt: translatedManufacturingVisual?.title ?? manufacturingVisual.title,
+        kind: "manufacturing",
+        cta: {
+          to: "/capabilities",
+          label: copy.common.viewCapabilities,
+        },
+      },
+      {
+        id: "materials",
+        eyebrow: copy.home.materials.eyebrow,
+        body: "",
+        image: PAPER_MATERIAL_SAMPLE_IMAGE,
+        imageAlt: copy.aria.paperMaterials,
+        secondaryImage: materialVisual.image,
+        secondaryImageAlt: translatedMaterialVisual?.title ?? materialVisual.title,
+        kind: "materials",
+      },
+    ],
+    [
+      copy.aria.paperMaterials,
+      copy.common.viewCapabilities,
+      copy.home.capabilities.body,
+      copy.home.capabilities.eyebrow,
+      copy.home.materials.eyebrow,
+      copy.home.narrative.body,
+      copy.home.narrative.eyebrow,
+      factoryVisual.image,
+      factoryVisual.title,
+      manufacturingVisual.image,
+      manufacturingVisual.title,
+      materialVisual.image,
+      materialVisual.title,
+      translatedFactoryVisual?.title,
+      translatedMaterialVisual?.title,
+      translatedManufacturingVisual?.title,
+    ],
+  );
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    let frame = 0;
+    let stopped = false;
+    let renderedPosition = 0;
+    let lastIndex = -1;
+
+    const sync = () => {
+      const rect = section.getBoundingClientRect();
+      const scrollable = Math.max(1, rect.height - window.innerHeight);
+      const rawProgress = Math.min(1, Math.max(0, -rect.top / scrollable));
+      const targetPosition = rawProgress * (chapters.length - 1);
+
+      renderedPosition += (targetPosition - renderedPosition) * 0.16;
+      if (Math.abs(targetPosition - renderedPosition) < 0.001) {
+        renderedPosition = targetPosition;
+      }
+
+      const activeIndex = Math.min(chapters.length - 1, Math.max(0, Math.round(renderedPosition)));
+      const translate = -(renderedPosition * 100) / chapters.length;
+
+      section.style.setProperty("--story-translate", `${translate}%`);
+
+      if (activeIndex !== lastIndex) {
+        lastIndex = activeIndex;
+        section.dataset.activeIndex = String(activeIndex);
+        section
+          .querySelector("[data-story-count-current]")
+          ?.replaceChildren(String(activeIndex + 1).padStart(2, "0"));
+      }
+    };
+
+    const tick = () => {
+      sync();
+      if (!stopped) frame = window.requestAnimationFrame(tick);
+    };
+
+    frame = window.requestAnimationFrame(tick);
+
+    return () => {
+      stopped = true;
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, [chapters.length]);
+
+  return (
+    <section
+      ref={sectionRef}
+      className="home-scroll-story border-t border-border/40 bg-background"
+      data-active-index="0"
+    >
+      <div className="hidden lg:block lg:h-[360vh]">
+        <div className="sticky top-0 h-screen overflow-hidden">
+          <div className="home-story-stage mx-auto grid h-screen w-full max-w-[1680px] grid-cols-[minmax(320px,0.36fr)_minmax(0,0.64fr)] gap-0 px-0">
+            <div className="relative flex h-screen items-center border-r border-border/35">
+              {chapters.map((chapter) => (
+                <div
+                  key={chapter.id}
+                  data-story-copy={chapter.id}
+                  className="home-story-copy absolute inset-0 flex flex-col justify-center px-[clamp(2.5rem,4.2vw,4.75rem)]"
+                >
+                  <h2 className="mx-auto max-w-[380px] text-center text-[clamp(2.15rem,3.15vw,3.35rem)] font-normal leading-[1.06] tracking-normal text-foreground">
+                    {chapter.eyebrow}
+                  </h2>
+                  {chapter.body ? (
+                    <p className="mx-auto mt-[clamp(4rem,12vh,7.5rem)] max-w-[360px] text-left text-[16px] leading-[1.48] text-foreground/56">
+                      {chapter.body}
+                    </p>
+                  ) : null}
+                  <StoryTextDetails chapter={chapter} language={language} />
+                  {chapter.cta ? (
+                    <Link
+                      to={chapter.cta.to}
+                      className="contact-hover-link mono mt-10 inline-flex w-fit border-b border-foreground/40 pb-1 text-[10px] uppercase"
+                    >
+                      {chapter.cta.label}
+                    </Link>
+                  ) : null}
+                </div>
+              ))}
+
+              <div className="absolute bottom-10 left-[clamp(2.5rem,4.2vw,4.75rem)] flex items-center gap-3">
+                {chapters.map((chapter) => (
+                  <span key={chapter.id} data-story-progress={chapter.id} className="h-px w-12" />
+                ))}
+                <span className="mono text-[10px] uppercase text-muted-foreground">
+                  <span data-story-count-current>01</span> /{" "}
+                  {String(chapters.length).padStart(2, "0")}
+                </span>
+              </div>
+            </div>
+
+            <div className="relative flex h-screen items-center overflow-hidden py-8 pl-8 pr-10">
+              <div
+                className="home-story-media-track w-full"
+                style={{ height: `${chapters.length * 100}%` }}
+              >
+                {chapters.map((chapter) => (
+                  <div
+                    key={chapter.id}
+                    data-story-media={chapter.id}
+                    className="home-story-media-item flex items-center"
+                    style={{ height: `${100 / chapters.length}%` }}
+                  >
+                    <div className="h-[84vh] min-h-[640px] w-full">
+                      <StoryMediaPanel chapter={chapter} language={language} variant="desktop" />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="space-y-8 px-6 py-20 lg:hidden">
+        {chapters.map((chapter) => (
+          <article key={chapter.id} className="border border-border/45 bg-card">
+            <div className="p-6">
+              <h2 className="text-[clamp(2.2rem,9vw,3.4rem)] font-normal leading-[1.05] tracking-normal text-foreground">
+                {chapter.eyebrow}
+              </h2>
+              {chapter.body ? (
+                <p className="mt-8 text-sm leading-relaxed text-foreground/72">{chapter.body}</p>
+              ) : null}
+              <StoryTextDetails chapter={chapter} language={language} />
+              {chapter.cta ? (
+                <Link
+                  to={chapter.cta.to}
+                  className="contact-hover-link mono mt-8 inline-flex border-b border-foreground/40 pb-1 text-[10px] uppercase"
+                >
+                  {chapter.cta.label}
+                </Link>
+              ) : null}
+            </div>
+            <StoryMediaPanel chapter={chapter} language={language} variant="mobile" />
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function StoryTextDetails({
+  chapter,
+  language,
+}: {
+  chapter: HomeScrollStoryChapter;
+  language: "en" | "zh";
+}) {
+  if (chapter.kind === "materials") {
+    return (
+      <div className="mx-auto mt-[clamp(3rem,9vh,5.5rem)] max-w-[360px] space-y-4">
+        {SMART_IDEAS.slice(0, 4).map((idea) => (
+          <p
+            key={idea}
+            className="border-l border-border/55 pl-4 text-[15px] leading-[1.45] text-foreground/58"
+          >
+            {translateValue(language, DATA_TRANSLATIONS.smartIdeas, idea)}
+          </p>
+        ))}
+      </div>
+    );
+  }
+
+  return null;
+}
+
+function StoryMediaPanel({
+  chapter,
+  language,
+  variant,
+}: {
+  chapter: HomeScrollStoryChapter;
+  language: "en" | "zh";
+  variant: "desktop" | "mobile";
+}) {
+  const compact = variant === "mobile";
+  const materialPrimaryClass = compact ? "h-[300px]" : "";
+  const materialSecondaryClass = compact ? "h-[260px]" : "";
+
+  if (chapter.kind === "factory") {
+    return (
+      <article className="flex h-full flex-col overflow-hidden border border-border/45 bg-card">
+        <div className={`relative overflow-hidden ${compact ? "h-[360px]" : "flex-1"}`}>
+          <img
+            src={chapter.image}
+            alt={chapter.imageAlt}
+            loading="lazy"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent" />
+        </div>
+        <div className="grid border-t border-border/55 sm:grid-cols-3">
+          {HOMEPAGE_FLAGSHIP_METRICS.map((metric) => {
+            const translated =
+              language === "zh" ? DATA_TRANSLATIONS.homepageFlagshipMetrics[metric.value] : null;
+
+            return (
+              <article
+                key={metric.value}
+                className="border-b border-border/55 p-5 sm:border-b-0 sm:border-r sm:last:border-r-0"
+              >
+                <p className="display text-4xl text-ink-yellow md:text-5xl">{metric.value}</p>
+                <p className="mono mt-3 text-[10px] uppercase text-muted-foreground">
+                  {translated?.label ?? metric.label}
+                </p>
+              </article>
+            );
+          })}
+        </div>
+      </article>
+    );
+  }
+
+  if (chapter.kind === "manufacturing") {
+    return (
+      <article className="flex h-full flex-col overflow-hidden border border-border/45 bg-card">
+        <div className={`relative overflow-hidden ${compact ? "h-[360px]" : "flex-1"}`}>
+          <img
+            src={chapter.image}
+            alt={chapter.imageAlt}
+            loading="lazy"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/24 to-transparent" />
+        </div>
+      </article>
+    );
+  }
+
+  return (
+    <article
+      className={`grid h-full overflow-hidden ${
+        compact ? "gap-3" : "grid-rows-[1.05fr_0.8fr] gap-4"
+      }`}
+    >
+      <div className={`relative overflow-hidden border border-border/45 ${materialPrimaryClass}`}>
+        <img
+          src={chapter.image}
+          alt={chapter.imageAlt}
+          loading="lazy"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
+      </div>
+      <div className={`relative overflow-hidden border border-border/45 ${materialSecondaryClass}`}>
+        <img
+          src={chapter.secondaryImage ?? chapter.image}
+          alt={chapter.secondaryImageAlt ?? chapter.imageAlt}
+          loading="lazy"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-background/78 via-transparent to-transparent" />
+      </div>
+    </article>
   );
 }

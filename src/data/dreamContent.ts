@@ -4,6 +4,17 @@ import capMachineryImage from "../assets/cap-machinery.jpg";
 import capPaperImage from "../assets/cap-paper.jpg";
 import cultureDinnerImage from "../assets/culture-dinner.jpg";
 import cultureNaptimeImage from "../assets/culture-naptime.jpg";
+import equipmentBoardBookBindingImage from "../assets/equipment/board-book-binding.webp";
+import equipmentCaseHardcoverImage from "../assets/equipment/case-hardcover.webp";
+import equipmentCustomAssemblyImage from "../assets/equipment/custom-assembly.webp";
+import equipmentDieCuttingImage from "../assets/equipment/die-cutting.webp";
+import equipmentFoldingLineImage from "../assets/equipment/folding-line.webp";
+import equipmentHeidelbergPressImage from "../assets/equipment/heidelberg-press.webp";
+import equipmentPackagingLineImage from "../assets/equipment/packaging-line.webp";
+import equipmentPerfectBindingImage from "../assets/equipment/perfect-binding.webp";
+import equipmentPrepressImage from "../assets/equipment/prepress-ctp.webp";
+import equipmentSectionSewingImage from "../assets/equipment/section-sewing.webp";
+import equipmentSurfaceFinishingImage from "../assets/equipment/surface-finishing.webp";
 import founderAlbertImage from "../assets/founder-albert.jpg";
 import leaderSnowyImage from "../assets/leader-snowy.jpg";
 
@@ -100,12 +111,12 @@ export const LEADERSHIP_STORIES = [
     image: leaderSnowyImage,
     accent: "var(--ink-cyan)",
     paragraphs: [
-      "Snowy Peng carries Dream Colour's culture into its next stage with strategic rigor, empathetic communication and uncompromised quality oversight.",
-      "Her leadership bridges German precision engineering with responsive publisher care, giving CSR desks, inspection teams and the prototyping lab room to solve problems early.",
+      "As one of the few women executives in the global heavy-printing industry, Snowy Peng brings strategic rigor, empathetic communication and uncompromising quality standards to Dream Colour's next stage.",
+      "She champions an inclusive, people-first factory culture, connecting German precision engineering with warm, efficient collaboration so global publishing clients can move complex briefs with confidence.",
     ],
     details: [
       "Leads alongside Albert across customer, production and team decisions.",
-      "Champions an inclusive, family-first factory culture across office and production teams.",
+      "Keeps quality control visible from early briefing through inspection and final delivery.",
       "Keeps the human side of the factory present even when projects are technically demanding.",
     ],
   },
@@ -370,11 +381,11 @@ export const TERRITORY_DESKS = [
     teamImage: PEOPLE_GALLERY[1],
     accent: "var(--ink-magenta)",
     summary:
-      "Christin combines North American publishing insight with rapid communication between publishers and factory engineers.",
+      "With deep insight into the North American publishing industry and a fast, precise communication style, Christin Patterson acts as a creative and strategic bridge between publishing clients and factory engineers.",
     support:
       "The USA desk keeps schedules, retail requirements, safety testing, carton packing and repeat seasonal programs calm and visible.",
     personal:
-      "Away from layouts and schedules, Christin follows modern visual design and keeps a close eye on the books that families return to again and again.",
+      "Away from layouts and schedules, Christin loves painting, studies modern visual design and keeps a close eye on the books that families return to again and again.",
   },
   {
     id: "europe",
@@ -664,6 +675,520 @@ export const AUTOMATED_ASSEMBLY_LINES = [
   },
 ] as const;
 
+export const EQUIPMENT_FLEET_FILTERS = [
+  "All",
+  "Prepress",
+  "Printing",
+  "Cutting",
+  "Finishing",
+  "Binding",
+  "Packaging",
+  "Assembly",
+] as const;
+
+export type EquipmentFleetFilter = (typeof EQUIPMENT_FLEET_FILTERS)[number];
+
+export type EquipmentCategory =
+  | "Prepress"
+  | "Printing"
+  | "Die Cutting"
+  | "Surface Finishing"
+  | "Board Book / Binding"
+  | "Folding"
+  | "Sewing"
+  | "Perfect Binding"
+  | "Case / Hardcover"
+  | "Packaging"
+  | "Custom Assembly";
+
+export type EquipmentMachine = {
+  id: string;
+  name: string;
+  model: string;
+  maxSize: string;
+  minSize: string;
+  speed: string;
+  monthlyCapacity: string;
+  role: string;
+  image: string;
+  pdfPage: number;
+  sourceLabel: string;
+};
+
+export type EquipmentFleetGroup = {
+  id: string;
+  category: EquipmentCategory;
+  filter: Exclude<EquipmentFleetFilter, "All">;
+  title: string;
+  body: string;
+  image: string;
+  machines: readonly EquipmentMachine[];
+};
+
+const machineSourceLabel = (page: number) => `Dream Colour machine list, p. ${page}`;
+
+export const EQUIPMENT_FLEET_GROUPS = [
+  {
+    id: "prepress",
+    category: "Prepress",
+    filter: "Prepress",
+    title: "Prepress control and proofing",
+    body: "CTP plate output, wet proofing and paper plotter checks keep colour, layout and imposition questions visible before the job reaches press.",
+    image: equipmentPrepressImage,
+    machines: [
+      {
+        id: "ctp-trendsetter-800al",
+        name: "CTP plate machine",
+        model: "Trendsetter 800AL",
+        maxSize: "1030 x 770 / 800 mm",
+        minSize: "267 x 215 mm",
+        speed: "40 sheets/h",
+        monthlyCapacity: "7,200 sheets/month",
+        role: "Plate output for controlled print preparation and repeatable press starts.",
+        image: equipmentPrepressImage,
+        pdfPage: 4,
+        sourceLabel: machineSourceLabel(4),
+      },
+      {
+        id: "kodak-800al-plate",
+        name: "Kodak 800AL plate machine",
+        model: "Kodak 800AL",
+        maxSize: "838 x 1143 mm",
+        minSize: "267 x 215 mm",
+        speed: "40 sheets/h",
+        monthlyCapacity: "7,200 sheets/month",
+        role: "Additional CTP plate capacity for publishing and packaging sheets.",
+        image: equipmentPrepressImage,
+        pdfPage: 4,
+        sourceLabel: machineSourceLabel(4),
+      },
+      {
+        id: "epson-p8080-proof",
+        name: "Wet proof printer",
+        model: "Epson P8080",
+        maxSize: "1194 mm",
+        minSize: "300 mm",
+        speed: "5 sheets/h",
+        monthlyCapacity: "1,250 sheets/month",
+        role: "Wet proofing support for colour review before production runs.",
+        image: equipmentPrepressImage,
+        pdfPage: 4,
+        sourceLabel: machineSourceLabel(4),
+      },
+    ],
+  },
+  {
+    id: "printing",
+    category: "Printing",
+    filter: "Printing",
+    title: "Heidelberg sheet-fed press fleet",
+    body: "The Heidelberg 8C, 5C and 4C press fleet forms the high-speed print backbone for illustrated books, packaging sheets and repeat publishing programs.",
+    image: equipmentHeidelbergPressImage,
+    machines: [
+      {
+        id: "equipment-xl-106-8p",
+        name: "Heidelberg 8C",
+        model: "XL-106-8P",
+        maxSize: "1060 x 752 mm",
+        minSize: "410 x 480 mm",
+        speed: "12K sheets/h",
+        monthlyCapacity: "6.6M sheets/month",
+        role: "Flagship 8-colour precision press for high-colour publishing sheets.",
+        image: equipmentHeidelbergPressImage,
+        pdfPage: 5,
+        sourceLabel: machineSourceLabel(5),
+      },
+      {
+        id: "equipment-xl-105-5l",
+        name: "Heidelberg 5C",
+        model: "XL-105-5+L",
+        maxSize: "1050 x 750 mm",
+        minSize: "340 x 480 mm",
+        speed: "10K sheets/h",
+        monthlyCapacity: "4.8M sheets/month",
+        role: "Five-colour sheet-fed capacity with coating support.",
+        image: equipmentHeidelbergPressImage,
+        pdfPage: 5,
+        sourceLabel: machineSourceLabel(5),
+      },
+      {
+        id: "equipment-cx-102-4",
+        name: "Heidelberg 4C",
+        model: "CX-102-4",
+        maxSize: "1040 x 720 mm",
+        minSize: "340 x 480 mm",
+        speed: "8K sheets/h",
+        monthlyCapacity: "4.0M sheets/month",
+        role: "Four-colour capacity for repeat publishing runs and stable sheet output.",
+        image: equipmentHeidelbergPressImage,
+        pdfPage: 5,
+        sourceLabel: machineSourceLabel(5),
+      },
+    ],
+  },
+  {
+    id: "die-cutting",
+    category: "Die Cutting",
+    filter: "Cutting",
+    title: "Die cutting and sheet preparation",
+    body: "Automatic die cutting and high-speed paper cutting support shaped pages, windows, packaging structures and clean sheet preparation.",
+    image: equipmentDieCuttingImage,
+    machines: [
+      {
+        id: "mk1050e-auto-die-cutting",
+        name: "MK 1# auto die cutting",
+        model: "MK1050E",
+        maxSize: "1050 x 720 mm",
+        minSize: "400 x 360 mm",
+        speed: "5,000 sheets/h",
+        monthlyCapacity: "2.7M sheets/month",
+        role: "Automatic die cutting for shaped paper and packaging components.",
+        image: equipmentDieCuttingImage,
+        pdfPage: 6,
+        sourceLabel: machineSourceLabel(6),
+      },
+      {
+        id: "mk1020e-auto-die-cutting",
+        name: "MK 2# auto die cutting",
+        model: "MK1020E",
+        maxSize: "1020 x 720 mm",
+        minSize: "400 x 350 mm",
+        speed: "5,000 sheets/h",
+        monthlyCapacity: "2.7M sheets/month",
+        role: "Second automatic die-cutting path for repeat production.",
+        image: equipmentDieCuttingImage,
+        pdfPage: 6,
+        sourceLabel: machineSourceLabel(6),
+      },
+      {
+        id: "polar-137-plus",
+        name: "Paper cutting line",
+        model: "POLAR 137 PLUS",
+        maxSize: "1400 x 1370 mm",
+        minSize: "100 x 1370 mm",
+        speed: "25,000 sheets/h",
+        monthlyCapacity: "15M sheets/month",
+        role: "High-speed cutting support before binding and finishing stages.",
+        image: equipmentDieCuttingImage,
+        pdfPage: 6,
+        sourceLabel: machineSourceLabel(6),
+      },
+    ],
+  },
+  {
+    id: "surface-finishing",
+    category: "Surface Finishing",
+    filter: "Finishing",
+    title: "Surface finishing and lamination",
+    body: "UV, lamination, spot UV and card-binding equipment add protective surfaces and tactile finishing options before assembly.",
+    image: equipmentSurfaceFinishingImage,
+    machines: [
+      {
+        id: "uv1200",
+        name: "XSL# UV",
+        model: "UV1200",
+        maxSize: "1020 x 700 mm",
+        minSize: "500 x 350 mm",
+        speed: "5,000 sheets/h",
+        monthlyCapacity: "1.32M sheets/month",
+        role: "UV finishing path for controlled surface effects.",
+        image: equipmentSurfaceFinishingImage,
+        pdfPage: 7,
+        sourceLabel: machineSourceLabel(7),
+      },
+      {
+        id: "zdfn-1000ay-lamination",
+        name: "Lamination machine",
+        model: "ZDFN-1000AY",
+        maxSize: "880 x 1050 mm",
+        minSize: "300 x 450 mm",
+        speed: "3,000 sheets/h",
+        monthlyCapacity: "8.25M sheets/month",
+        role: "Gloss and matt lamination support for durable book and packaging surfaces.",
+        image: equipmentSurfaceFinishingImage,
+        pdfPage: 7,
+        sourceLabel: machineSourceLabel(7),
+      },
+      {
+        id: "spot-uv",
+        name: "Spot UV",
+        model: "Spot UV",
+        maxSize: "Project based",
+        minSize: "Project based",
+        speed: "1,500 sheets/h",
+        monthlyCapacity: "0.4M sheets/month",
+        role: "Tactile and visual highlight finishing for premium surfaces.",
+        image: equipmentSurfaceFinishingImage,
+        pdfPage: 7,
+        sourceLabel: machineSourceLabel(7),
+      },
+    ],
+  },
+  {
+    id: "board-book-binding",
+    category: "Board Book / Binding",
+    filter: "Binding",
+    title: "Board-book and spread binding",
+    body: "Specialized spread binding, cover binding and paper cutting lines support board books, novelty formats and multi-spread structures.",
+    image: equipmentBoardBookBindingImage,
+    machines: [
+      {
+        id: "model12-spreads-binding",
+        name: "SY 12 spreads binding",
+        model: "MODEL12",
+        maxSize: "540 x 375 mm",
+        minSize: "150 x 110 mm",
+        speed: "3,000 copies/h",
+        monthlyCapacity: "1.5M copies/month",
+        role: "High-volume board-book spread binding for repeatable structures.",
+        image: equipmentBoardBookBindingImage,
+        pdfPage: 8,
+        sourceLabel: machineSourceLabel(8),
+      },
+      {
+        id: "jy-ys-auto-2",
+        name: "Two spreads binding",
+        model: "JY-YS-AUTO-2",
+        maxSize: "380 x 350 mm",
+        minSize: "110 x 110 mm",
+        speed: "2,800 sheets/h",
+        monthlyCapacity: "0.75M sheets/month",
+        role: "Two-spread binding support for compact board-book formats.",
+        image: equipmentBoardBookBindingImage,
+        pdfPage: 9,
+        sourceLabel: machineSourceLabel(9),
+      },
+      {
+        id: "sy-cover-binding",
+        name: "SY cover binding",
+        model: "AT3",
+        maxSize: "430 x 305 mm",
+        minSize: "130 x 125 mm",
+        speed: "3,300 copies/h",
+        monthlyCapacity: "1.5M copies/month",
+        role: "Cover binding path for board-book and novelty book programs.",
+        image: equipmentBoardBookBindingImage,
+        pdfPage: 9,
+        sourceLabel: machineSourceLabel(9),
+      },
+    ],
+  },
+  {
+    id: "folding",
+    category: "Folding",
+    filter: "Binding",
+    title: "Heidelberg folding lines",
+    body: "Four Heidelberg rotary folding machines prepare folded signatures and components before sewing, binding and final assembly.",
+    image: equipmentFoldingLineImage,
+    machines: [
+      {
+        id: "khc78-folding-1",
+        name: "Heidelberg Rotary 1# Folding machine",
+        model: "KHC78",
+        maxSize: "1200 x 780 mm",
+        minSize: "220 x 140 mm",
+        speed: "6,500 sheets/h",
+        monthlyCapacity: "3.3M sheets/month",
+        role: "High-speed folding line for large-format signatures.",
+        image: equipmentFoldingLineImage,
+        pdfPage: 10,
+        sourceLabel: machineSourceLabel(10),
+      },
+      {
+        id: "khc78-folding-4",
+        name: "Heidelberg Rotary 4# Folding machine",
+        model: "KHC78",
+        maxSize: "1040 x 780 mm",
+        minSize: "180 x 140 mm",
+        speed: "6,000 sheets/h",
+        monthlyCapacity: "3.0M sheets/month",
+        role: "Additional folding capacity for publishing signatures and inserts.",
+        image: equipmentFoldingLineImage,
+        pdfPage: 10,
+        sourceLabel: machineSourceLabel(10),
+      },
+    ],
+  },
+  {
+    id: "sewing",
+    category: "Sewing",
+    filter: "Binding",
+    title: "Section sewing",
+    body: "Aster and HX section-sewing lines support durable book blocks for hardcovers, art books and long-life publishing programs.",
+    image: equipmentSectionSewingImage,
+    machines: [
+      {
+        id: "aster-220sa-1",
+        name: "Aster 1# Section sewn",
+        model: "220SA",
+        maxSize: "320 x 420 mm",
+        minSize: "90 x 150 mm",
+        speed: "2,400 sheets/h",
+        monthlyCapacity: "1.2M copies/month",
+        role: "Section sewing for durable book blocks and premium binding programs.",
+        image: equipmentSectionSewingImage,
+        pdfPage: 11,
+        sourceLabel: machineSourceLabel(11),
+      },
+      {
+        id: "hx220-section-sewn",
+        name: "HX 3# Section sewn",
+        model: "HX220",
+        maxSize: "320 x 420 mm",
+        minSize: "75 x 120 mm",
+        speed: "2,500 sheets/h",
+        monthlyCapacity: "1.2M copies/month",
+        role: "Additional section-sewing route for smaller book blocks.",
+        image: equipmentSectionSewingImage,
+        pdfPage: 11,
+        sourceLabel: machineSourceLabel(11),
+      },
+    ],
+  },
+  {
+    id: "perfect-binding",
+    category: "Perfect Binding",
+    filter: "Binding",
+    title: "Perfect binding and trimming",
+    body: "Martini binding and three-knife trimming connect clean book-block binding with final trim precision.",
+    image: equipmentPerfectBindingImage,
+    machines: [
+      {
+        id: "martini-3006-binding",
+        name: "Martini Binding",
+        model: "3006",
+        maxSize: "300 x 430 mm",
+        minSize: "110 x 140 mm",
+        speed: "3,500 copies/h",
+        monthlyCapacity: "1.8M copies/month",
+        role: "Perfect binding path for softcover and book-block production.",
+        image: equipmentPerfectBindingImage,
+        pdfPage: 12,
+        sourceLabel: machineSourceLabel(12),
+      },
+      {
+        id: "martini-3670-trimmer",
+        name: "Martini three-knife book trimmer",
+        model: "3670",
+        maxSize: "285 x 310 mm",
+        minSize: "120 x 145 mm",
+        speed: "3,500 copies/h",
+        monthlyCapacity: "1.8M copies/month",
+        role: "Three-knife trimming for clean final book dimensions.",
+        image: equipmentPerfectBindingImage,
+        pdfPage: 12,
+        sourceLabel: machineSourceLabel(12),
+      },
+    ],
+  },
+  {
+    id: "case-hardcover",
+    category: "Case / Hardcover",
+    filter: "Binding",
+    title: "Case making and hardcover binding",
+    body: "Case machines and hardback binding equipment support hardcover, coffee-table, religious and book-plus-packaging programs.",
+    image: equipmentCaseHardcoverImage,
+    machines: [
+      {
+        id: "hy-de-55-case-1",
+        name: "HYX1# Case machine",
+        model: "HY-DE-55",
+        maxSize: "680 x 370 mm",
+        minSize: "170 x 105 mm",
+        speed: "3,000 copies/h",
+        monthlyCapacity: "1.32M copies/month",
+        role: "Automated case-making path for hardcover and premium presentation formats.",
+        image: equipmentCaseHardcoverImage,
+        pdfPage: 13,
+        sourceLabel: machineSourceLabel(13),
+      },
+      {
+        id: "hx680-hardback",
+        name: "Hardback binding machine",
+        model: "HX680",
+        maxSize: "285 x 385 x 90 mm",
+        minSize: "100 x 100 x 2 mm",
+        speed: "3,600 copies/h",
+        monthlyCapacity: "1.2M copies/month",
+        role: "Hardback binding route for premium hardcover production.",
+        image: equipmentCaseHardcoverImage,
+        pdfPage: 14,
+        sourceLabel: machineSourceLabel(14),
+      },
+    ],
+  },
+  {
+    id: "packaging",
+    category: "Packaging",
+    filter: "Packaging",
+    title: "Packaging, cartons and box gluing",
+    body: "Carton, box-gluing and sealing equipment supports book-plus-packaging, retail sets and export-ready finishing.",
+    image: equipmentPackagingLineImage,
+    machines: [
+      {
+        id: "carton-q-dyl-01",
+        name: "Carton machine",
+        model: "Q_DYL 01",
+        maxSize: "360 x 260 mm",
+        minSize: "240 x 130 mm",
+        speed: "350 copies/h",
+        monthlyCapacity: "200K copies/month",
+        role: "Carton production for book-plus-packaging and retail programs.",
+        image: equipmentPackagingLineImage,
+        pdfPage: 16,
+        sourceLabel: machineSourceLabel(16),
+      },
+      {
+        id: "box-gluing-yja-700",
+        name: "YJA# box gluing",
+        model: "YJA-700",
+        maxSize: "650 x 600 mm",
+        minSize: "70 x 60 mm",
+        speed: "1,300 copies/h",
+        monthlyCapacity: "700K copies/month",
+        role: "Box-gluing path for packaging structures and presentation sets.",
+        image: equipmentPackagingLineImage,
+        pdfPage: 17,
+        sourceLabel: machineSourceLabel(17),
+      },
+      {
+        id: "cfz-6050-7550-sealing",
+        name: "Auto carton sealing machine",
+        model: "CFZ-6050/7550",
+        maxSize: "600 x 500 x 500 mm",
+        minSize: "200 x 150 x 150 mm",
+        speed: "45 cartons/h",
+        monthlyCapacity: "25K cartons/month",
+        role: "Carton sealing support for packed export programs.",
+        image: equipmentPackagingLineImage,
+        pdfPage: 19,
+        sourceLabel: machineSourceLabel(19),
+      },
+    ],
+  },
+  {
+    id: "custom-assembly",
+    category: "Custom Assembly",
+    filter: "Assembly",
+    title: "Custom automated assembly",
+    body: "Five adapted assembly lines automate repeat gluing, feeding and locating steps for board books, novelty formats and paper components.",
+    image: equipmentCustomAssemblyImage,
+    machines: AUTOMATED_ASSEMBLY_LINES.map((line) => ({
+      id: `equipment-${line.id}`,
+      name: `${line.line} custom assembly`,
+      model: line.model,
+      maxSize: line.maxSize,
+      minSize: line.minSize,
+      speed: line.speed,
+      monthlyCapacity: line.monthlyCapacity,
+      role: line.role,
+      image: equipmentCustomAssemblyImage,
+      pdfPage: 18,
+      sourceLabel: machineSourceLabel(18),
+    })),
+  },
+] as const satisfies readonly EquipmentFleetGroup[];
+
 export const EDGE_PRINTING_FEATURES = [
   {
     id: "sprayed",
@@ -687,7 +1212,7 @@ export const ADVANCED_EQUIPMENT_FEATURES = [
     id: "edge-printing",
     eyebrow: "Advanced edge printing",
     title: "Sprayed, gilded and illustrated edges for special editions.",
-    body: "To meet demand from adult trade, fantasy, religious and collector publishing, Dream Colour reserves a dedicated edge-printing feature area for sprayed, gilded and multi-colour closed-edge effects. The 2025 investment plan lists spray-edge capacity at 3,000 books per day.",
+    body: "To meet demand from adult bestsellers, fantasy collector editions and religious publishing, Dream Colour reserves an automated edge-finishing path for sprayed, gilded and multi-colour artwork on closed book blocks. The 2025 investment plan lists spray-edge capacity at 3,000 books per day.",
     stat: "3,000/day",
     statLabel: "spray-edge capacity listed in 2025 investment plan",
   },
@@ -747,12 +1272,12 @@ export const CRAFT_FEATURES = [
 
 export const MALAYSIA_PARTNER = {
   eyebrow: "Malaysia manufacturing partner",
-  title: "A China-plus manufacturing option for global publishers.",
-  body: "Dream Colour is preparing a Malaysia manufacturing partner option for publishers who need additional regional flexibility outside mainland China. The offer is positioned around supply-chain resilience, practical routing choices and careful quality alignment with the Dapeng team.",
+  title: "Supply-chain resilience: a China-Malaysia manufacturing cooperation model.",
+  body: "Dream Colour's main manufacturing base remains in Shenzhen Dapeng, with Malaysia positioned as a partner route for publishers who need production choices outside mainland China. The model is framed around supply-chain resilience, regional production options and quality alignment with the Dapeng engineering and inspection team.",
   points: [
-    "Additional manufacturing route outside mainland China",
-    "Useful option for North American, European and UK supply planning",
-    "Quality alignment led by Dream Colour engineering and inspection standards",
+    "Main engineering and planning anchor remains the Dapeng campus.",
+    "Malaysia is presented as an additional regional production choice, not a replacement claim.",
+    "Project routing, quality checks and compliance evidence are confirmed brief by brief.",
   ],
   mediaLabel: "Malaysia facility and production floor",
 } as const;

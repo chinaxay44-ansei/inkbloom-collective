@@ -7,29 +7,32 @@
 ## 公开路由
 
 - `/`：首页
-- `/about`：Journey / 历程
-- `/capabilities`：Capabilities / 生产能力
-- `/portfolio`：Work / 作品
-- `/people`：People / 团队
-- `/contact`：Contact / 联系
-- `/sustainability`：301 重定向到 `/about#sustainability`
-- `/future-markets`：301 重定向到 `/about#future-markets`
+- `/about`：About / 公司
+- `/capabilities`：Manufacturing / 制造能力
+- `/portfolio`：Formats / 产品形态
+- `/people`：Team / 团队协作
+- `/contact`：Project Brief / 项目简报
+- `/sustainability`：301 重定向到 `/capabilities#sustainability`
+- `/future-markets`：301 重定向到 `/capabilities#future-markets`
 - `/sitemap.xml`：输出上述 6 个公开页面的 sitemap
 
 ## 本轮新资料落地摘要
 
 以下内容为当前版本新增或重排的重点：
 
+- 全站导航重命名为 `Home / About / Manufacturing / Formats / Team / Project Brief`，中文为 `首页 / 公司 / 制造能力 / 产品形态 / 团队协作 / 项目简报`，现有 URL 不变。
 - `/capabilities` 新增 Heidelberg 设备舰队：XL-106-8P 8C、XL-105-5+L 5C、CX-102-4 4C，合计 `15.4M+ precision sheets / month`。
+- `/capabilities` 新增 Equipment Fleet / 设备舰队模块：从 machine list PDF 提取设备图片，系统展示印前、印刷、模切、后道、装订、包装与定制装配设备。
 - `/capabilities` 新增 5 条自动装配线：HM-600E、HM-850A、FSJ-850、HM-650A、JY-D-YJJ。
 - `/capabilities` 新增 Advanced finishing：sprayed/gilded/illustrated edges、3,000/day spray-edge、hardback binding、24,000 sqm clean facility。
-- `/` 首页 hero 改为 “Where master paper craftsmanship meets high-speed German automation.”，并新增 24,000+ / 15.4M+ / 25+ 三个旗舰指标与 cinematic showcase。
-- `/about` 新增 “A culture of kindness, well-being and uncompromised craftsmanship.”，突出午餐、午休与质检专注度。
+- `/` 首页 hero 改为 “Master paper craft meets high-speed German automation.” / “匠心纸艺，邂逅德国高速自动化。”，并保留 24,000+ / 15.4M+ / 25+ 三个旗舰指标与 cinematic showcase。
+- `/about` 新增 “Kindness first, well-being before speed, craft without compromise.”，突出 2000 年以来的人本文化、集体热午餐、1 小时午休与质检专注度。
 - `/capabilities` 产品月产能继续沿用 2026 company deck；设备级产能单独来自 machine list PDF。
-- `/people` 在 hero 后新增 Koto-style team explorer，并保留 Leadership、Global territory desks、Factory culture & craft。
+- `/people` 在 hero 后保留 Koto-style team explorer，并以同尺寸人物卡、查看全部面板和右侧详情抽屉组织 Leadership 与 Global territory desks。
 - `/people` 区域负责人补入 Christin Patterson、Elise Laurent、Luca Marino、Mia Chen，并配套 CSR desk 文案。
 - `/portfolio` 网格改为宽松间距，并新增 Luxury Slipcases、Custom Packaging、Advent Calendars、Puzzle & Game Sets。
-- `/about` 与 `/capabilities` 新增 Malaysia manufacturing partner 区域，表述为中国大陆以外的补充制造选项。
+- `/capabilities` 承载 Malaysia manufacturing partner 区域，表述为中国大陆以外的补充制造选项。
+- `/capabilities` 现在同时承载 Sustainability 与 Future formats 锚点；相关内容从 `/about` 移入，不删除。
 - `/contact` 产品类型补充奢侈滑套、定制包装、降临节日历、益智与游戏套装、咖啡桌艺术书和宗教出版物。
 
 ## 全站框架
@@ -70,11 +73,11 @@ JSON-LD：
 | English | 中文 | 路由 |
 | --- | --- | --- |
 | Home | 首页 | `/` |
-| Journey | 历程 | `/about` |
-| Capabilities | 能力 | `/capabilities` |
-| Work | 作品 | `/portfolio` |
-| People | 团队 | `/people` |
-| Start a project | 开始项目 | `/contact` |
+| About | 公司 | `/about` |
+| Manufacturing | 制造能力 | `/capabilities` |
+| Formats | 产品形态 | `/portfolio` |
+| Team | 团队协作 | `/people` |
+| Project Brief | 项目简报 | `/contact` |
 
 语言切换：
 
@@ -87,14 +90,14 @@ JSON-LD：
 
 联系入口：
 
-- English：Contact / Start with a brief. / Talk to our team
-- 中文：联系 / 从项目简报开始。 / 联系团队
+- English：Project Brief / Start with a project brief. / Prepare a brief
+- 中文：项目简报 / 从项目简报开始。 / 准备简报
 - 链接：`/contact`
 
 Explore：
 
-- English：Home, Journey, Capabilities, Work, People
-- 中文：首页、历程、能力、作品、团队
+- English：Home, About, Manufacturing, Formats, Team
+- 中文：首页、公司、制造能力、产品形态、团队协作
 
 Reach us：
 
@@ -145,18 +148,18 @@ SEO：
 English：
 
 - Eyebrow：Dream Colour Printing · Guangdong
-- Title：Where master paper craftsmanship meets high-speed German automation.
-- Body：Precision manufacturing for premier publishers, from interactive children's pop-ups and coffee table art books to religious editions, sprayed-edge trade titles, gift sets and luxury packaging.
-- CTA：Start a project
-- Secondary CTA：View the work
+- Title：Master paper craft meets high-speed German automation.
+- Body：Precision manufacturing for global publishing teams, from interactive children's pop-ups and fine art coffee-table books to religious editions, adult bestsellers with complex edge printing, gift sets, and growing luxury packaging programs.
+- CTA：Prepare project brief
+- Secondary CTA：View formats
 
 中文：
 
 - Eyebrow：Dream Colour Printing · 广东
-- Title：精湛纸艺手工，与高速德国自动化在这里相遇。
-- Body：为高端出版客户提供精准制造，从互动儿童立体书、咖啡桌艺术书，到宗教出版物、喷边大众贸易书、礼品套装和奢侈包装。
-- CTA：开始项目
-- Secondary CTA：查看作品
+- Title：匠心纸艺，邂逅德国高速自动化。
+- Body：为全球出版团队提供精密制造服务，品类覆盖互动儿童立体书、高端艺术画册、宗教出版物、带复杂书口印刷的成人畅销读物、礼品套装，以及拓展中的奢侈品包装业务。
+- CTA：准备项目简报
+- Secondary CTA：查看产品形态
 
 ### Manifesto
 
@@ -164,27 +167,35 @@ English：
 
 - Eyebrow：Manifesto
 - Title：Every success starts with a Dream.
-- Body：At Dream Colour Printing, every extraordinary book begins with a partnership built on trust, precision and kindness.
+- Body：At Dream Colour Printing, every extraordinary book begins with a partnership built on trust, precision and sincerity before it reaches the pressroom.
 
 中文：
 
 - Eyebrow：宣言
 - Title：每一次成功，都始于一个 Dream。
-- Body：在 Dream Colour Printing，每一本出色的书都始于建立在信任、精度与善意之上的合作关系。
+- Body：在梦彩印刷，我们坚信，每一本卓越的书籍，都始于以信任、精准与诚意构建的合作。
 
-### Homepage Factory Narrative
+### Homepage Scroll Story
+
+结构与交互：
+
+- 桌面端为连续滚动叙事：左侧 sticky 文案区随滚动在 3 个章节间切换，右侧大幅媒体/数据卡片纵向推进。
+- 移动端为 3 张纵向章节卡，保留相同信息，不使用复杂 sticky 动效。
+- 3 个章节：Factory story、Manufacturing、Materials。
+
+#### Chapter 1：Factory Story
 
 English：
 
 - Eyebrow：Factory story
-- Title：A 24,000 sqm campus built for books that need both speed and soul.
-- Body：Operating from our Dapeng campus, Dream Colour combines German Heidelberg printing technology, edge-printing investment and custom-rigged automated assembly lines. Whether producing sprayed edges for adult trade bestsellers, fine art coffee table books, religious editions, intricate pop-ups, gift sets or luxury packaging, the work is planned around precision at global scale.
+- Title：A 24,000 sqm manufacturing campus built for complex books.
+- Body：From our Dapeng campus, Dream Colour combines globally respected German Heidelberg printing, advanced edge-printing investment and custom-rigged automated assembly lines. Whether the brief is a complex sprayed-edge adult bestseller, a fine art coffee-table book, a religious edition, an intricate 3D pop-up, a gift set or a luxury packaging program, the work is planned for consistent quality at global production scale.
 
 中文：
 
 - Eyebrow：工厂故事
-- Title：24,000 平方米厂区，为既要速度也要灵魂的图书而建。
-- Body：Dream Colour 以大鹏厂区为基础，将德国海德堡印刷技术、喷边设备投入和定制自动装配线结合起来。无论是成人大众畅销书喷边、艺术画册、宗教出版物、复杂立体书、礼品套装还是奢侈包装，生产计划都围绕全球规模下的精准交付展开。
+- Title：24,000 平方米制造园区，为复杂图书而建。
+- Body：我们坐落于深圳大鹏厂区，搭载享誉全球的德国海德堡印刷技术、先进书口印刷设备，以及定制化自动装配生产线。无论是为成人畅销读物制作复杂书口喷绘、打造精品艺术画册与宗教出版物，还是制作精巧的 3D 立体书、礼品套装与奢侈品包装项目，我们都围绕全球化规模下的稳定品质来规划生产。
 
 Flagship metrics：
 
@@ -193,6 +204,73 @@ Flagship metrics：
 | 24,000+ | sqm Dapeng campus | 平方米大鹏厂区 |
 | 15.4M+ | precision sheets / month | 精准印张 / 月 |
 | 25+ | years of craft | 年工艺经验 |
+
+#### Chapter 2：Manufacturing
+
+English：
+
+- Eyebrow：Manufacturing
+- Title：German automation, human paper craft.
+- Body：Five custom assembly lines, Heidelberg sheet-fed presses and a 24-48 hour white-dummy workflow help the team remove production bottlenecks before they slow a complex paper structure.
+- Link：View manufacturing
+
+中文：
+
+- Eyebrow：制造能力
+- Title：德国自动化，与人的纸艺手感。
+- Body：5 条定制自动装配线、海德堡单张纸印刷机与 24-48 小时白样流程，会在复杂纸艺结构拖慢量产前先把瓶颈拆解。
+- Link：查看制造能力
+
+Homepage press scale stat：
+
+- English：15.4M+ / precision sheets / month / Combined equipment capacity from the Heidelberg 8C, 5C and 4C sheet-fed press fleet.
+- 中文：15.4M+ / 精准印张 / 月 / 来自海德堡 8 色、5 色和 4 色单张纸印刷机队的合计设备产能。
+
+Capacity rows shown in scroll story：
+
+| English | 中文 | Capacity |
+| --- | --- | --- |
+| Saddle stitch | 骑马钉 | 2.2m copies / month |
+| Limpbound | 软精装 | 2.0m copies / month |
+| Board books | 板纸书 | 1.8m copies / month |
+| Casebound | 精装书 | 1.2m copies / month |
+| Novelty books | 异形结构书 | 1.0m copies / month |
+| Boxsets | 盒装套装 | 0.9m copies / month |
+
+NPD points shown in scroll story：
+
+| English | 中文 |
+| --- | --- |
+| 1-2 days for mock-ups | mock-up 1-2 天 |
+| 3-5 days for normal dummies | 普通白样 3-5 天 |
+| 5-7 days for novelty dummies | 异形结构白样 5-7 天 |
+| 7 skilled dummy workers | 7 名熟练样品师 |
+| 2 professional paper engineers | 2 名专业纸艺工程师 |
+
+#### Chapter 3：Materials
+
+English：
+
+- Eyebrow：Materials
+- Title：Practical alternatives, not decoration.
+
+中文：
+
+- Eyebrow：材料
+- Title：实用替代，而非装饰。
+
+Ideas shown in scroll story：
+
+| English | 中文 |
+| --- | --- |
+| Substituting plastic with card or paper-based materials | 用卡纸或纸基材料替代塑料 |
+| Foil and embossing used as tactile alternatives | 用烫金和压凸作为触感替代 |
+| Coloured corrugated materials as alternatives to rubber and plush | 用彩色瓦楞材料替代橡胶和毛绒 |
+| Organic materials such as flax for tactile grain | 用亚麻等有机材料呈现触感纹理 |
+
+Certifications shown on image block：
+
+- Disney Certification / ISO 9001 / ISO 14001 / SEDEX / BSCI / Costco / GSV
 
 ### Cinematic Showcase
 
@@ -211,88 +289,21 @@ Flagship metrics：
 | 350-400 | Seasonal staff | Staffing varies with production seasonality. | 季节性员工 | 人员规模会随生产淡旺季变化。 |
 | <4 years | Average equipment age | A modern children-book manufacturing facility for conventional and hand assembly. | 设备平均年限 | 面向常规生产与手工装配的现代儿童图书制造工厂。 |
 
-### Capabilities Preview
+### Product Formats Preview
 
 English：
 
-- Eyebrow：Capabilities
-- Title：German automation, human paper craft.
-- Body：Heidelberg presses, custom assembly lines, fast white dummies and complex finishing sit behind the factory scale.
-- Link：View capabilities
-
-中文：
-
-- Eyebrow：生产能力
-- Title：德国自动化，与人的纸艺手感。
-- Body：海德堡印刷机、定制装配线、快速白样和复杂后道，共同支撑工厂规模。
-- Link：查看生产能力
-
-Homepage press scale stat：
-
-- English：15.4M+ / precision sheets / month / Combined equipment capacity from the Heidelberg 8C, 5C and 4C sheet-fed press fleet.
-- 中文：15.4M+ / 精准印张 / 月 / 来自海德堡 8 色、5 色和 4 色单张纸印刷机队的合计设备产能。
-
-Capacity rows shown on home：
-
-| English | 中文 | Capacity |
-| --- | --- | --- |
-| Saddle stitch | 骑马钉 | 2.2m copies / month |
-| Limpbound | 软精装 | 2.0m copies / month |
-| Board books | 板纸书 | 1.8m copies / month |
-| Casebound | 精装书 | 1.2m copies / month |
-| Novelty books | 异形结构书 | 1.0m copies / month |
-| Boxsets | 盒装套装 | 0.9m copies / month |
-
-NPD points shown on home：
-
-| English | 中文 |
-| --- | --- |
-| 1-2 days for mock-ups | mock-up 1-2 天 |
-| 3-5 days for normal dummies | 普通白样 3-5 天 |
-| 5-7 days for novelty dummies | 异形结构白样 5-7 天 |
-| 7 skilled dummy workers | 7 名熟练样品师 |
-| 2 professional paper engineers | 2 名专业纸艺工程师 |
-
-### Selected Work Preview
-
-English：
-
-- Eyebrow：Selected work
+- Eyebrow：Product formats
 - Title：Real formats.
 - Link：All work
 
 中文：
 
-- Eyebrow：精选作品
+- Eyebrow：产品形态
 - Title：真实产品形态。
-- Link：全部作品
+- Link：全部产品形态
 
 Carousel items use the same selected work list as `/portfolio` and link to `/portfolio`.
-
-### Materials Preview
-
-English：
-
-- Eyebrow：Materials
-- Title：Practical alternatives, not decoration.
-
-中文：
-
-- Eyebrow：材料
-- Title：实用替代，而非装饰。
-
-Ideas shown on home：
-
-| English | 中文 |
-| --- | --- |
-| Substituting plastic with card or paper-based materials | 用卡纸或纸基材料替代塑料 |
-| Foil and embossing used as tactile alternatives | 用烫金和压凸作为触感替代 |
-| Coloured corrugated materials as alternatives to rubber and plush | 用彩色瓦楞材料替代橡胶和毛绒 |
-| Organic materials such as flax for tactile grain | 用亚麻等有机材料呈现触感纹理 |
-
-Certifications shown on image block：
-
-- Disney Certification / ISO 9001 / ISO 14001 / SEDEX / BSCI / Costco / GSV
 
 ### Partners Preview
 
@@ -317,42 +328,42 @@ Walker Books, Scholastic, Lion Hudson, Penguin Random House, Houghton, Insight E
 - Image aria label English：Satellite map near Dream Colour Printing in Dapeng, Shenzhen
 - Image aria label 中文：Dream Colour Printing 深圳大鹏附近卫星地图
 
-### Contact CTA
+### Project Brief CTA
 
 English：
 
-- Eyebrow：Contact
+- Eyebrow：Project Brief
 - Title：Send the brief. We will route it to the right team.
 - Location：Dapeng New District, Shenzhen, Guangdong, China
-- Link：Start a project
+- Link：Prepare project brief
 
 中文：
 
-- Eyebrow：联系
+- Eyebrow：项目简报
 - Title：发送项目简报，我们会转给合适团队。
 - Location：中国广东省深圳市大鹏新区
-- Link：开始项目
+- Link：准备项目简报
 
-## Journey `/about`
+## About `/about`
 
 SEO：
 
-- Title：Journey — Dream Colour Printing
-- Description：Dream Colour Printing's journey, factory culture, certified production, material thinking and future paper-led book formats.
-- OG description：A human factory story across leadership, culture, children's book manufacturing, sustainability and future formats.
+- Title：About — Dream Colour Printing
+- Description：Dream Colour Printing is a family-owned Guangdong printing company founded in 2000, with certified production, factory culture and trusted publishing partnerships.
+- OG description：Company story, family ownership, Dapeng campus culture, certifications and publishing partner trust at Dream Colour Printing.
 
 ### Page Hero
 
 English：
 
-- Eyebrow：Journey
-- Title：A human factory story, still in motion.
+- Eyebrow：About
+- Title：A family-owned printing company, still in motion.
 - Intro：Dream Colour Printing is an international printing solutions provider in Guangdong, China. It was established in 2000 as a family-owned business.
 
 中文：
 
-- Eyebrow：历程
-- Title：一个仍在前进的、有人的工厂故事。
+- Eyebrow：公司
+- Title：一家仍在前进的家族印刷公司。
 - Intro：Dream Colour Printing 是位于中国广东的国际化印刷解决方案供应商，2000 年创立，为家族经营企业。
 
 ### Focus
@@ -380,36 +391,14 @@ English：
 English：
 
 - Eyebrow：Factory culture
-- Title：A culture of kindness, well-being and uncompromised craftsmanship.
-- Body：A world-class product is built by people who feel valued and refreshed. Since 2000, Dream Colour has cultivated a family-first philosophy where artisans, machine operators and customer support desks take personal pride in every book. Every afternoon after a communal hot lunch, the lights dim across the factory for a one-hour midday rest, keeping safety, focus and quality inspection sharp across the next shift.
+- Title：Kindness first, well-being before speed, craft without compromise.
+- Body：World-class products are created by people who feel valued, rested and ready. Since 2000, Dream Colour has cultivated a people-first factory culture where artisans, machine operators and customer support teams can take pride in every book they help make. After the daily communal hot lunch, the lights dim across the workshop for a traditional one-hour midday rest. Protecting that pause keeps the next shift safer, calmer and sharper for the inspection work that complex books demand.
 
 中文：
 
 - Eyebrow：工厂文化
-- Title：善意、身心照顾与不妥协手艺构成的文化。
-- Body：世界级产品来自真正被重视、得到恢复的人。自 2000 年以来，Dream Colour 持续建立以家庭感为先的理念，让工匠、机器操作员和客户支持团队都为每一本书投入个人责任感。每天下午共享热午餐后，工厂会进入一小时午休，让安全、专注和质检敏锐度延续到下一班工作。
-
-### Malaysia Manufacturing Partner
-
-English：
-
-- Eyebrow：Malaysia manufacturing partner
-- Title：A China-plus manufacturing option for global publishers.
-- Body：Dream Colour is preparing a Malaysia manufacturing partner option for publishers who need additional regional flexibility outside mainland China. The offer is positioned around supply-chain resilience, practical routing choices and careful quality alignment with the Dapeng team.
-- Point：Additional manufacturing route outside mainland China
-- Point：Useful option for North American, European and UK supply planning
-- Point：Quality alignment led by Dream Colour engineering and inspection standards
-- Media label：Malaysia facility and production floor
-
-中文：
-
-- Eyebrow：马来西亚制造合作伙伴
-- Title：为全球出版客户提供 China-plus 制造选项。
-- Body：Dream Colour 正在准备马来西亚制造合作伙伴选项，服务需要中国大陆以外区域灵活性的出版客户。这个选项聚焦供应链韧性、实际生产路径选择，以及与大鹏团队保持一致的质量协同。
-- Point：中国大陆以外的补充制造路径
-- Point：适合北美、欧洲和英国出版客户做供应链规划
-- Point：由 Dream Colour 工程和检验标准牵引质量协同
-- Media label：马来西亚设施与生产空间
+- Title：善意为本，福祉为先，坚守极致工艺。
+- Body：世界级的产品，由被珍视、状态饱满的人创造。自 2000 年成立以来，梦彩始终秉持以人为本的工厂文化，让每一位匠人、机台操作员与客服人员，都能从每一本书中获得成就感。每天集体热午餐后，全厂会调暗灯光，开启传统的 1 小时午休。保障团队充分休息，才能让下一班次的生产安全、现场专注与质检精度始终在线。
 
 ### Partners
 
@@ -425,127 +414,57 @@ English：
 
 使用同首页 Partner logo names。
 
-### Sustainability Anchor `/about#sustainability`
-
-English：
-
-- Eyebrow：Sustainability
-- Title：Certifications first. Claims second.
-- Intro：The public site emphasizes environmental responsibility, quality systems, recycling and certified production. Project-specific proof should be confirmed at quotation.
-- Certifications label：Certifications
-- Proof 1：The old site lists ISO 9001:2015 and ISO 14001:2015, recycling of production leftovers, solar energy and continuous ink systems.
-- Proof 2：For each title, confirm paper, finishing, packing and certification requirements before quoting.
-
-中文：
-
-- Eyebrow：可持续
-- Title：先看认证，再谈声明。
-- Intro：旧官网强调环保责任、质量体系、回收和认证生产。具体项目的证明文件应在报价阶段确认。
-- Certifications label：认证
-- Proof 1：旧官网列出 ISO 9001:2015、ISO 14001:2015、生产余料回收、太阳能和连续供墨系统。
-- Proof 2：每一本书都应在报价前确认纸张、后道、包装和认证要求。
-
-Certifications list：
-
-- Disney Certification
-- ISO 9001
-- ISO 14001
-- SEDEX
-- BSCI
-- Costco
-- GSV
-- Walmart
-- Dollar Tree
-
-### Future Formats Anchor `/about#future-markets`
-
-English：
-
-- Eyebrow：Future formats
-- Title：New ideas, still made from paper first.
-- Intro：The 2026 deck points toward value-added books, interactive formats and practical material substitution.
-- Smart ideas label：Smart ideas
-- Directions label：Product directions
-
-中文：
-
-- Eyebrow：未来形态
-- Title：新想法，仍以纸为先。
-- Intro：2026 公司资料指向高附加值图书、互动形态和实用材料替代。
-- Smart ideas label：智能想法
-- Directions label：产品方向
-
-Smart ideas：
-
-| English | 中文 |
-| --- | --- |
-| Substituting plastic with card or paper-based materials | 用卡纸或纸基材料替代塑料 |
-| Foil and embossing used as tactile alternatives | 用烫金和压凸作为触感替代 |
-| Coloured corrugated materials as alternatives to rubber and plush | 用彩色瓦楞材料替代橡胶和毛绒 |
-| Organic materials such as flax for tactile grain | 用亚麻等有机材料呈现触感纹理 |
-| Corner binding and fold-out formats | 角装订与折页展开结构 |
-| Embossing and spot UV used to mimic fabric, nets and embroidery | 用压凸和局部 UV 模拟织物、网面和刺绣效果 |
-
-Future directions：
-
-| English title | English body | 中文标题 | 中文正文 |
-| --- | --- | --- | --- |
-| Interactive game books | Reusable cling stickers, dice, cards, puzzles and activity-led book formats. | 互动游戏书 | 可重复使用的静电贴、骰子、卡片、拼图和活动型图书形态。 |
-| Glow and scratch effects | Glow paste, scratch-off panels and reveal mechanics for play-led titles. | 夜光与刮刮效果 | 夜光浆、刮刮膜和揭示机制，用于以玩乐为核心的标题。 |
-| Sound and audio modules | Custom audio formats and module-led products where sound is part of the story. | 声音与音频模块 | 当声音成为故事一部分时，提供定制音频形态和模块产品。 |
-| Miniaturisation | Smaller formats, multi-set programs and deluxe small editions with special finishes. | 小型化 | 更小规格、多套装项目和带特殊后道的精致小开本版本。 |
-
 ### Brief CTA
 
 English：
 
 - Title：For new briefs, use one line.
 - Body：Send the format, quantity, schedule and market. The reception team will route it to the right person.
-- Link：Start a project
+- Link：Prepare project brief
 
 中文：
 
 - Title：新项目，请先发一份简报。
 - Body：请附上产品形态、数量、时间计划和目标市场。前台团队会转给合适的负责人。
-- Link：开始项目
+- Link：准备项目简报
 
-## Capabilities `/capabilities`
+## Manufacturing `/capabilities`
 
 SEO：
 
-- Title：Capabilities — Dream Colour Printing
-- Description：Board books, novelty formats, samples, printing, binding, paper engineering, finishing and packaging at Dream Colour Printing.
-- OG description：Production scope, monthly capacity, NPD speed, adapted equipment and special finishing capability.
+- Title：Manufacturing — Dream Colour Printing
+- Description：Dream Colour Printing manufacturing covers Heidelberg press capacity, custom assembly lines, edge printing, binding, finishing, packaging, NPD, sustainability and Malaysia partner options.
+- OG description：Heidelberg press fleet, five custom assembly lines, monthly capacity, white dummies, finishing, packaging, sustainability proof and regional manufacturing options.
 
 ### Page Hero
 
 English：
 
-- Eyebrow：Capabilities
-- Title：Printing, binding, finishing and paper engineering.
-- Intro：The factory is strongest where publishing, hand work and engineered formats meet.
+- Eyebrow：Manufacturing
+- Title：Precision Heidelberg printing, advanced edge work and automated paper engineering.
+- Intro：Press fleets, custom automation, edge printing, finishing, product capacity, white dummies and supply-chain options sit together here.
 
 中文：
 
-- Eyebrow：生产能力
-- Title：印刷、装订、后道与纸艺工程。
-- Intro：工厂最擅长出版产品、手工装配与工程化结构交汇的项目。
+- Eyebrow：制造能力
+- Title：精密海德堡印刷、先进书口印刷与自动化纸艺工程。
+- Intro：印刷机队、定制自动化、书口印刷、后道、产品产能、白样和供应链选项都集中在这里。
 
 ### Scale And Heidelberg Press Fleet
 
 English：
 
 - Eyebrow：Scale
-- Title：Heidelberg precision, measured in millions of sheets.
-- Body：The press fleet pairs an XL-106-8P 8-colour Heidelberg with 5-colour and 4-colour Heidelberg presses, giving the factory more than 15 million precision sheets of monthly equipment capacity.
+- Title：Built for complex craft: precision Heidelberg presses and advanced edge printing.
+- Body：The production floor is anchored by the German Heidelberg XL-106-8P 8-colour press, supported by 5-colour and 4-colour Heidelberg presses. Together they provide more than 15 million high-precision sheets of monthly equipment capacity for demanding publishing and packaging programs.
 - Total：15.4M+ precision sheets / month
 - Source note：Equipment data from Dream Colour machine list.
 
 中文：
 
 - Eyebrow：规模
-- Title：以百万张计算的海德堡精度。
-- Body：印刷机队由 XL-106-8P 8 色海德堡、5 色海德堡和 4 色海德堡组成，设备月产能超过 1500 万张精准印张。
+- Title：为复杂工艺而生：精密海德堡印刷机与先进书口印刷技术。
+- Body：我们的生产设备以德国海德堡八色机 XL-106-8P 为核心，并由五色与四色海德堡印刷机共同支撑，每月可生产超过 1500 万张高精度印张，服务高要求出版和包装项目。
 - Total：15.4M+ 精准印张 / 月
 - Source note：设备数据来自 Dream Colour 机器清单。
 
@@ -557,19 +476,53 @@ Heidelberg fleet：
 | Heidelberg 5C | XL-105-5+L | 10K sheets/h | 4.8M sheets/month | Five-colour sheet-fed production with coating support. / 支持上光的 5 色单张纸生产。 |
 | Heidelberg 4C | CX-102-4 | 8K sheets/h | 4.0M sheets/month | Four-colour capacity for repeat publishing runs. / 服务复单出版和稳定印张输出的 4 色产能。 |
 
+### Equipment Fleet
+
+English：
+
+- Eyebrow：Equipment fleet
+- Title：The full production chain, not only the presses.
+- Body：From prepress and Heidelberg printing to die cutting, surface finishing, binding, packaging and custom assembly, the equipment list shows how complex paper products move through a connected factory system.
+- Source note：Equipment data and images are taken from `Dream Colour Printing machine list(1).pdf`.
+- Interaction：Horizontal filter tabs show All, Prepress, Printing, Cutting, Finishing, Binding, Packaging and Assembly. Selecting a machine updates the large equipment image, model, source page and specification panel.
+
+中文：
+
+- Eyebrow：设备舰队
+- Title：展示完整生产链路，而不只是印刷机。
+- Body：从印前、海德堡印刷、模切、表面后道、装订、包装到定制装配，设备清单展示复杂纸艺产品如何在一个连贯的工厂系统中推进。
+- Source note：设备数据和图片来自 `Dream Colour Printing machine list(1).pdf`。
+- Interaction：横向筛选项包括全部、印前、印刷、模切、后道、装订、包装和装配。点击设备行会更新左侧大图、型号、PDF 来源页码和规格信息。
+
+Equipment fleet groups：
+
+| Group | Filter | Key machines shown | PDF pages |
+| --- | --- | --- | --- |
+| Prepress control and proofing / 印前制版、打样与纸样检查 | Prepress / 印前 | CTP Trendsetter 800AL, Kodak 800AL, Epson P8080 wet proof printer | p.4 |
+| Heidelberg sheet-fed press fleet / 海德堡单张纸印刷机队 | Printing / 印刷 | Heidelberg XL-106-8P, XL-105-5+L, CX-102-4 | p.5 |
+| Die cutting and sheet preparation / 模切与印张准备 | Cutting / 模切 | MK1050E, MK1020E, POLAR 137 PLUS | p.6 |
+| Surface finishing and lamination / 表面后道与覆膜 | Finishing / 后道 | UV1200, ZDFN-1000AY, Spot UV | p.7 |
+| Board-book and spread binding / 板纸书与跨页装订 | Binding / 装订 | MODEL12, JY-YS-AUTO-2, AT3 | p.8-p.9 |
+| Heidelberg folding lines / 海德堡折页线 | Binding / 装订 | Heidelberg Rotary KHC78 folding machines | p.10 |
+| Section sewing / 锁线装订 | Binding / 装订 | Aster 220SA, HX220 | p.11 |
+| Perfect binding and trimming / 胶装与三面刀裁切 | Binding / 装订 | Martini 3006, Martini 3670 three-knife trimmer | p.12 |
+| Case making and hardcover binding / 书壳制作与精装装订 | Binding / 装订 | HY-DE-55 case machines, HX680 hardback binding | p.13-p.14 |
+| Packaging, cartons and box gluing / 纸箱、糊盒与封箱 | Packaging / 包装 | Q_DYL 01, YJA-700, CFZ-6050/7550 | p.16-p.19 |
+| Custom automated assembly / 定制自动装配 | Assembly / 装配 | HM-600E, HM-850A, FSJ-850, HM-650A, JY-D-YJJ | p.18 |
+
 ### Custom Automated Assembly Lines
 
 English：
 
 - Eyebrow：Custom automation
-- Title：Five assembly lines built around novelty and board-book structures.
-- Body：Dream Colour modifies automated cementing, locating and paper-feeding lines around complex paper formats so repeat structures can move faster than traditional hand assembly alone.
+- Title：Efficiency by design: custom automation that breaks production bottlenecks.
+- Body：Dream Colour takes a different route from factories that rely mainly on slow manual assembly. Internal engineering know-how is used to adapt automated cementing, locating and paper-feeding lines around complex board-book and novelty structures so repeat folds, glue placement and positioning can move faster while staying consistent.
 
 中文：
 
 - Eyebrow：定制自动化
-- Title：围绕异形书和板纸书结构配置的 5 条装配线。
-- Body：Dream Colour 会围绕复杂纸艺形态改造自动上胶、定位和送纸产线，让可重复结构比单纯手工装配更快、更稳定。
+- Title：效率基因：定制自动化如何破解生产瓶颈。
+- Body：多数海外印刷厂高度依赖缓慢的手工组装来制作互动类、创意类与立体书籍，不仅拖慢工期，结构品质也容易参差不齐。梦彩选择了不同路径：我们围绕复杂纸艺结构，对自动装配、上胶、定位和送纸生产线进行定制化改装，让可重复结构比单纯手工装配更快、更稳定。
 
 Assembly lines：
 
@@ -584,29 +537,29 @@ Assembly lines：
 Speed feature：
 
 - English title：Custom automation removes bottlenecks before they reach production.
-- English body：While many factories rely on slow manual hand assembly for interactive, novelty and pop-up books, Dream Colour modifies automated assembly, cementing and locating lines around complex paper structures. The result is faster folding, gluing and placement with more consistent repeat quality.
+- English body：On five specialized assembly lines, complex folding, gluing and locating steps can be translated into repeatable automated motion. That raises production speed while protecting the structural consistency that interactive, novelty and pop-up books need.
 - 中文标题：定制自动化，在生产瓶颈形成前就把它移除。
-- 中文正文：许多工厂仍依赖缓慢的手工装配来完成互动书、异形书和立体书，而 Dream Colour 会围绕复杂纸艺结构改造自动装配、上胶和定位产线，让折叠、上胶和放置更快，也让重复质量更稳定。
+- 中文正文：通过在 5 条专业装配线上实现复杂折页、上胶与定位工序的自动化，我们在大幅提升生产速度的同时，也保障互动书、创意书与立体书所需要的结构品质一致性。
 
 ### Advanced Finishing And Hardcover Capability
 
 English：
 
 - Eyebrow：Advanced finishing
-- Title：Engineered for complexity: edge printing, hardcovers and clean scale.
-- Body：Beyond board books and novelty formats, the factory is prepared for adult trade titles, collector editions, religious publishing, coffee table art books and premium book-plus-packaging work.
+- Title：Advanced edge printing for bestsellers, collector editions and religious publishing.
+- Body：To serve demand from adult bestsellers, fantasy collector editions and religious publishing, Dream Colour prepares automated edge-finishing paths for sprayed, gilded and multi-colour illustrated effects on closed book blocks, with spray-edge capacity listed at 3,000 books per day.
 
 中文：
 
 - Eyebrow：高级后道
-- Title：为复杂项目而建：喷边、精装与洁净规模。
-- Body：除板纸书和异形结构书外，工厂也为成人大众书、收藏版、宗教出版物、咖啡桌艺术书和高端书加包装项目准备生产路径。
+- Title：面向畅销书、典藏版与宗教出版物的先进书口印刷。
+- Body：为满足美国成人畅销读物、奇幻典藏版与宗教出版物的特种需求，梦彩预留自动化专业书口后道路径，可在闭合书籍切口上实现喷绘、烫金与多色图案印刷。2025 年设备计划列出的喷边产能为每天 3,000 本。
 
 Advanced feature cards：
 
 | Feature | Stat | English | 中文 |
 | --- | --- | --- | --- |
-| Advanced edge printing | 3,000/day | Sprayed, gilded and illustrated edges for special editions. | 为特别版提供喷边、金属边和图案书口。 |
+| Advanced edge printing | 3,000/day | Sprayed, gilded and multi-colour illustrated edges for adult bestsellers, collector editions and religious publishing. | 面向成人畅销书、典藏版与宗教出版物的喷绘、烫金与多色图案书口。 |
 | Hardcover and case work | 1.2M/month | Automated case-making and hardback binding paths. | 自动书壳和精装装订路径。 |
 | Clean facility scale | 24,000 sqm | A 24,000 sqm campus prepared for compliance-led production. | 24,000 平方米厂区服务合规型生产。 |
 
@@ -646,13 +599,13 @@ English：
 
 - Eyebrow：NPD
 - Title：New product development, measured in days.
-- Body：Speed is engineered before mass production begins: seven master dummy artisans and two senior paper engineers build white dummies, assess die-cut guides and flag production risk early.
+- Body：Efficiency is built into the workflow before mass production begins. A dedicated prototyping lab with seven master dummy artisans and two senior paper engineers can complete physical structure dummies and white samples in 24 to 48 hours, helping North American and European publishing teams save critical early preparation time.
 
 中文：
 
 - Eyebrow：新品开发
 - Title：以天为单位推进新品开发。
-- Body：速度在量产前就被设计进流程：7 位熟练样品师和 2 位资深纸艺工程师会制作白样、评估刀线，并提前标记生产风险。
+- Body：在量产开始前，效率就已融入我们的工作流程。专属打样实验室配备 7 位资深样书匠人与 2 位高级纸艺工程师，可在 24 至 48 小时内完成实体结构打样与白样制作，帮助北美与欧洲出版客户节省关键前期筹备时间。
 
 NPD points 同首页 NPD points。
 
@@ -666,7 +619,99 @@ Prototype stats：
 
 ### Malaysia Manufacturing Partner
 
-同 `/about` 的 Malaysia Manufacturing Partner 区域，能力页中位于 NPD 与 Investment 之间。
+English：
+
+- Eyebrow：Malaysia manufacturing partner
+- Title：Supply-chain resilience: a China-Malaysia manufacturing cooperation model.
+- Body：Dream Colour's main manufacturing base remains in Shenzhen Dapeng, with Malaysia positioned as a partner route for publishers who need production choices outside mainland China. The model is framed around supply-chain resilience, regional production options and quality alignment with the Dapeng engineering and inspection team.
+- Point：Main engineering and planning anchor remains the Dapeng campus.
+- Point：Malaysia is presented as an additional regional production choice, not a replacement claim.
+- Point：Project routing, quality checks and compliance evidence are confirmed brief by brief.
+- Media label：Malaysia facility and production floor
+- Second media label：Compliance
+
+中文：
+
+- Eyebrow：马来西亚制造合作伙伴
+- Title：供应链韧性：中马制造合作布局。
+- Body：Dream Colour 的主要制造基础仍位于深圳大鹏，同时将马来西亚定位为服务出版客户的合作生产路径，适合需要中国大陆以外区域化选择的项目。这个模式强调供应链弹性、区域化生产选项，以及与大鹏工程和检验团队保持协同的质量管理。
+- Point：大鹏厂区仍是工程规划与生产管理核心
+- Point：马来西亚作为补充区域生产选择，不替代既有产能表述
+- Point：具体项目路径、质检节点与合规证明按简报逐项确认
+- Media label：马来西亚设施与生产空间
+- Second media label：合规
+
+### Sustainability Anchor `/capabilities#sustainability`
+
+English：
+
+- Eyebrow：Sustainability
+- Title：Certifications first. Claims second.
+- Intro：The public site emphasizes environmental responsibility, quality systems, recycling and certified production. Project-specific proof should be confirmed at quotation.
+- Certifications label：Certifications
+- Proof 1：The old site lists ISO 9001:2015 and ISO 14001:2015, recycling of production leftovers, solar energy and continuous ink systems.
+- Proof 2：For each title, confirm paper, finishing, packing and certification requirements before quoting.
+
+中文：
+
+- Eyebrow：可持续
+- Title：先看认证，再谈声明。
+- Intro：旧官网强调环保责任、质量体系、回收和认证生产。具体项目的证明文件应在报价阶段确认。
+- Certifications label：认证
+- Proof 1：旧官网列出 ISO 9001:2015、ISO 14001:2015、生产余料回收、太阳能和连续供墨系统。
+- Proof 2：每一本书都应在报价前确认纸张、后道、包装和认证要求。
+
+Certifications list：
+
+- Disney Certification
+- ISO 9001
+- ISO 14001
+- SEDEX
+- BSCI
+- Costco
+- GSV
+- Walmart
+- Dollar Tree
+
+### Future Formats Anchor `/capabilities#future-markets`
+
+English：
+
+- Eyebrow：Future formats
+- Title：New ideas, still made from paper first.
+- Intro：The 2026 deck points toward value-added books, interactive formats and practical material substitution.
+- Smart ideas label：Smart ideas
+- Directions label：Product directions
+- Image alt：Dream Colour samples and mock-ups
+
+中文：
+
+- Eyebrow：未来形态
+- Title：新想法，仍以纸为先。
+- Intro：2026 公司资料指向高附加值图书、互动形态和实用材料替代。
+- Smart ideas label：智能想法
+- Directions label：产品方向
+- Image alt：Dream Colour 样品与 mock-up
+
+Smart ideas：
+
+| English | 中文 |
+| --- | --- |
+| Substituting plastic with card or paper-based materials | 用卡纸或纸基材料替代塑料 |
+| Foil and embossing used as tactile alternatives | 用烫金和压凸作为触感替代 |
+| Coloured corrugated materials as alternatives to rubber and plush | 用彩色瓦楞材料替代橡胶和毛绒 |
+| Organic materials such as flax for tactile grain | 用亚麻等有机材料呈现触感纹理 |
+| Corner binding and fold-out formats | 角装订与折页展开结构 |
+| Embossing and spot UV used to mimic fabric, nets and embroidery | 用压凸和局部 UV 模拟织物、网面和刺绣效果 |
+
+Future directions：
+
+| English title | English body | 中文标题 | 中文正文 |
+| --- | --- | --- | --- |
+| Interactive game books | Reusable cling stickers, dice, cards, puzzles and activity-led book formats. | 互动游戏书 | 可重复使用的静电贴、骰子、卡片、拼图和活动型图书形态。 |
+| Glow and scratch effects | Glow paste, scratch-off panels and reveal mechanics for play-led titles. | 夜光与刮刮效果 | 夜光浆、刮刮膜和揭示机制，用于以玩乐为核心的标题。 |
+| Sound and audio modules | Custom audio formats and module-led products where sound is part of the story. | 声音与音频模块 | 当声音成为故事一部分时，提供定制音频形态和模块产品。 |
+| Miniaturisation | Smaller formats, multi-set programs and deluxe small editions with special finishes. | 小型化 | 更小规格、多套装项目和带特殊后道的精致小开本版本。 |
 
 ### Investment
 
@@ -690,27 +735,27 @@ Investment lines：
 | 2025: 4C Heidelberg Speed Master, foil stamping, section-sewn, novelty board book line, spray-edge, Walmart and Dollar Tree certifications. | 2025：四色海德堡 Speed Master、烫金、锁线、异形板纸书产线、喷边，以及 Walmart 和 Dollar Tree 认证。 |
 | 2026: continued investment in experienced product engineers and mono-order press growth. | 2026：持续投入经验丰富的产品工程师，并提升专单印刷能力。 |
 
-## Work `/portfolio`
+## Formats `/portfolio`
 
 SEO：
 
-- Title：Work — Dream Colour Printing
-- Description：Selected Dream Colour Printing formats across board books, novelty books, components, boxsets, picture books and paper-led production ideas.
-- OG description：Selected production formats and brief-ready references from Dream Colour Printing.
+- Title：Formats — Dream Colour Printing
+- Description：Brief-ready Dream Colour Printing product formats across board books, novelty books, components, boxsets, picture books, slipcases, packaging and paper-led ideas.
+- OG description：Public product format references for shaping a Dream Colour Printing project brief.
 
 ### Page Hero
 
 English：
 
-- Eyebrow：Our work
-- Title：Public formats from the showcase.
-- Intro：Board books, boxsets, components, picture books, luxury slipcases, custom packaging, advent calendars and puzzle sets. Private titles stay private; the format range is visible here.
+- Eyebrow：Formats
+- Title：Product formats for a clearer brief.
+- Intro：Board books, boxsets, components, picture books, luxury slipcases, custom packaging, advent calendars and puzzle sets. Private titles stay private; use these public format references to shape the brief.
 
 中文：
 
-- Eyebrow：作品
-- Title：来自公开展示的产品形态。
-- Intro：板纸书、盒装套装、组件、图画书、奢侈书套、定制包装、降临节日历和益智套装。私密项目仍然保密，这里只展示可公开的形态范围。
+- Eyebrow：产品形态
+- Title：帮助项目简报更清楚的产品形态。
+- Intro：板纸书、盒装套装、组件、图画书、奢侈书套、定制包装、降临节日历和益智套装。私密项目仍然保密，这里展示可用于简报参考的公开形态范围。
 
 Grid：
 
@@ -755,14 +800,14 @@ Grid：
 
 English：
 
-- Eyebrow：Format index
-- Title：More public showcase names.
+- Eyebrow：Reference index
+- Title：More public format references.
 - CTA：Request a private deck
 
 中文：
 
-- Eyebrow：形态索引
-- Title：更多公开展示名称。
+- Eyebrow：参考索引
+- Title：更多公开形态参考。
 - CTA：索取内部资料
 
 Format names：
@@ -799,27 +844,27 @@ Format names：
 | Sprayed-edge trade titles | 喷边大众贸易书 |
 | Gift sets | 礼品套装 |
 
-## People `/people`
+## Team `/people`
 
 SEO：
 
-- Title：People — Dream Colour Printing
-- Description：Meet Dream Colour Printing's leadership, global territory desks, CSR support teams, factory culture and skilled dummy makers.
+- Title：Team — Dream Colour Printing
+- Description：Meet Dream Colour Printing's leadership, global territory desks, CSR support teams, regional handoff model, factory culture and skilled dummy makers.
 - OG description：Leadership, regional publishing support, CSR desks, factory culture and practical paper craft at Dream Colour.
 
 ### Page Hero
 
 English：
 
-- Eyebrow：People
-- Title：The people behind the work.
-- Intro：Meet the leadership, daily culture and regional handoff model that keep complex book projects moving clearly.
+- Eyebrow：Team
+- Title：The team that carries the brief.
+- Intro：Meet the leadership, regional handoff model, CSR support and team culture that keep complex book projects moving clearly.
 
 中文：
 
-- Eyebrow：团队
-- Title：作品背后的人。
-- Intro：这里展示领导者、日常文化和区域协作方式，让复杂图书项目从一开始就能被清楚交接。
+- Eyebrow：团队协作
+- Title：接住项目简报的团队。
+- Intro：这里展示领导者、区域协作方式、CSR 支持和团队文化，让复杂图书项目从一开始就能被清楚交接。
 
 Current page structure：
 
@@ -892,8 +937,8 @@ Profile cards：
 | Person | Card type | Role | Default card details | Drawer content |
 | --- | --- | --- | --- | --- |
 | Albert Chan | Default card + all panel | Founder / 创始人 | Leadership / 领导层; Albert Chan; Founder / 创始人 | Founder story, second leadership paragraph, three working notes. |
-| Snowy Peng | Default card + all panel | Vice President / 副总裁 | Leadership / 领导层; Snowy Peng; Vice President / 副总裁 | Leadership story, second leadership paragraph, three working notes. |
-| Christin Patterson | Default card + all panel | USA Sales Executive / 美国销售负责人 | United States / 美国; Christin Patterson; role | Summary, USA CSR desk / 美国 CSR 团队, USA support text, personal note. |
+| Snowy Peng | Default card + all panel | Vice President / 副总裁 | Leadership / 领导层; Snowy Peng; Vice President / 副总裁 | As one of the few women executives in global heavy printing, Snowy combines strategic rigor, empathetic communication and uncompromising quality standards; she connects German precision with a warm, people-first factory culture. / 作为全球重型印刷行业中为数不多的女性高管之一，Snowy 兼具战略严谨性、共情沟通能力与绝不妥协的品控标准，并将德国精密工程与温暖的人本工厂文化结合起来。 |
+| Christin Patterson | Default card + all panel | USA Sales Executive / 美国销售负责人 | United States / 美国; Christin Patterson; role | With deep North American publishing insight and fast communication, Christin acts as a creative and strategic bridge between clients and factory engineers; away from work she loves painting and studies modern visual design. / 凭借对北美出版行业的深刻洞察与高效沟通能力，Christin 是连接出版客户与工厂工程师的创意与战略桥梁；工作之余，她热爱绘画并钻研现代视觉设计。 |
 | Elise Laurent | Default card + all panel | Europe Territory Lead / 欧洲区域负责人 | Europe / 欧洲; Elise Laurent; role | Summary, Europe CSR desk / 欧洲 CSR 团队, Europe support text, personal note. |
 | Luca Marino | All panel only | Australia Territory Lead / 澳大利亚区域负责人 | Australia / 澳大利亚; Luca Marino; role | Summary, Australia CSR desk / 澳大利亚 CSR 团队, Australia support text, personal note. |
 | Mia Chen | All panel only | China & Asia Territory Lead / 中国与亚洲区域负责人 | China & Asia / 中国与亚洲; Mia Chen; role | Summary, China CSR coordination desk / 中国 CSR 协调桌, China support text, personal note. |
@@ -1068,11 +1113,11 @@ English：
 - Handoff：简报清楚后，工厂团队会同步结构、材料、设备路径和质量控制节点。
 - 建议提供的信息：成品尺寸、页数和装订；特殊组件或机关；后道、包装和质检关注点。
 
-## Contact `/contact`
+## Project Brief `/contact`
 
 SEO：
 
-- Title：Contact — Dream Colour Printing
+- Title：Project Brief — Dream Colour Printing
 - Description：Prepare a printing brief for Dream Colour Printing with format, quantity, market, timeline, binding, finishing, packing and delivery details.
 - OG description：Prepare a structured children's book manufacturing brief for Dream Colour Printing.
 
@@ -1080,14 +1125,14 @@ SEO：
 
 English：
 
-- Eyebrow：Contact
-- Title：Send the brief.
+- Eyebrow：Project Brief
+- Title：Prepare the project brief.
 - Location：Dapeng New District, Shenzhen, Guangdong, China
 
 中文：
 
-- Eyebrow：联系
-- Title：发送项目简报。
+- Eyebrow：项目简报
+- Title：准备项目简报。
 - Location：中国广东省深圳市大鹏新区
 
 ### Form
@@ -1187,14 +1232,14 @@ English：
 ### `/sustainability`
 
 - 行为：301 redirect
-- 目标：`/about#sustainability`
-- 页面内容：无独立页面内容，实际展示 Journey 页面中的 Sustainability anchor。
+- 目标：`/capabilities#sustainability`
+- 页面内容：无独立页面内容，实际展示 Manufacturing 页面中的 Sustainability anchor。
 
 ### `/future-markets`
 
 - 行为：301 redirect
-- 目标：`/about#future-markets`
-- 页面内容：无独立页面内容，实际展示 Journey 页面中的 Future formats anchor。
+- 目标：`/capabilities#future-markets`
+- 页面内容：无独立页面内容，实际展示 Manufacturing 页面中的 Future formats anchor。
 
 ## Sitemap `/sitemap.xml`
 
