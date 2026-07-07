@@ -141,6 +141,224 @@ export const PEOPLE_GALLERY = [
   "/people/ChatGPT_Image_2026年6月29日_21_34_14_(10).png",
 ] as const;
 
+export type TeamConstellationGroup =
+  | "Leadership"
+  | "USA"
+  | "Europe"
+  | "Australia"
+  | "China & Asia"
+  | "Factory";
+
+export type TeamConstellationLocationGroup = Exclude<TeamConstellationGroup, "Leadership">;
+
+export type TeamConstellationFilter = "All" | "Location" | "Leadership";
+
+export type TeamConstellationMember = {
+  id: string;
+  name: string;
+  role: string;
+  region: string;
+  group: TeamConstellationGroup;
+  image: string;
+  isLeadership: boolean;
+};
+
+export const TEAM_CONSTELLATION_LOCATION_GROUPS = [
+  "USA",
+  "Europe",
+  "Australia",
+  "China & Asia",
+] as const satisfies readonly TeamConstellationLocationGroup[];
+
+const TEAM_CONSTELLATION_FIRST_NAMES = [
+  "Avery",
+  "Billie",
+  "Casey",
+  "Devon",
+  "Ellis",
+  "Frankie",
+  "Harper",
+  "Jordan",
+  "Kai",
+  "Logan",
+  "Morgan",
+  "Nico",
+  "Parker",
+  "Quinn",
+  "Riley",
+  "Rowan",
+  "Sasha",
+  "Taylor",
+  "Ari",
+  "Blair",
+  "Cameron",
+  "Drew",
+  "Emery",
+  "Finley",
+  "Greer",
+  "Hayden",
+  "Jules",
+  "Kendall",
+  "Lane",
+  "Marlow",
+  "Noel",
+  "Reese",
+  "Remy",
+  "Sidney",
+  "Tessa",
+  "Valen",
+  "Wren",
+] as const;
+
+const TEAM_CONSTELLATION_LAST_NAMES = ["Lau", "Tan", "Rivera", "Okafor"] as const;
+
+const TEAM_CONSTELLATION_ROLES_BY_GROUP = {
+  USA: [
+    "Publishing Account Lead",
+    "CSR Coordinator",
+    "Retail Compliance Planner",
+    "Seasonal Program Manager",
+    "Packaging Handoff Lead",
+    "Production Schedule Partner",
+  ],
+  Europe: [
+    "Language Edition Coordinator",
+    "Certification Desk Lead",
+    "Material Sourcing Partner",
+    "European CSR Coordinator",
+    "Paper Substitution Planner",
+    "Co-Edition Planner",
+  ],
+  Australia: [
+    "Pacific Production Coordinator",
+    "Freight Planning Lead",
+    "Sample Approval Coordinator",
+    "Special Finishing Planner",
+    "Packing Review Lead",
+    "CSR Partner",
+  ],
+  "China & Asia": [
+    "Paper Engineering Coordinator",
+    "Press Check Coordinator",
+    "Factory Planning Lead",
+    "QC Checkpoint Lead",
+    "Assembly Liaison",
+    "Tooling Coordinator",
+  ],
+  Factory: [
+    "Master Dummy Maker",
+    "Paper Engineer",
+    "Press Operator",
+    "Assembly Line Lead",
+    "Finishing Specialist",
+    "Quality Inspector",
+    "Hand Assembly Lead",
+    "Sample Room Coordinator",
+  ],
+} as const satisfies Record<TeamConstellationLocationGroup, readonly string[]>;
+
+const TEAM_CONSTELLATION_LEADERSHIP_ROLES = [
+  "Operations Director",
+  "Production Director",
+  "Quality Director",
+  "People & Culture Lead",
+  "Engineering Lead",
+  "Client Service Director",
+] as const;
+
+const teamSlug = (value: string) =>
+  value
+    .toLowerCase()
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+const generatedTeamNames = TEAM_CONSTELLATION_LAST_NAMES.flatMap((lastName) =>
+  TEAM_CONSTELLATION_FIRST_NAMES.map((firstName) => `${firstName} ${lastName}`),
+);
+
+const coreTeamConstellationMembers = [
+  {
+    id: "albert-chan",
+    name: "Albert Chan",
+    role: "Founder",
+    region: "Global",
+    group: "Leadership",
+    image: founderAlbertImage,
+    isLeadership: true,
+  },
+  {
+    id: "snowy-peng",
+    name: "Snowy Peng",
+    role: "Vice President",
+    region: "Global",
+    group: "Leadership",
+    image: leaderSnowyImage,
+    isLeadership: true,
+  },
+  {
+    id: "christin-patterson",
+    name: "Christin Patterson",
+    role: "USA Sales Executive",
+    region: "USA",
+    group: "USA",
+    image: PEOPLE_GALLERY[0],
+    isLeadership: false,
+  },
+  {
+    id: "elise-laurent",
+    name: "Elise Laurent",
+    role: "Europe Territory Lead",
+    region: "Europe",
+    group: "Europe",
+    image: PEOPLE_GALLERY[2],
+    isLeadership: false,
+  },
+  {
+    id: "luca-marino",
+    name: "Luca Marino",
+    role: "Australia Territory Lead",
+    region: "Australia",
+    group: "Australia",
+    image: PEOPLE_GALLERY[4],
+    isLeadership: false,
+  },
+  {
+    id: "mia-chen",
+    name: "Mia Chen",
+    role: "China & Asia Territory Lead",
+    region: "China & Asia",
+    group: "China & Asia",
+    image: PEOPLE_GALLERY[6],
+    isLeadership: false,
+  },
+] as const satisfies readonly TeamConstellationMember[];
+
+export const TEAM_CONSTELLATION_MEMBERS = [
+  ...coreTeamConstellationMembers,
+  ...generatedTeamNames.map((name, index) => {
+    const leadershipMember = index % 23 === 8;
+    const locationGroup =
+      TEAM_CONSTELLATION_LOCATION_GROUPS[index % TEAM_CONSTELLATION_LOCATION_GROUPS.length];
+    const group: TeamConstellationGroup = leadershipMember ? "Leadership" : locationGroup;
+    const role = leadershipMember
+      ? TEAM_CONSTELLATION_LEADERSHIP_ROLES[index % TEAM_CONSTELLATION_LEADERSHIP_ROLES.length]
+      : TEAM_CONSTELLATION_ROLES_BY_GROUP[locationGroup][
+          index % TEAM_CONSTELLATION_ROLES_BY_GROUP[locationGroup].length
+        ];
+
+    return {
+      id: teamSlug(`${name}-${index}`),
+      name,
+      role,
+      region: leadershipMember ? "Global" : locationGroup,
+      group,
+      image: PEOPLE_GALLERY[index % PEOPLE_GALLERY.length],
+      isLeadership: leadershipMember,
+    };
+  }),
+] satisfies TeamConstellationMember[];
+
 export const TERRITORY_DESKS = [
   {
     id: "us",

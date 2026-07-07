@@ -207,7 +207,7 @@ function ContactPage() {
         <div className="mx-auto grid max-w-[1600px] gap-12 md:grid-cols-12">
           <div className="md:col-span-7">
             <p className="chapter-num">{copy.contactPage.eyebrow}</p>
-            <h1 className="display mt-6 text-[clamp(2.75rem,6.4vw,6.25rem)] leading-none">
+            <h1 className="display mt-6 text-[clamp(2rem,4.2vw,4.25rem)] leading-none">
               {copy.contactPage.title}
             </h1>
           </div>

@@ -56,7 +56,7 @@ function HomePage() {
         <div className="mx-auto grid max-w-[1600px] gap-14 px-6 py-28 md:grid-cols-12 md:px-10 md:py-40">
           <p className="chapter-num md:col-span-2">{copy.home.manifesto.eyebrow}</p>
           <div className="md:col-span-8 md:col-start-4">
-            <p className="cmyk-title display max-w-4xl text-[clamp(1.95rem,4vw,4.5rem)] leading-none">
+            <p className="cmyk-title display max-w-4xl text-[clamp(2rem,4.2vw,4.25rem)] leading-none">
               {copy.home.manifesto.title}
             </p>
             <p className="mt-8 max-w-2xl text-lg leading-relaxed text-foreground/70">
@@ -139,7 +139,7 @@ function HomePage() {
         <div className="mx-auto grid max-w-[1600px] gap-12 px-6 py-28 md:grid-cols-12 md:px-10 md:py-36">
           <div className="md:col-span-4">
             <p className="chapter-num">{copy.home.capabilities.eyebrow}</p>
-            <h2 className="cmyk-title display mt-5 max-w-md text-[clamp(2.1rem,4.2vw,4.25rem)] leading-none">
+            <h2 className="cmyk-title display mt-5 max-w-md text-[clamp(2rem,4.2vw,4.25rem)] leading-none">
               {copy.home.capabilities.title}
             </h2>
             <p className="mt-7 max-w-sm text-foreground/70">{copy.home.capabilities.body}</p>
@@ -243,7 +243,7 @@ function HomePage() {
           <div className="flex items-end justify-between gap-6">
             <div>
               <p className="chapter-num">{copy.home.work.eyebrow}</p>
-              <h2 className="cmyk-title display mt-5 text-[clamp(2.1rem,4.2vw,4.25rem)] leading-none">
+              <h2 className="cmyk-title display mt-5 text-[clamp(2rem,4.2vw,4.25rem)] leading-none">
                 {copy.home.work.title}
               </h2>
             </div>
@@ -314,7 +314,7 @@ function HomePage() {
         <div className="mx-auto grid max-w-[1600px] gap-10 px-6 py-24 md:grid-cols-12 md:px-10 md:py-32">
           <div className="md:col-span-7">
             <p className="chapter-num">{copy.common.contact}</p>
-            <h2 className="cmyk-title display mt-5 text-[clamp(2.1rem,4.2vw,4.25rem)] leading-none">
+            <h2 className="cmyk-title display mt-5 text-[clamp(2rem,4.2vw,4.25rem)] leading-none">
               {copy.home.contact.title}
             </h2>
           </div>

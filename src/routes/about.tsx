@@ -45,7 +45,7 @@ function AboutPage() {
         <div className="mx-auto grid max-w-[1600px] gap-12 md:grid-cols-12">
           <div className="md:col-span-7">
             <p className="chapter-num">{copy.about.eyebrow}</p>
-            <h1 className="display mt-6 text-[clamp(2.75rem,6.4vw,6.25rem)] leading-none">
+            <h1 className="display mt-6 text-[clamp(2rem,4.2vw,4.25rem)] leading-none">
               {copy.about.title}
             </h1>
           </div>
@@ -109,7 +109,7 @@ function AboutPage() {
         <div className="mx-auto grid max-w-[1600px] gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
             <p className="chapter-num">{copy.about.wellbeingEyebrow}</p>
-            <h2 className="display cmyk-title mt-5 text-[clamp(2.25rem,4.2vw,4.4rem)] leading-none">
+            <h2 className="display cmyk-title mt-5 text-[clamp(2rem,4.2vw,4.25rem)] leading-none">
               {copy.about.wellbeingTitle}
             </h2>
           </div>
@@ -168,7 +168,7 @@ function AboutPage() {
         <div className="mx-auto grid max-w-[1600px] gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
             <p className="chapter-num">{copy.malaysia.eyebrow}</p>
-            <h2 className="display cmyk-title mt-5 text-[clamp(2.25rem,4.2vw,4.4rem)] leading-none">
+            <h2 className="display cmyk-title mt-5 text-[clamp(2rem,4.2vw,4.25rem)] leading-none">
               {copy.malaysia.title}
             </h2>
           </div>
@@ -231,7 +231,7 @@ function AboutPage() {
         <div className="mx-auto grid max-w-[1600px] gap-12 md:grid-cols-12">
           <div className="md:col-span-4">
             <p className="chapter-num">{copy.sustainability.eyebrow}</p>
-            <h2 className="display cmyk-title mt-5 text-[clamp(2.25rem,4.2vw,4.4rem)] leading-none">
+            <h2 className="display cmyk-title mt-5 text-[clamp(2rem,4.2vw,4.25rem)] leading-none">
               {copy.sustainability.title}
             </h2>
             <p className="mt-8 text-sm leading-relaxed text-foreground/68">
@@ -263,7 +263,7 @@ function AboutPage() {
         <div className="grid md:grid-cols-2">
           <div className="px-6 py-24 md:px-10 md:py-32">
             <p className="chapter-num">{copy.future.eyebrow}</p>
-            <h2 className="display cmyk-title mt-5 text-[clamp(2.25rem,4.2vw,4.4rem)] leading-none">
+            <h2 className="display cmyk-title mt-5 text-[clamp(2rem,4.2vw,4.25rem)] leading-none">
               {copy.future.title}
             </h2>
             <p className="mt-8 max-w-xl text-sm leading-relaxed text-foreground/68">

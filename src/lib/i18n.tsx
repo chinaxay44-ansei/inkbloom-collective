@@ -81,8 +81,7 @@ export const COPY = {
       narrative: {
         eyebrow: "Factory story",
         title: "A 24,000 sqm campus built for books that need both speed and soul.",
-        body:
-          "Operating from our Dapeng campus, Dream Colour combines German Heidelberg printing technology, edge-printing investment and custom-rigged automated assembly lines. Whether producing sprayed edges for adult trade bestsellers, fine art coffee table books, religious editions, intricate pop-ups, gift sets or luxury packaging, the work is planned around precision at global scale.",
+        body: "Operating from our Dapeng campus, Dream Colour combines German Heidelberg printing technology, edge-printing investment and custom-rigged automated assembly lines. Whether producing sprayed edges for adult trade bestsellers, fine art coffee table books, religious editions, intricate pop-ups, gift sets or luxury packaging, the work is planned around precision at global scale.",
       },
       showcase: {
         eyebrow: "Cinematic showcase",
@@ -185,6 +184,46 @@ export const COPY = {
       title: "The people behind the work.",
       intro:
         "Meet the leadership, daily culture and regional handoff model that keep complex book projects moving clearly.",
+      teamExplorer: {
+        eyebrow: "The team",
+        title: "154 people around one production culture.",
+        body: "Browse the people behind leadership, territory desks, CSR support, engineering, dummy making and factory craft.",
+        dragHint: "Drag to navigate",
+        teamCountLabel: "Team",
+        territoryCountLabel: "Territory desks",
+        filters: {
+          all: "All",
+          location: "Location",
+          leadership: "Leadership",
+        },
+        regions: {
+          USA: "USA",
+          Europe: "Europe",
+          Australia: "Australia",
+          "China & Asia": "China & Asia",
+          Factory: "Factory",
+        },
+      },
+      profileShowcase: {
+        eyebrow: "Leadership and territory desks",
+        title: "People to open when the brief gets real.",
+        body: "The leadership team sets the production culture. Regional leads keep publishing questions clear before engineering, sampling and production teams join the work.",
+        territoryEyebrow: "Regional leads",
+        territoryTitle: "Four desks for global publishing teams.",
+        leadershipLabel: "Leadership",
+        globalRegion: "Global",
+        cardHint: "Select a profile",
+        viewAllProfiles: "View all",
+        allProfilesEyebrow: "All profiles",
+        allProfilesTitle: "Six people, one handoff rhythm.",
+        allProfilesBody:
+          "Browse the leadership and territory desks together. Select a person to open the detailed profile drawer without leaving the people page.",
+        closeAllProfiles: "Close all",
+        openProfile: "Open profile",
+        closeProfile: "Close",
+        profileLabel: "Profile",
+        detailsLabel: "Working notes",
+      },
       mapEyebrow: "Regional routing",
       mapTitle: "Four regions, one careful handoff.",
       galleryEyebrow: "Team atmosphere",
@@ -239,8 +278,7 @@ export const COPY = {
     malaysia: {
       eyebrow: "Malaysia manufacturing partner",
       title: "A China-plus manufacturing option for global publishers.",
-      body:
-        "Dream Colour is preparing a Malaysia manufacturing partner option for publishers who need additional regional flexibility outside mainland China. The offer is positioned around supply-chain resilience, practical routing choices and careful quality alignment with the Dapeng team.",
+      body: "Dream Colour is preparing a Malaysia manufacturing partner option for publishers who need additional regional flexibility outside mainland China. The offer is positioned around supply-chain resilience, practical routing choices and careful quality alignment with the Dapeng team.",
       points: [
         "Additional manufacturing route outside mainland China",
         "Useful option for North American, European and UK supply planning",
@@ -380,8 +418,7 @@ export const COPY = {
       narrative: {
         eyebrow: "工厂故事",
         title: "24,000 平方米厂区，为既要速度也要灵魂的图书而建。",
-        body:
-          "Dream Colour 以大鹏厂区为基础，将德国海德堡印刷技术、喷边设备投入和定制自动装配线结合起来。无论是成人大众畅销书喷边、艺术画册、宗教出版物、复杂立体书、礼品套装还是奢侈包装，生产计划都围绕全球规模下的精准交付展开。",
+        body: "Dream Colour 以大鹏厂区为基础，将德国海德堡印刷技术、喷边设备投入和定制自动装配线结合起来。无论是成人大众畅销书喷边、艺术画册、宗教出版物、复杂立体书、礼品套装还是奢侈包装，生产计划都围绕全球规模下的精准交付展开。",
       },
       showcase: {
         eyebrow: "影像展示",
@@ -481,6 +518,46 @@ export const COPY = {
       eyebrow: "团队",
       title: "作品背后的人。",
       intro: "这里展示领导者、日常文化和区域协作方式，让复杂图书项目从一开始就能被清楚交接。",
+      teamExplorer: {
+        eyebrow: "团队",
+        title: "154 位成员，共同围绕一本复杂的书。",
+        body: "浏览领导者、区域协作桌、CSR 支持、工程、白样制作和工厂手艺背后的人。",
+        dragHint: "拖拽浏览",
+        teamCountLabel: "团队",
+        territoryCountLabel: "区域协作桌",
+        filters: {
+          all: "全部",
+          location: "区域",
+          leadership: "领导层",
+        },
+        regions: {
+          USA: "美国",
+          Europe: "欧洲",
+          Australia: "澳大利亚",
+          "China & Asia": "中国与亚洲",
+          Factory: "工厂",
+        },
+      },
+      profileShowcase: {
+        eyebrow: "领导层与区域协作",
+        title: "当项目简报进入真实讨论时，由这些人接住。",
+        body: "领导层定义生产文化，区域负责人先把出版客户的问题理清，再把工程、样品和生产团队带入项目。",
+        territoryEyebrow: "区域负责人",
+        territoryTitle: "四个区域桌，服务全球出版团队。",
+        leadershipLabel: "领导层",
+        globalRegion: "全球",
+        cardHint: "点击查看资料",
+        viewAllProfiles: "查看全部",
+        allProfilesEyebrow: "全部人物",
+        allProfilesTitle: "六位负责人，一套清晰交接节奏。",
+        allProfilesBody:
+          "在同一侧栏中浏览领导层与区域负责人。点击任一人物即可继续展开详细资料，不会离开当前团队页面。",
+        closeAllProfiles: "关闭全部",
+        openProfile: "打开人物资料",
+        closeProfile: "关闭",
+        profileLabel: "人物介绍",
+        detailsLabel: "工作重点",
+      },
       mapEyebrow: "区域分流",
       mapTitle: "四个区域，一次清晰交接。",
       galleryEyebrow: "团队氛围",
@@ -529,8 +606,7 @@ export const COPY = {
     malaysia: {
       eyebrow: "马来西亚制造合作伙伴",
       title: "为全球出版客户提供 China-plus 制造选项。",
-      body:
-        "Dream Colour 正在准备马来西亚制造合作伙伴选项，服务需要中国大陆以外区域灵活性的出版客户。这个选项聚焦供应链韧性、实际生产路径选择，以及与大鹏团队保持一致的质量协同。",
+      body: "Dream Colour 正在准备马来西亚制造合作伙伴选项，服务需要中国大陆以外区域灵活性的出版客户。这个选项聚焦供应链韧性、实际生产路径选择，以及与大鹏团队保持一致的质量协同。",
       points: [
         "中国大陆以外的补充制造路径",
         "适合北美、欧洲和英国出版客户做供应链规划",
@@ -918,45 +994,33 @@ export const DATA_TRANSLATIONS = {
       region: "美国",
       leadRole: "美国销售负责人",
       csrTeam: "美国 CSR 团队",
-      summary:
-        "Christin 将北美出版市场洞察与快速沟通结合起来，连接出版客户和工厂工程团队。",
-      support:
-        "美国区域桌让交期、零售要求、安全测试、外箱包装和季节性复单项目保持清楚可见。",
-      personal:
-        "在版面和排期之外，Christin 关注现代视觉设计，也留意那些家庭会反复翻阅的图书。",
+      summary: "Christin 将北美出版市场洞察与快速沟通结合起来，连接出版客户和工厂工程团队。",
+      support: "美国区域桌让交期、零售要求、安全测试、外箱包装和季节性复单项目保持清楚可见。",
+      personal: "在版面和排期之外，Christin 关注现代视觉设计，也留意那些家庭会反复翻阅的图书。",
     },
     europe: {
       region: "欧洲",
       leadRole: "欧洲区域负责人",
       csrTeam: "欧洲 CSR 团队",
-      summary:
-        "Elise 会围绕语言版本、共用组件、纸张选择和认证需求整理英国与欧洲项目简报。",
-      support:
-        "欧洲区域桌会在早期合并出版、材料和文件问题，让报价能反映完整项目要求。",
-      personal:
-        "她喜欢触感书、样品室里安静的讨论，以及那些让复杂版本看起来轻松的小细节。",
+      summary: "Elise 会围绕语言版本、共用组件、纸张选择和认证需求整理英国与欧洲项目简报。",
+      support: "欧洲区域桌会在早期合并出版、材料和文件问题，让报价能反映完整项目要求。",
+      personal: "她喜欢触感书、样品室里安静的讨论，以及那些让复杂版本看起来轻松的小细节。",
     },
     australia: {
       region: "澳大利亚",
       leadRole: "澳大利亚区域负责人",
       csrTeam: "澳大利亚 CSR 团队",
-      summary:
-        "Luca 会把澳洲和太平洋地区项目转化成考虑运输节奏的排期、样品节点和清晰包装决策。",
-      support:
-        "澳大利亚区域桌从一开始就同步紧凑形态、特殊后道、港口要求和最终交付窗口。",
-      personal:
-        "Luca 喜欢干净的白样、浓咖啡，以及能让下一步决策更容易的生产记录。",
+      summary: "Luca 会把澳洲和太平洋地区项目转化成考虑运输节奏的排期、样品节点和清晰包装决策。",
+      support: "澳大利亚区域桌从一开始就同步紧凑形态、特殊后道、港口要求和最终交付窗口。",
+      personal: "Luca 喜欢干净的白样、浓咖啡，以及能让下一步决策更容易的生产记录。",
     },
     china: {
       region: "中国与亚洲",
       leadRole: "中国与亚洲区域负责人",
       csrTeam: "中国 CSR 协调桌",
-      summary:
-        "Mia 会在简报进入结构、治具和装配阶段后，保持工厂、工程和生产沟通紧密。",
-      support:
-        "中国区域桌协调纸艺工程、白样制作、看色、生产计划和最终质检节点。",
-      personal:
-        "她喜欢材料样张、精准手工样，以及一个困难机关终于顺畅运作的时刻。",
+      summary: "Mia 会在简报进入结构、治具和装配阶段后，保持工厂、工程和生产沟通紧密。",
+      support: "中国区域桌协调纸艺工程、白样制作、看色、生产计划和最终质检节点。",
+      personal: "她喜欢材料样张、精准手工样，以及一个困难机关终于顺畅运作的时刻。",
     },
   },
   cultureMoments: {
@@ -968,6 +1032,60 @@ export const DATA_TRANSLATIONS = {
       title: "晚餐、交谈，然后回到手艺。",
       body: "团队会一起吃饭、自然聊天。这些事情很日常，却说明公司希望人在这里感到怎样的关系。",
     },
+  },
+  teamRoles: {
+    Founder: "创始人",
+    "Vice President": "副总裁",
+    "USA Sales Executive": "美国销售负责人",
+    "Europe Territory Lead": "欧洲区域负责人",
+    "Australia Territory Lead": "澳大利亚区域负责人",
+    "China & Asia Territory Lead": "中国与亚洲区域负责人",
+    "Publishing Account Lead": "出版客户负责人",
+    "CSR Coordinator": "CSR 协调员",
+    "Retail Compliance Planner": "零售合规计划员",
+    "Seasonal Program Manager": "季节性项目经理",
+    "Packaging Handoff Lead": "包装交接负责人",
+    "Production Schedule Partner": "生产排期伙伴",
+    "Language Edition Coordinator": "语言版本协调员",
+    "Certification Desk Lead": "认证文件负责人",
+    "Material Sourcing Partner": "材料采购伙伴",
+    "European CSR Coordinator": "欧洲 CSR 协调员",
+    "Paper Substitution Planner": "纸基材料替代计划员",
+    "Co-Edition Planner": "联合版本计划员",
+    "Pacific Production Coordinator": "太平洋生产协调员",
+    "Freight Planning Lead": "货运计划负责人",
+    "Sample Approval Coordinator": "样品确认协调员",
+    "Special Finishing Planner": "特殊后道计划员",
+    "Packing Review Lead": "包装评审负责人",
+    "CSR Partner": "CSR 伙伴",
+    "Paper Engineering Coordinator": "纸艺工程协调员",
+    "Press Check Coordinator": "看色协调员",
+    "Factory Planning Lead": "工厂计划负责人",
+    "QC Checkpoint Lead": "质检节点负责人",
+    "Assembly Liaison": "装配沟通人",
+    "Tooling Coordinator": "治具协调员",
+    "Master Dummy Maker": "资深样品师",
+    "Paper Engineer": "纸艺工程师",
+    "Press Operator": "印刷机操作员",
+    "Assembly Line Lead": "装配线负责人",
+    "Finishing Specialist": "后道工艺专员",
+    "Quality Inspector": "质检员",
+    "Hand Assembly Lead": "手工装配负责人",
+    "Sample Room Coordinator": "样品室协调员",
+    "Operations Director": "运营总监",
+    "Production Director": "生产总监",
+    "Quality Director": "质量总监",
+    "People & Culture Lead": "人才与文化负责人",
+    "Engineering Lead": "工程负责人",
+    "Client Service Director": "客户服务总监",
+  },
+  teamRegions: {
+    Global: "全球",
+    USA: "美国",
+    Europe: "欧洲",
+    Australia: "澳大利亚",
+    "China & Asia": "中国与亚洲",
+    Factory: "工厂",
   },
   peopleRegions: {
     us: {

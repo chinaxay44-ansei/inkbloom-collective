@@ -1,4 +1,3 @@
-import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 
 import {
@@ -367,11 +366,8 @@ export function ScrollBookHero() {
         />
         <div className="relative z-10 mx-auto flex h-full max-w-[1600px] flex-col px-6 pb-14 pt-32 md:px-12 md:pb-18 md:pt-40">
           <div className="mt-auto max-w-4xl">
-            <p className="mono text-[11px] uppercase tracking-[0.28em] text-foreground/62">
-              {copy.hero.eyebrow}
-            </p>
             <h1
-              className={`cmyk-title display mt-5 text-[clamp(2.45rem,6.3vw,6.35rem)] leading-[0.9] ${
+              className={`cmyk-title display text-[clamp(2rem,4.2vw,4.25rem)] leading-none ${
                 language === "zh" ? "max-w-[10em]" : "max-w-[16ch]"
               }`}
             >
@@ -380,20 +376,6 @@ export function ScrollBookHero() {
             <p className="mt-6 max-w-xl text-base leading-relaxed text-foreground/76 md:text-lg">
               {copy.hero.body}
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                to="/contact"
-                className="mono inline-flex items-center gap-3 bg-foreground px-6 py-4 text-[11px] uppercase tracking-[0.25em] text-background transition-colors hover:bg-ink-yellow"
-              >
-                {copy.hero.start} <span aria-hidden>→</span>
-              </Link>
-              <Link
-                to="/portfolio"
-                className="mono inline-flex items-center gap-3 border border-foreground/45 bg-black/20 px-6 py-4 text-[11px] uppercase tracking-[0.25em] text-foreground backdrop-blur-sm transition-colors hover:border-foreground"
-              >
-                {copy.hero.work}
-              </Link>
-            </div>
           </div>
 
           <div

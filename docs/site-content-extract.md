@@ -26,7 +26,7 @@
 - `/` 首页 hero 改为 “Where master paper craftsmanship meets high-speed German automation.”，并新增 24,000+ / 15.4M+ / 25+ 三个旗舰指标与 cinematic showcase。
 - `/about` 新增 “A culture of kindness, well-being and uncompromised craftsmanship.”，突出午餐、午休与质检专注度。
 - `/capabilities` 产品月产能继续沿用 2026 company deck；设备级产能单独来自 machine list PDF。
-- `/people` 改为三段式：Leadership、Global territory desks、Factory culture & craft。
+- `/people` 在 hero 后新增 Koto-style team explorer，并保留 Leadership、Global territory desks、Factory culture & craft。
 - `/people` 区域负责人补入 Christin Patterson、Elise Laurent、Luca Marino、Mia Chen，并配套 CSR desk 文案。
 - `/portfolio` 网格改为宽松间距，并新增 Luxury Slipcases、Custom Packaging、Advent Calendars、Puzzle & Game Sets。
 - `/about` 与 `/capabilities` 新增 Malaysia manufacturing partner 区域，表述为中国大陆以外的补充制造选项。
@@ -823,88 +823,80 @@ English：
 
 Current page structure：
 
-- Leadership / 领导层
-- Global territory desks / 全球区域协作桌
+- Team explorer / 团队星图
+- Leadership and territory profile showcase / 领导层与区域人物介绍
 - Factory culture & craft / 工厂文化与手艺
 
-### Leadership
+### Team Explorer
 
 English：
 
-- Eyebrow：Leadership
-- Title：Built by people, not by a script.
+- Eyebrow：The team
+- Title：154 people around one production culture.
+- Body：Browse the people behind leadership, territory desks, CSR support, engineering, dummy making and factory craft.
+- Side labels：Team (154) / (4) Territory desks
+- Filters：All / Location / Leadership
+- Location filters：USA / Europe / Australia / China & Asia
+- Interaction：Hover, focus or click a name to update the central portrait card; desktop pointer drag moves the name cloud.
 
 中文：
 
-- Eyebrow：领导者
-- Title：由真实的人，而不是标准话术建立起来。
+- Eyebrow：团队
+- Title：154 位成员，共同围绕一本复杂的书。
+- Body：浏览领导者、区域协作桌、CSR 支持、工程、白样制作和工厂手艺背后的人。
+- Side labels：团队 (154) / (4) 区域协作桌
+- Filters：全部 / 区域 / 领导层
+- Location filters：美国 / 欧洲 / 澳大利亚 / 中国与亚洲
+- Interaction：悬停、聚焦或点击姓名会更新中央人物卡；桌面端可拖拽姓名云。
 
-Leadership stories：
+Data policy：
 
-#### Albert Chan
+- Uses Dream Colour owned portrait assets only.
+- Does not use Koto imagery, Koto names or Koto copy.
+- Generated display names do not expose private emails, phones or direct contacts.
+
+### Leadership And Territory Profile Showcase
 
 English：
 
-- Role：Founder
-- Paragraph 1：Albert Chan built Dream Colour from the ground up in 2000, first by taking care of small briefs, then by learning where ordinary print factories usually said no.
-- Paragraph 2：His promise is still practical: combine patient craft, custom equipment and a kind factory culture so ambitious books can move from idea to finished object without losing their soul.
-- Detail：Built the company around practical problem solving, not ceremony.
-- Detail：Chose complex craft, custom equipment and new luxury publishing categories as the difference.
-- Detail：Set a culture that values patience, warmth, technical curiosity and strong women across leadership, CSR and inspection teams.
+- Eyebrow：Leadership and territory desks
+- Title：People to open when the brief gets real.
+- Body：The leadership team sets the production culture. Regional leads keep publishing questions clear before engineering, sampling and production teams join the work.
+- Territory eyebrow：Regional leads
+- Territory title：Four desks for global publishing teams.
+- Interaction：The main page shows four equal news-style profile cards: Albert Chan, Snowy Peng, Christin Patterson and Elise Laurent. Cards show image, region/category, name and role only. The View all control opens a right-side all-profiles panel with all six people. Clicking a main card, or a person inside the all-profiles panel, opens a second right-side profile drawer with the full details. Desktop opening adds a slow slide, slight left-page compression, dimming and blur; mobile uses full-width layered panels.
 
 中文：
 
-- Role：创始人
-- Paragraph 1：Albert Chan 于 2000 年从零开始建立 Dream Colour，先从认真照顾一个个小项目做起，再慢慢找到普通印刷厂常常说“不”的地方。
-- Paragraph 2：他的承诺至今仍然很实际：把耐心手艺、定制设备和善良的工厂文化结合起来，让有野心的书从想法走到成品时不失去灵魂。
-- Detail：围绕实际解决问题建立公司，而不是围绕仪式感。
-- Detail：选择复杂工艺、定制设备和新的高端出版类别作为差异化方向。
-- Detail：形成了重视耐心、温和、技术好奇心，以及女性在领导、CSR 和检验团队中发挥力量的文化。
+- Eyebrow：领导层与区域协作
+- Title：当项目简报进入真实讨论时，由这些人接住。
+- Body：领导层定义生产文化，区域负责人先把出版客户的问题理清，再把工程、样品和生产团队带入项目。
+- Territory eyebrow：区域负责人
+- Territory title：四个区域桌，服务全球出版团队。
+- Interaction：主页面默认显示四张同尺寸新闻式人物卡：Albert Chan、Snowy Peng、Christin Patterson、Elise Laurent。卡片只显示图片、区域或类别、姓名和职位。“查看全部”会从右侧打开全部人物面板，显示六位人物。点击主页面卡片，或在全部人物面板内点击任一人物，会继续从右侧展开详细资料抽屉。桌面端打开时有较慢滑入、左侧页面轻微压缩、暗化和模糊；移动端使用全宽层叠面板。
 
-#### Snowy Peng
+Drawer labels：
 
-English：
+- Open profile / 打开人物资料
+- Close / 关闭
+- View all / 查看全部
+- All profiles / 全部人物
+- Close all / 关闭全部
+- Profile / 人物介绍
+- Working notes / 工作重点
+- CSR team / CSR 团队
+- How they support clients / 客户支持方式
 
-- Role：Vice President
-- Paragraph 1：Snowy Peng carries Dream Colour's culture into its next stage with strategic rigor, empathetic communication and uncompromised quality oversight.
-- Paragraph 2：Her leadership bridges German precision engineering with responsive publisher care, giving CSR desks, inspection teams and the prototyping lab room to solve problems early.
-- Detail：Leads alongside Albert across customer, production and team decisions.
-- Detail：Champions an inclusive, family-first factory culture across office and production teams.
-- Detail：Keeps the human side of the factory present even when projects are technically demanding.
+Profile cards：
 
-中文：
-
-- Role：副总裁
-- Paragraph 1：Snowy Peng 以战略严谨、共情沟通和不妥协的质量监督，把 Dream Colour 的文化带入下一阶段。
-- Paragraph 2：她的领导方式连接德国精密工程和有回应的出版客户服务，让 CSR 团队、检验团队和样品室都有空间提前解决问题。
-- Detail：与 Albert 共同参与客户、生产和团队决策。
-- Detail：在办公室与生产团队之间推动包容、以家庭感为先的工厂文化。
-- Detail：即使项目技术要求很高，也让工厂日常里始终保留人的温度。
-
-### Global Territory Desks
-
-English：
-
-- Eyebrow：Global territory desks
-- Title：Regional leads with dedicated CSR support.
-- Body：Each desk combines a territory lead with customer service representatives who keep overseas publishers informed, calm and supported through complex production decisions.
-- Labels：Territory lead / CSR team / How they support clients
-
-中文：
-
-- Eyebrow：全球区域协作桌
-- Title：区域负责人，与专属 CSR 支持团队。
-- Body：每个区域桌都由负责人和客户服务代表共同支持，让海外出版团队在复杂生产决策中始终清楚、安心、有回应。
-- Labels：区域负责人 / CSR 团队 / 客户支持方式
-
-Territory cards：
-
-| Region | Lead | CSR desk | English support | 中文支持方式 |
+| Person | Card type | Role | Default card details | Drawer content |
 | --- | --- | --- | --- | --- |
-| United States / 美国 | Christin Patterson | USA CSR desk / 美国 CSR 团队 | The USA desk keeps schedules, retail requirements, safety testing, carton packing and repeat seasonal programs calm and visible. | 美国区域桌让交期、零售要求、安全测试、外箱包装和季节性复单项目保持清楚可见。 |
-| Europe / 欧洲 | Elise Laurent | Europe CSR desk / 欧洲 CSR 团队 | The Europe desk groups publishing, material and documentation questions early so costing reflects the full title requirement. | 欧洲区域桌会在早期合并出版、材料和文件问题，让报价能反映完整项目要求。 |
-| Australia / 澳大利亚 | Luca Marino | Australia CSR desk / 澳大利亚 CSR 团队 | The Australia desk keeps compact formats, special finishes, port requirements and final delivery windows aligned from the start. | 澳大利亚区域桌从一开始就同步紧凑形态、特殊后道、港口要求和最终交付窗口。 |
-| China & Asia / 中国与亚洲 | Mia Chen | China CSR coordination desk / 中国 CSR 协调桌 | The China desk coordinates paper engineering, dummy making, press checks, production planning and final QC checkpoints. | 中国区域桌协调纸艺工程、白样制作、看色、生产计划和最终质检节点。 |
+| Albert Chan | Default card + all panel | Founder / 创始人 | Leadership / 领导层; Albert Chan; Founder / 创始人 | Founder story, second leadership paragraph, three working notes. |
+| Snowy Peng | Default card + all panel | Vice President / 副总裁 | Leadership / 领导层; Snowy Peng; Vice President / 副总裁 | Leadership story, second leadership paragraph, three working notes. |
+| Christin Patterson | Default card + all panel | USA Sales Executive / 美国销售负责人 | United States / 美国; Christin Patterson; role | Summary, USA CSR desk / 美国 CSR 团队, USA support text, personal note. |
+| Elise Laurent | Default card + all panel | Europe Territory Lead / 欧洲区域负责人 | Europe / 欧洲; Elise Laurent; role | Summary, Europe CSR desk / 欧洲 CSR 团队, Europe support text, personal note. |
+| Luca Marino | All panel only | Australia Territory Lead / 澳大利亚区域负责人 | Australia / 澳大利亚; Luca Marino; role | Summary, Australia CSR desk / 澳大利亚 CSR 团队, Australia support text, personal note. |
+| Mia Chen | All panel only | China & Asia Territory Lead / 中国与亚洲区域负责人 | China & Asia / 中国与亚洲; Mia Chen; role | Summary, China CSR coordination desk / 中国 CSR 协调桌, China support text, personal note. |
 
 ### Factory Culture & Craft
 
