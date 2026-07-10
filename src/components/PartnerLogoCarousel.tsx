@@ -35,7 +35,7 @@ export function PartnerLogoCarousel({ className = "" }: PartnerLogoCarouselProps
 
   return (
     <div
-      className={`grid gap-px bg-border/40 sm:grid-cols-3 ${className}`}
+      className={`partner-logo-carousel grid gap-px bg-border/40 sm:grid-cols-3 ${className}`}
       aria-label={copy.aria.partners}
     >
       {visiblePartners.map((partner, slot) => (

@@ -1,9 +1,9 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 
 import brandLogo from "../assets/brand-logo.png";
-import { CERTIFICATIONS } from "../data/dreamContent";
 import { useCopy, useI18n } from "../lib/i18n";
+import { Component as GradientBackgrounds } from "./ui/gradient-backgrounds";
 
 const NAV = [
   { to: "/", labelKey: "home" },
@@ -16,8 +16,12 @@ const NAV = [
 export function SiteHeader() {
   const copy = useCopy();
   const { language, setLanguage } = useI18n();
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const forceSolidHeader = pathname === "/contact";
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const isActiveRoute = (to: (typeof NAV)[number]["to"]) =>
+    to === "/" ? pathname === "/" : pathname === to || pathname.startsWith(`${to}/`);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -29,8 +33,8 @@ export function SiteHeader() {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
-        scrolled
-          ? "border-b border-border/50 bg-background/85 backdrop-blur-md"
+        scrolled || forceSolidHeader
+          ? "border-b border-border/50 bg-background/95 backdrop-blur-md"
           : "bg-background/20"
       }`}
     >
@@ -43,12 +47,7 @@ export function SiteHeader() {
             width={1120}
             height={864}
           />
-          <span className="flex items-baseline gap-2">
-            <span className="display text-lg">Dream Colour</span>
-            <span className="mono hidden text-[10px] uppercase text-muted-foreground md:inline">
-              Printing
-            </span>
-          </span>
+          <span className="display text-lg">Dream Colour</span>
         </Link>
 
         <nav className="hidden items-center gap-6 md:flex">
@@ -56,8 +55,9 @@ export function SiteHeader() {
             <Link
               key={item.to}
               to={item.to}
-              className="mono text-[10px] uppercase text-foreground/72 transition-colors hover:text-foreground"
-              activeProps={{ className: "text-ink-yellow" }}
+              className={`mono text-[13px] uppercase text-foreground/72 transition-colors hover:text-foreground ${
+                isActiveRoute(item.to) ? "site-nav-active" : ""
+              }`}
               activeOptions={{ exact: item.to === "/" }}
             >
               {copy.nav[item.labelKey]}
@@ -75,7 +75,7 @@ export function SiteHeader() {
                 key={item}
                 type="button"
                 onClick={() => setLanguage(item)}
-                className={`mono px-2.5 py-1.5 text-[10px] uppercase transition-colors ${
+                className={`mono px-2.5 py-1.5 text-[13px] uppercase transition-colors ${
                   language === item
                     ? "bg-foreground text-background"
                     : "text-muted-foreground hover:text-foreground"
@@ -87,7 +87,9 @@ export function SiteHeader() {
           </div>
           <Link
             to="/contact"
-            className="mono hidden items-center border border-foreground/30 px-4 py-2 text-[10px] uppercase transition-colors hover:bg-foreground hover:text-background md:inline-flex"
+            className={`mono hidden items-center border border-foreground/30 px-4 py-2 text-[13px] uppercase transition-colors hover:bg-foreground hover:text-background md:inline-flex ${
+              pathname === "/contact" ? "site-nav-active" : ""
+            }`}
           >
             {copy.nav.startProject}
           </Link>
@@ -114,7 +116,9 @@ export function SiteHeader() {
                 key={item.to}
                 to={item.to}
                 onClick={() => setOpen(false)}
-                className="display py-3 text-2xl"
+                className={`display py-3 text-2xl ${
+                  isActiveRoute(item.to) ? "site-nav-active" : ""
+                }`}
                 activeOptions={{ exact: item.to === "/" }}
               >
                 {copy.nav[item.labelKey]}
@@ -126,7 +130,7 @@ export function SiteHeader() {
                   key={item}
                   type="button"
                   onClick={() => setLanguage(item)}
-                  className={`mono border border-foreground/20 px-4 py-3 text-[10px] uppercase ${
+                  className={`mono border border-foreground/20 px-4 py-3 text-[13px] uppercase ${
                     language === item ? "bg-foreground text-background" : "text-muted-foreground"
                   }`}
                 >
@@ -137,7 +141,9 @@ export function SiteHeader() {
             <Link
               to="/contact"
               onClick={() => setOpen(false)}
-              className="mono mt-4 inline-flex self-start border border-foreground/30 px-4 py-3 text-[10px] uppercase"
+              className={`mono mt-4 inline-flex self-start border border-foreground/30 px-4 py-3 text-[13px] uppercase ${
+                pathname === "/contact" ? "site-nav-active" : ""
+              }`}
             >
               {copy.nav.startProject}
             </Link>
@@ -152,8 +158,9 @@ export function SiteFooter() {
   const copy = useCopy();
 
   return (
-    <footer className="border-t border-border/40 bg-background mt-32">
-      <div className="mx-auto max-w-[1600px] px-6 py-16 md:px-10">
+    <footer className="relative mt-32 overflow-hidden border-t border-border/40 bg-background">
+      <GradientBackgrounds />
+      <div className="relative z-10 mx-auto max-w-[1600px] px-6 py-16 md:px-10">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-4">
             <Link to="/contact" className="contact-hover-group group block">
@@ -161,7 +168,7 @@ export function SiteFooter() {
               <h2 className="display mt-4 text-[clamp(2rem,4vw,3.75rem)] leading-none">
                 {copy.footer.title}
               </h2>
-              <span className="contact-hover-target mono mt-6 inline-flex border-b border-foreground/40 pb-1 text-[10px] uppercase transition-colors group-hover:border-ink-yellow group-hover:text-ink-yellow">
+              <span className="contact-hover-target mono mt-6 inline-flex border-b border-foreground/40 pb-1 text-[13px] uppercase transition-colors group-hover:border-ink-yellow group-hover:text-foreground">
                 {copy.common.talkToTeam}
               </span>
             </Link>
@@ -174,7 +181,7 @@ export function SiteFooter() {
                 <li key={n.to}>
                   <Link
                     to={n.to}
-                    className="contact-hover-link ink-link text-sm transition-colors hover:text-ink-yellow"
+                    className="contact-hover-link ink-link text-sm transition-colors hover:text-foreground"
                   >
                     {copy.nav[n.labelKey]}
                   </Link>
@@ -195,16 +202,10 @@ export function SiteFooter() {
             </address>
           </div>
 
-          <div className="md:col-span-2">
-            <p className="chapter-num mb-6">{copy.common.compliance}</p>
-            <p className="text-sm leading-relaxed text-foreground/70">
-              {CERTIFICATIONS.slice(0, 5).join(" / ")}
-            </p>
-          </div>
         </div>
 
         <div className="mt-16 flex flex-col-reverse gap-4 border-t border-border/40 pt-6 md:flex-row md:items-center md:justify-between">
-          <p className="mono text-[10px] uppercase text-muted-foreground">
+          <p className="mono text-[13px] uppercase text-muted-foreground">
             © {new Date().getFullYear()} {copy.footer.copyright}
           </p>
           <div className="flex gap-2">

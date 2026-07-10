@@ -1,16 +1,16 @@
 # Dream Colour Printing Website
 
 TanStack Start site for Dream Colour Printing. The current build keeps the
-first-visit ink loader and the homepage scroll-scrub book animation, then uses a
-minimal editorial layout for company facts, capabilities, work, sustainability
-and contact content. Large editorial titles use permanent CMYK color treatment,
-while supporting body copy stays in the white and muted-white reading system.
+first-visit video loader and the homepage scroll-scrub book animation, then uses
+a dark editorial layout for company facts, capabilities, formats, team and
+contact content. Display and body copy use a white and muted-white reading
+system, with yellow reserved for active navigation and selected controls.
 
 ## Current Frontend Scope
 
-- `/contact` is a frontend-only project brief draft flow. It validates the
-  inquiry, shows a reusable summary, supports copy/edit/start-another actions
-  and does not send email, write a database row or call a form service.
+- `/contact` is a frontend-only minimal project brief form with product model,
+  quantity, name and email fields. It does not send email, write a database row
+  or call a form service.
 - `/portfolio` keeps migrated old-site imagery as source material, but public
   cards route to `/contact?format=...` instead of opening legacy HTTP pages.
 - `/people` presents leadership, culture and regional handoff guidance without
@@ -25,6 +25,8 @@ while supporting body copy stays in the white and muted-white reading system.
 - Vite
 - Tailwind CSS v4
 - Inter via `@fontsource/inter`
+- Archivo Variable via `@fontsource-variable/archivo`
+- Framer Motion and Three.js for scoped visual effects
 
 ## Local Development
 
@@ -55,8 +57,9 @@ npm run build
 Targeted behavioral checks for the custom interaction surfaces:
 
 ```powershell
-node src/lib/titleScale.test.js
-node src/lib/contactSurface.test.js
+node scripts/test-site-entry-loader.mjs
+node scripts/test-header-logo.mjs
+node scripts/test-book-flip-frames.mjs
 ```
 
 Targeted lint for the currently maintained site files:
@@ -174,7 +177,7 @@ in `src/routes/__root.tsx`. The header and footer live in
 
 - The homepage hero is a full-screen scroll-scrub canvas backed by
   `/book-flip/frame-0001.jpg` through `/book-flip/frame-0145.jpg`.
-- The first-visit ink loader is independent from the homepage book animation and
+- The first-visit video loader is independent from the homepage book animation and
   should remain the first visual entrance when enabled.
 - The previous mouse-following fluid layer has been removed. Large editorial
   headings that used the reveal effect now use the permanent `cmyk-title` class.
@@ -186,14 +189,17 @@ in `src/routes/__root.tsx`. The header and footer live in
   `public/contact-map.png` as a half-height fixed-background reveal.
 - The `/contact` route does not render the public email or phone number and keeps
   the form text large, white and readable.
+- The header brand reads `Dream Colour` without a secondary `Printing` label.
+  The navigation item matching the current route is highlighted in brand yellow
+  on both desktop and mobile menus.
 
 ## Design Notes
 
 - Keep the navigation fixed at the top of the viewport.
-- Keep typography clean and sans-serif; the site is standardized on Inter/system
-  sans.
+- Keep typography clean and sans-serif: body copy uses Inter/system sans while
+  display headings use Archivo Variable.
 - Keep copy short, factual and source-backed.
-- Preserve the existing ink loader and book scroll animation behavior unless a
+- Preserve the existing video loader and book scroll animation behavior unless a
   task explicitly asks to change them.
 - Do not copy the old site's visual design; only migrate vetted content and
   public assets.

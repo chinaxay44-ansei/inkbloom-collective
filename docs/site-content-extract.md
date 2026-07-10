@@ -66,7 +66,6 @@ JSON-LD：
 
 - Logo alt：Dream Colour logo
 - 品牌文字：Dream Colour
-- 副品牌文字：Printing
 
 导航：
 
@@ -78,6 +77,8 @@ JSON-LD：
 | Formats | 产品形态 | `/portfolio` |
 | Team | 团队协作 | `/people` |
 | Project Brief | 项目简报 | `/contact` |
+
+- 当前路由对应的导航标签使用品牌黄色高亮，桌面与移动菜单保持一致。
 
 语言切换：
 
@@ -1118,47 +1119,26 @@ English：
 SEO：
 
 - Title：Project Brief — Dream Colour Printing
-- Description：Prepare a printing brief for Dream Colour Printing with format, quantity, market, timeline, binding, finishing, packing and delivery details.
-- OG description：Prepare a structured children's book manufacturing brief for Dream Colour Printing.
+- Description：Prepare a printing brief for Dream Colour Printing with format, quantity and contact details.
+- OG description：Share a product format, quantity and contact details with Dream Colour Printing.
 
-### Page Hero
+### Layout
 
-English：
+- 左侧使用纸张、纸板与油墨材料图片。
+- 黄色半调渐变覆盖整个页面并向右增强。
+- 右侧为窄版极简线条表格；页面不渲染公共邮箱、电话或 Footer。
+- 顶栏保持黑色背景。
 
-- Eyebrow：Project Brief
-- Title：Prepare the project brief.
-- Location：Dapeng New District, Shenzhen, Guangdong, China
-
-中文：
-
-- Eyebrow：项目简报
-- Title：准备项目简报。
-- Location：中国广东省深圳市大鹏新区
-
-### Form
-
-English：
-
-- Section label：Project details
-- Submit：Prepare brief
-
-中文：
-
-- Section label：项目详情
-- Submit：整理简报
+### Minimal Form
 
 Fields：
 
 | Field key | English label | English placeholder | 中文标签 | 中文 placeholder |
 | --- | --- | --- | --- | --- |
-| name | Name | Your name | 姓名 | 你的姓名 |
-| company | Company | Publisher / studio | 公司 | 出版社 / 工作室 |
-| email | Email | name@company.com | 邮箱 | name@company.com |
-| market | Market | US, UK, EU, AU... | 市场 | 美国、英国、欧盟、澳洲等 |
-| productType | Product type | Select one | 产品类型 | 请选择 |
+| productType | Product model | Select one | 产品型号 | 请选择 |
 | quantity | Quantity | Multiple quantities accepted | 数量 | 可填写多个数量区间 |
-| timeline | Timeline | Sample date / ship date | 时间计划 | 打样日期 / 出货日期 |
-| message | Message | Format, trim size, page count, binding, finishing, packing, delivery location and any certification needs. | 留言 | 产品形态、成品尺寸、页数、装订、后道、包装、交付地点和认证要求。 |
+| name | Name | Your name | 姓名 | 你的姓名 |
+| email | Email | name@company.com | 邮箱 | name@company.com |
 
 Product type options：
 
@@ -1179,53 +1159,9 @@ Product type options：
 | Packaging | 包装 |
 | Other | 其他 |
 
-Validation errors：
-
-| Field | English | 中文 |
-| --- | --- | --- |
-| name | Please add your name. | 请填写姓名。 |
-| company | Please add your company. | 请填写公司名称。 |
-| email | Please add a valid email. | 请填写有效邮箱。 |
-| market | Please add your market. | 请填写目标市场。 |
-| productType | Please choose a product type. | 请选择产品类型。 |
-| quantity | Please add a quantity range. | 请填写数量范围。 |
-| timeline | Please add a timeline. | 请填写时间计划。 |
-| message | Please add a little more detail. | 请补充更多项目细节。 |
-
 ### URL Format Prefill
 
-当作品页跳转到 `/contact?format={title}` 时，留言会预填：
-
-- English：Reference format: {format}. Please add trim size, page count, binding, finishing, packing and delivery location.
-- 中文：参考形态：{format}。请补充成品尺寸、页数、装订、后道、包装和交付地点。
-
-### Draft Ready State
-
-English：
-
-- Label：Brief draft
-- Title：Brief draft ready.
-- Intro：Your project details are organized below so the next conversation can start with the right production context.
-- Summary title：Prepared details
-- Summary note：Copy this brief into your preferred email or procurement workflow when you are ready to contact the team.
-- Button：Copy brief
-- Button：Edit brief
-- Button：Start another
-- Copy success：Brief copied.
-- Copy error：Copy failed. Please select and copy the summary manually.
-
-中文：
-
-- Label：项目简报
-- Title：项目简报已整理。
-- Intro：你的项目细节已整理如下，后续沟通可以直接从生产关键信息开始。
-- Summary title：已整理信息
-- Summary note：准备联系团队时，可以把这份简报复制到你的邮件或采购流程中。
-- Button：复制简报
-- Button：编辑简报
-- Button：重新填写
-- Copy success：简报已复制。
-- Copy error：复制失败，请手动选择并复制摘要。
+当作品页跳转到 `/contact?format={title}` 时，页面会根据公开作品标题匹配并预选产品型号；无法匹配时保持未选择状态。
 
 ## Redirects
 

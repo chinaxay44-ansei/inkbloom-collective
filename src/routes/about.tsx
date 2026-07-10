@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
+import { BackgroundPaths } from "../components/BackgroundPaths";
 import { PartnerLogoCarousel } from "../components/PartnerLogoCarousel";
 import {
   COMPANY_FACTS,
@@ -38,17 +39,11 @@ function AboutPage() {
 
   return (
     <>
-      <section className="px-6 pt-36 pb-20 md:px-10 md:pt-52 md:pb-28">
-        <div className="mx-auto grid max-w-[1600px] gap-12 md:grid-cols-12">
-          <div className="md:col-span-7">
-            <p className="chapter-num">{copy.about.eyebrow}</p>
-            <h1 className="display mt-6 text-[clamp(2rem,4.2vw,4.25rem)] leading-none">
-              {copy.about.title}
-            </h1>
-          </div>
-          <div className="md:col-span-4 md:col-start-9 md:self-end">
-            <p className="text-lg leading-relaxed text-foreground/72">{copy.about.intro}</p>
-          </div>
+      <section className="inner-page-path-hero">
+        <BackgroundPaths />
+        <div className="inner-page-path-content">
+          <h1 className="display inner-page-path-title">{copy.about.title}</h1>
+          <p className="inner-page-path-intro">{copy.about.intro}</p>
         </div>
       </section>
 
@@ -71,7 +66,7 @@ function AboutPage() {
               <p className="mt-8 leading-relaxed text-foreground/70">{copy.about.focusBody}</p>
               <Link
                 to="/capabilities"
-                className="mono mt-8 inline-flex border-b border-foreground/40 pb-1 text-[10px] uppercase"
+                className="mono mt-8 inline-flex border-b border-foreground/40 pb-1 text-[13px] uppercase"
               >
                 {copy.about.productionScope}
               </Link>
@@ -86,7 +81,7 @@ function AboutPage() {
             {COMPANY_FACTS.map((fact) => (
               <article key={fact.label} className="bg-background p-7">
                 <p className="display text-4xl md:text-5xl">{fact.value}</p>
-                <p className="mono mt-3 text-[10px] uppercase text-muted-foreground">
+                <p className="mono mt-3 text-[13px] uppercase text-muted-foreground">
                   {language === "zh"
                     ? (DATA_TRANSLATIONS.companyFacts[fact.label]?.label ?? fact.label)
                     : fact.label}
@@ -173,22 +168,6 @@ function AboutPage() {
         </div>
       </section>
 
-      <section className="border-t border-border/40 px-6 py-24 md:px-10 md:py-32">
-        <div className="mx-auto grid max-w-[1600px] gap-8 md:grid-cols-12">
-          <h2 className="display md:col-span-7 text-[clamp(2rem,4vw,3.9rem)] leading-none">
-            {copy.about.briefTitle}
-          </h2>
-          <div className="md:col-span-4 md:col-start-9">
-            <p className="text-sm leading-relaxed text-foreground/68">{copy.about.briefBody}</p>
-            <Link
-              to="/contact"
-              className="mono contact-hover-link mt-8 inline-flex border-b border-foreground/40 pb-1 text-[10px] uppercase"
-            >
-              {copy.common.startProject}
-            </Link>
-          </div>
-        </div>
-      </section>
     </>
   );
 }

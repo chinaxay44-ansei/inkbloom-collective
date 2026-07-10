@@ -356,17 +356,17 @@ export function ScrollBookHero() {
           }}
         />
         <div className="relative z-10 mx-auto flex h-full max-w-[1600px] flex-col px-6 pb-14 pt-32 md:px-12 md:pb-18 md:pt-40">
-          <div className="mx-auto mt-auto max-w-3xl text-center md:mb-10">
+          <div className="mr-auto mt-auto max-w-3xl text-left md:mb-10">
             <h1
               className={`font-normal leading-[1.04] tracking-normal text-foreground ${
                 language === "zh"
-                  ? "mx-auto max-w-[11em] text-[clamp(2.25rem,4.1vw,4.5rem)]"
-                  : "mx-auto max-w-[15ch] text-[clamp(2.45rem,4.4vw,4.8rem)]"
+                  ? "max-w-[11em] text-[clamp(2.25rem,4.1vw,4.5rem)]"
+                  : "max-w-[15ch] text-[clamp(2.45rem,4.4vw,4.8rem)]"
               }`}
             >
               {copy.hero.title}
             </h1>
-            <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-foreground/72 md:text-lg">
+            <p className="mt-6 max-w-2xl text-base leading-relaxed text-foreground/72 md:text-lg">
               {copy.hero.body}
             </p>
           </div>

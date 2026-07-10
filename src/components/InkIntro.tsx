@@ -188,7 +188,7 @@ export function InkIntro() {
       {showSkip && (
         <button
           onClick={finish}
-          className="mono absolute bottom-8 right-8 text-xs uppercase tracking-[0.25em] text-muted-foreground hover:text-foreground transition-colors"
+          className="mono absolute bottom-8 right-8 text-[13px] uppercase tracking-[0.25em] text-muted-foreground hover:text-foreground transition-colors"
         >
           Skip intro →
         </button>

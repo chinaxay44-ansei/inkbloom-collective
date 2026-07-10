@@ -9,6 +9,7 @@ import {
   type PointerEvent,
 } from "react";
 
+import { BackgroundPaths } from "../components/BackgroundPaths";
 import {
   CRAFT_FEATURES,
   CULTURE_MOMENTS,
@@ -53,23 +54,17 @@ function PeoplePage() {
 
   return (
     <>
-      <section className="px-6 pt-36 pb-20 md:px-10 md:pt-52 md:pb-28">
-        <div className="mx-auto grid max-w-[1600px] gap-12 md:grid-cols-12">
-          <div className="md:col-span-7">
-            <p className="chapter-num">{copy.people.eyebrow}</p>
-            <h1 className="display mt-6 text-[clamp(2rem,4.2vw,4.25rem)] leading-none">
-              {copy.people.title}
-            </h1>
-          </div>
-          <p className="max-w-md text-lg leading-relaxed text-foreground/72 md:col-span-4 md:col-start-9 md:self-end">
-            {copy.people.intro}
-          </p>
+      <section className="inner-page-path-hero">
+        <BackgroundPaths />
+        <div className="inner-page-path-content">
+          <h1 className="display inner-page-path-title">{copy.people.title}</h1>
+          <p className="inner-page-path-intro">{copy.people.intro}</p>
         </div>
       </section>
 
-      <TeamConstellationSection language={language} />
-
       <ProfileShowcaseSection language={language} />
+
+      <TeamConstellationSection language={language} />
 
       <section className="border-t border-border/40 px-6 py-24 md:px-10 md:py-32">
         <div className="mx-auto grid max-w-[1600px] gap-12 md:grid-cols-12">
@@ -90,8 +85,8 @@ function PeoplePage() {
 
                 return (
                   <article key={stat.value} className="border border-border/55 bg-card p-6">
-                    <p className="display text-5xl text-ink-yellow">{stat.value}</p>
-                    <p className="mono mt-3 text-[10px] uppercase text-muted-foreground">
+                    <p className="display text-5xl text-foreground">{stat.value}</p>
+                    <p className="mono mt-3 text-[13px] uppercase text-muted-foreground">
                       {translated?.label ?? stat.label}
                     </p>
                     <p className="mt-5 text-sm leading-relaxed text-foreground/68">
@@ -168,7 +163,7 @@ function PeoplePage() {
         <div className="mx-auto mt-12 max-w-[1600px]">
           <Link
             to="/contact"
-            className="mono contact-hover-link inline-flex w-fit border-b border-foreground/40 pb-1 text-[10px] uppercase"
+            className="mono contact-hover-link inline-flex w-fit border-b border-foreground/40 pb-1 text-[13px] uppercase"
           >
             {copy.people.sendDetails}
           </Link>
@@ -387,7 +382,7 @@ function ProfileShowcaseSection({ language }: { language: Language }) {
   return (
     <section className="profile-showcase border-t border-border/40" aria-labelledby="profile-title">
       <div className={`profile-showcase-canvas ${panelVisible ? "is-receded" : ""}`}>
-        <div className="mx-auto max-w-[1600px] px-6 py-24 md:px-10 md:py-32">
+        <div className="mx-auto max-w-[1600px] px-6 pt-24 pb-10 md:px-10 md:pt-32 md:pb-14">
           <div className="grid gap-10 md:grid-cols-12">
             <div className="md:col-span-4">
               <p className="chapter-num">{profileCopy.eyebrow}</p>
@@ -404,7 +399,7 @@ function ProfileShowcaseSection({ language }: { language: Language }) {
           </div>
 
           <div className="profile-showcase-toolbar mt-16 border-t border-border/40 pt-8">
-            <p className="mono text-[10px] uppercase text-muted-foreground">
+            <p className="mono text-[13px] uppercase text-muted-foreground">
               {profileCopy.cardHint}
             </p>
             <button
@@ -479,7 +474,7 @@ function ProfileShowcaseSection({ language }: { language: Language }) {
             </div>
             <div className="profile-drawer-content">
               <span className="profile-accent" style={{ backgroundColor: activeProfile.accent }} />
-              <p className="mono mt-8 text-[10px] uppercase text-muted-foreground">
+              <p className="mono mt-8 text-[13px] uppercase text-muted-foreground">
                 {activeProfile.kind === "leadership"
                   ? profileCopy.leadershipLabel
                   : activeProfile.region}
@@ -487,7 +482,7 @@ function ProfileShowcaseSection({ language }: { language: Language }) {
               <h2 id="profile-drawer-title" className="display mt-3 text-5xl leading-none">
                 {activeProfile.name}
               </h2>
-              <p className="mono mt-5 text-[10px] uppercase text-foreground/72">
+              <p className="mono mt-5 text-[13px] uppercase text-foreground/72">
                 {activeProfile.role}
               </p>
               <p id="profile-drawer-summary" className="mt-8 text-lg leading-relaxed">
@@ -496,7 +491,7 @@ function ProfileShowcaseSection({ language }: { language: Language }) {
 
               {activeProfile.csrTeam ? (
                 <div className="profile-drawer-block">
-                  <p className="mono text-[10px] uppercase text-muted-foreground">
+                  <p className="mono text-[13px] uppercase text-muted-foreground">
                     {copy.people.csrLabel}
                   </p>
                   <p className="mt-3 text-sm leading-relaxed text-foreground/74">
@@ -507,7 +502,7 @@ function ProfileShowcaseSection({ language }: { language: Language }) {
 
               {activeProfile.paragraphs.slice(1).length > 0 ? (
                 <div className="profile-drawer-block">
-                  <p className="mono text-[10px] uppercase text-muted-foreground">
+                  <p className="mono text-[13px] uppercase text-muted-foreground">
                     {profileCopy.profileLabel}
                   </p>
                   <div className="mt-4 space-y-4 text-sm leading-relaxed text-foreground/74">
@@ -520,7 +515,7 @@ function ProfileShowcaseSection({ language }: { language: Language }) {
 
               {activeProfile.support ? (
                 <div className="profile-drawer-block">
-                  <p className="mono text-[10px] uppercase text-muted-foreground">
+                  <p className="mono text-[13px] uppercase text-muted-foreground">
                     {copy.people.supportLabel}
                   </p>
                   <p className="mt-3 text-sm leading-relaxed text-foreground/74">
@@ -531,7 +526,7 @@ function ProfileShowcaseSection({ language }: { language: Language }) {
 
               {activeProfile.details.length > 0 ? (
                 <div className="profile-drawer-block">
-                  <p className="mono text-[10px] uppercase text-muted-foreground">
+                  <p className="mono text-[13px] uppercase text-muted-foreground">
                     {profileCopy.detailsLabel}
                   </p>
                   <div className="mt-4 grid gap-3">
@@ -621,8 +616,6 @@ function TeamConstellationSection({ language }: { language: Language }) {
     DATA_TRANSLATIONS.teamRegions,
     activeMember.region,
   );
-  const stageLabel = `${copy.people.teamExplorer.teamCountLabel} (${TEAM_CONSTELLATION_MEMBERS.length})`;
-
   const clampOffset = (x: number, y: number) => ({
     x: Math.max(-260, Math.min(260, x)),
     y: Math.max(-180, Math.min(180, y)),
@@ -704,7 +697,6 @@ function TeamConstellationSection({ language }: { language: Language }) {
 
   const primaryFilters = [
     { id: "All" as const, label: copy.people.teamExplorer.filters.all },
-    { id: "Location" as const, label: copy.people.teamExplorer.filters.location },
     { id: "Leadership" as const, label: copy.people.teamExplorer.filters.leadership },
   ];
 
@@ -721,23 +713,13 @@ function TeamConstellationSection({ language }: { language: Language }) {
         onPointerCancel={handleCloudPointerUp}
       >
         <div className="team-constellation-copy">
-          <p className="chapter-num">{copy.people.teamExplorer.eyebrow}</p>
           <h2
             id="team-explorer-title"
-            className="display mt-4 text-[clamp(1.65rem,2.6vw,3rem)] leading-none"
+            className="display text-[clamp(1.65rem,2.6vw,3rem)] leading-none"
           >
             {copy.people.teamExplorer.title}
           </h2>
-          <p className="mt-5 max-w-xl text-sm leading-relaxed text-foreground/62">
-            {copy.people.teamExplorer.body}
-          </p>
         </div>
-
-        <p className="team-constellation-count team-constellation-count-left">{stageLabel}</p>
-        <p className="team-constellation-count team-constellation-count-right">
-          ({TEAM_CONSTELLATION_LOCATION_GROUPS.length}){" "}
-          {copy.people.teamExplorer.territoryCountLabel}
-        </p>
 
         <div
           className={`team-cloud-viewport ${reducedMotion ? "is-reduced-motion" : ""}`}
@@ -780,7 +762,7 @@ function TeamConstellationSection({ language }: { language: Language }) {
             <h3 className="display text-[clamp(1.55rem,2.1vw,2.4rem)] leading-none">
               {activeMember.name}
             </h3>
-            <p className="mono mt-3 text-[10px] uppercase text-foreground/78">{translatedRole}</p>
+            <p className="mono mt-3 text-[13px] uppercase text-foreground/78">{translatedRole}</p>
             <p className="mt-2 text-sm text-foreground/58">{translatedRegion}</p>
           </div>
         </article>
@@ -789,7 +771,7 @@ function TeamConstellationSection({ language }: { language: Language }) {
           <div
             className="team-filter-row"
             role="group"
-            aria-label={copy.people.teamExplorer.eyebrow}
+            aria-label={copy.people.teamExplorer.title}
           >
             {primaryFilters.map((item) => (
               <button

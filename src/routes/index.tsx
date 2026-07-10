@@ -5,6 +5,7 @@ import { PartnerLogoCarousel } from "../components/PartnerLogoCarousel";
 import { MapRevealWindow } from "../components/MapRevealWindow";
 import { SelectedWorkCarousel } from "../components/SelectedWorkCarousel";
 import { ScrollBookHero } from "../components/ScrollBookHero";
+import { WebGLShaderManifesto } from "../components/WebGLShaderManifesto";
 import { bookFlipFrameUrl } from "../lib/bookFlipFrames";
 import { absoluteUrl } from "../lib/seo";
 import {
@@ -50,19 +51,12 @@ function HomePage() {
     <>
       <ScrollBookHero />
 
-      <section className="border-t border-border/40">
-        <div className="mx-auto grid max-w-[1600px] gap-14 px-6 py-28 md:grid-cols-12 md:px-10 md:py-40">
-          <p className="chapter-num md:col-span-2">{copy.home.manifesto.eyebrow}</p>
-          <div className="md:col-span-8 md:col-start-4">
-            <p className="cmyk-title display max-w-4xl text-[clamp(2rem,4.2vw,4.25rem)] leading-none">
-              {copy.home.manifesto.title}
-            </p>
-            <p className="mt-8 max-w-2xl text-lg leading-relaxed text-foreground/70">
-              {copy.home.manifesto.body}
-            </p>
-          </div>
-        </div>
-      </section>
+      <WebGLShaderManifesto
+        title={copy.home.manifesto.title}
+        body={copy.home.manifesto.body}
+        ctaLabel={copy.hero.start}
+        ctaTo="/contact"
+      />
 
       <HomeScrollStorySection />
 
@@ -83,7 +77,7 @@ function HomePage() {
                   }}
                 />
                 <p className="display mt-8 text-4xl md:text-5xl">{fact.value}</p>
-                <p className="mono mt-3 text-[10px] uppercase text-muted-foreground">
+                <p className="mono mt-3 text-[13px] uppercase text-muted-foreground">
                   {language === "zh"
                     ? (DATA_TRANSLATIONS.companyFacts[fact.label]?.label ?? fact.label)
                     : fact.label}
@@ -148,7 +142,7 @@ function HomePage() {
             </div>
             <Link
               to="/portfolio"
-              className="mono hidden border-b border-foreground/40 pb-1 text-[10px] uppercase md:inline-flex"
+              className="mono hidden border-b border-foreground/40 pb-1 text-[13px] uppercase md:inline-flex"
             >
               {copy.common.allWork}
             </Link>
@@ -171,28 +165,6 @@ function HomePage() {
       </section>
 
       <MapRevealWindow />
-
-      <section className="border-t border-border/40 bg-card">
-        <div className="mx-auto grid max-w-[1600px] gap-10 px-6 py-24 md:grid-cols-12 md:px-10 md:py-32">
-          <div className="md:col-span-7">
-            <p className="chapter-num">{copy.common.contact}</p>
-            <h2 className="cmyk-title display mt-5 text-[clamp(2rem,4.2vw,4.25rem)] leading-none">
-              {copy.home.contact.title}
-            </h2>
-          </div>
-          <div className="md:col-span-4 md:col-start-9">
-            <p className="text-sm leading-relaxed text-muted-foreground">
-              {copy.home.contact.location}
-            </p>
-            <Link
-              to="/contact"
-              className="contact-hover-link mono mt-8 inline-flex border-b border-foreground/40 pb-1 text-[10px] uppercase transition-colors hover:border-ink-yellow hover:text-ink-yellow"
-            >
-              {copy.common.startProject}
-            </Link>
-          </div>
-        </div>
-      </section>
     </>
   );
 }
@@ -359,7 +331,7 @@ function HomeScrollStorySection() {
                   {chapter.cta ? (
                     <Link
                       to={chapter.cta.to}
-                      className="contact-hover-link mono mt-10 inline-flex w-fit border-b border-foreground/40 pb-1 text-[10px] uppercase"
+                      className="contact-hover-link mono mt-10 inline-flex w-fit border-b border-foreground/40 pb-1 text-[13px] uppercase"
                     >
                       {chapter.cta.label}
                     </Link>
@@ -371,7 +343,7 @@ function HomeScrollStorySection() {
                 {chapters.map((chapter) => (
                   <span key={chapter.id} data-story-progress={chapter.id} className="h-px w-12" />
                 ))}
-                <span className="mono text-[10px] uppercase text-muted-foreground">
+                <span className="mono text-[13px] uppercase text-muted-foreground">
                   <span data-story-count-current>01</span> /{" "}
                   {String(chapters.length).padStart(2, "0")}
                 </span>
@@ -415,7 +387,7 @@ function HomeScrollStorySection() {
               {chapter.cta ? (
                 <Link
                   to={chapter.cta.to}
-                  className="contact-hover-link mono mt-8 inline-flex border-b border-foreground/40 pb-1 text-[10px] uppercase"
+                  className="contact-hover-link mono mt-8 inline-flex border-b border-foreground/40 pb-1 text-[13px] uppercase"
                 >
                   {chapter.cta.label}
                 </Link>
@@ -489,8 +461,8 @@ function StoryMediaPanel({
                 key={metric.value}
                 className="border-b border-border/55 p-5 sm:border-b-0 sm:border-r sm:last:border-r-0"
               >
-                <p className="display text-4xl text-ink-yellow md:text-5xl">{metric.value}</p>
-                <p className="mono mt-3 text-[10px] uppercase text-muted-foreground">
+                <p className="display text-4xl text-foreground md:text-5xl">{metric.value}</p>
+                <p className="mono mt-3 text-[13px] uppercase text-muted-foreground">
                   {translated?.label ?? metric.label}
                 </p>
               </article>

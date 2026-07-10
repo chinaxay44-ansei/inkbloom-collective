@@ -8,6 +8,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
@@ -22,6 +23,7 @@ import {
 } from "../lib/siteEntryLoader";
 import { SiteHeader, SiteFooter } from "../components/SiteChrome";
 import { SiteEntryLoader } from "../components/SiteEntryLoader";
+import { ScrollRevealController } from "../components/ScrollRevealController";
 import { CONTACT } from "../data/dreamContent";
 import { I18nProvider, useCopy } from "../lib/i18n";
 import { absoluteUrl } from "../lib/seo";
@@ -37,7 +39,7 @@ function NotFoundComponent() {
         <p className="mt-4 text-sm text-muted-foreground">{copy.notFound.body}</p>
         <Link
           to="/"
-          className="mono mt-8 inline-flex items-center gap-2 border border-foreground/40 px-5 py-3 text-xs uppercase tracking-[0.2em] hover:bg-foreground hover:text-background transition-all"
+          className="mono mt-8 inline-flex items-center gap-2 border border-foreground/40 px-5 py-3 text-[13px] uppercase tracking-[0.2em] hover:bg-foreground hover:text-background transition-all"
         >
           {copy.notFound.action}
         </Link>
@@ -65,13 +67,13 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
               router.invalidate();
               reset();
             }}
-            className="mono border border-foreground/40 px-5 py-3 text-xs uppercase tracking-[0.2em] hover:bg-foreground hover:text-background transition-all"
+            className="mono border border-foreground/40 px-5 py-3 text-[13px] uppercase tracking-[0.2em] hover:bg-foreground hover:text-background transition-all"
           >
             {copy.error.retry}
           </button>
           <a
             href="/"
-            className="mono border border-foreground/20 px-5 py-3 text-xs uppercase tracking-[0.2em] text-muted-foreground hover:text-foreground"
+            className="mono border border-foreground/20 px-5 py-3 text-[13px] uppercase tracking-[0.2em] text-muted-foreground hover:text-foreground"
           >
             {copy.error.home}
           </a>
@@ -142,6 +144,8 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const hideFooter = pathname === "/contact";
   const [loaderState, setLoaderState] = useState<"active" | "complete">("active");
   const [contentVisible, setContentVisible] = useState(false);
 
@@ -176,6 +180,7 @@ function RootComponent() {
         <SiteEntryLoader onRevealContent={revealContent} onExitComplete={completeLoader} />
       )}
       <SiteHeader />
+      <ScrollRevealController enabled={contentVisible} />
       <div
         className={`transition-opacity duration-1000 ease-out ${
           contentVisible ? "opacity-100" : "opacity-0"
@@ -184,7 +189,7 @@ function RootComponent() {
         <main className="min-h-screen">
           <Outlet />
         </main>
-        <SiteFooter />
+        {!hideFooter && <SiteFooter />}
       </div>
     </QueryClientProvider>
   );

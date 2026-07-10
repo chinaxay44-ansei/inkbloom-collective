@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 
+import { BackgroundPaths } from "../components/BackgroundPaths";
 import {
   ADVANCED_EQUIPMENT_FEATURES,
   AUTOMATED_ASSEMBLY_LINES,
@@ -55,17 +56,11 @@ function CapabilitiesPage() {
 
   return (
     <>
-      <section className="px-6 pt-36 pb-20 md:px-10 md:pt-52 md:pb-28">
-        <div className="mx-auto grid max-w-[1600px] gap-12 md:grid-cols-12">
-          <div className="md:col-span-8">
-            <p className="chapter-num">{copy.capabilities.eyebrow}</p>
-            <h1 className="display mt-6 text-[clamp(2rem,4.2vw,4.25rem)] leading-none">
-              {copy.capabilities.title}
-            </h1>
-          </div>
-          <p className="max-w-md text-lg leading-relaxed text-foreground/72 md:col-span-3 md:col-start-10 md:self-end">
-            {copy.capabilities.intro}
-          </p>
+      <section className="inner-page-path-hero">
+        <BackgroundPaths />
+        <div className="inner-page-path-content">
+          <h1 className="display inner-page-path-title">{copy.capabilities.title}</h1>
+          <p className="inner-page-path-intro">{copy.capabilities.intro}</p>
         </div>
       </section>
 
@@ -80,8 +75,8 @@ function CapabilitiesPage() {
               {copy.capabilities.scaleBody}
             </p>
             <div className="mt-10 border border-border/55 bg-background p-6">
-              <p className="display text-6xl text-ink-yellow">{PRESS_FLEET_TOTAL.value}</p>
-              <p className="mono mt-3 text-[10px] uppercase text-muted-foreground">
+              <p className="display text-6xl text-foreground">{PRESS_FLEET_TOTAL.value}</p>
+              <p className="mono mt-3 text-[13px] uppercase text-muted-foreground">
                 {pressTotalLabel}
               </p>
               <p className="mt-5 text-sm leading-relaxed text-foreground/68">{pressTotalNote}</p>
@@ -91,7 +86,7 @@ function CapabilitiesPage() {
           <div className="md:col-span-7 md:col-start-6">
             <div className="mb-6 flex items-end justify-between gap-4">
               <p className="chapter-num">{copy.capabilities.pressFleet}</p>
-              <p className="mono text-[10px] uppercase text-muted-foreground">
+              <p className="mono text-[13px] uppercase text-muted-foreground">
                 {copy.capabilities.sourceMachineList}
               </p>
             </div>
@@ -104,7 +99,7 @@ function CapabilitiesPage() {
                   <article key={press.id} className="border border-border/55 bg-background p-6">
                     <div className="grid gap-8 md:grid-cols-[0.85fr_1.15fr]">
                       <div>
-                        <p className="mono text-[10px] uppercase text-muted-foreground">
+                        <p className="mono text-[13px] uppercase text-muted-foreground">
                           {press.name}
                         </p>
                         <h3 className="display mt-3 text-4xl leading-none">{press.model}</h3>
@@ -174,7 +169,7 @@ function CapabilitiesPage() {
                 <article key={line.id} className="border border-border/55 bg-card p-6">
                   <div className="flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
                     <div>
-                      <p className="mono text-[10px] uppercase text-muted-foreground">
+                      <p className="mono text-[13px] uppercase text-muted-foreground">
                         {line.line}
                       </p>
                       <h3 className="display mt-3 text-3xl leading-tight">{line.model}</h3>
@@ -189,12 +184,12 @@ function CapabilitiesPage() {
                   </div>
                   <div className="mt-6 grid gap-4 border-t border-border/50 pt-5 sm:grid-cols-2">
                     <p className="text-sm text-foreground/64">
-                      <span className="mono text-[10px] uppercase text-muted-foreground">Max</span>
+                      <span className="mono text-[13px] uppercase text-muted-foreground">Max</span>
                       <br />
                       {line.maxSize}
                     </p>
                     <p className="text-sm text-foreground/64">
-                      <span className="mono text-[10px] uppercase text-muted-foreground">Min</span>
+                      <span className="mono text-[13px] uppercase text-muted-foreground">Min</span>
                       <br />
                       {line.minSize}
                     </p>
@@ -246,8 +241,8 @@ function CapabilitiesPage() {
                 <article key={feature.id} className="border border-border/55 bg-background p-6">
                   <div className="grid gap-6 md:grid-cols-[0.75fr_1.25fr]">
                     <div>
-                      <p className="display text-5xl text-ink-yellow">{feature.stat}</p>
-                      <p className="mono mt-3 text-[10px] uppercase text-muted-foreground">
+                      <p className="display text-5xl text-foreground">{feature.stat}</p>
+                      <p className="mono mt-3 text-[13px] uppercase text-muted-foreground">
                         {translated?.statLabel ?? feature.statLabel}
                       </p>
                     </div>
@@ -284,11 +279,11 @@ function CapabilitiesPage() {
           <div className="mt-10 grid gap-px bg-border/40 md:grid-cols-4">
             {CAPACITY_ROWS.map((row) => (
               <div key={row.product} className="bg-background p-6">
-                <p className="display text-4xl text-ink-yellow">{row.capacity}</p>
+                <p className="display text-4xl text-foreground">{row.capacity}</p>
                 <p className="mt-5 text-lg text-foreground">
                   {translateValue(language, DATA_TRANSLATIONS.capacityProducts, row.product)}
                 </p>
-                <p className="mono mt-2 text-[10px] uppercase text-muted-foreground">
+                <p className="mono mt-2 text-[13px] uppercase text-muted-foreground">
                   {translateValue(language, DATA_TRANSLATIONS.units, row.unit)}
                 </p>
               </div>
@@ -337,8 +332,8 @@ function CapabilitiesPage() {
 
                 return (
                   <article key={stat.value} className="border border-border/55 bg-card p-6">
-                    <p className="display text-5xl text-ink-yellow">{stat.value}</p>
-                    <p className="mono mt-3 text-[10px] uppercase text-muted-foreground">
+                    <p className="display text-5xl text-foreground">{stat.value}</p>
+                    <p className="mono mt-3 text-[13px] uppercase text-muted-foreground">
                       {translated?.label ?? stat.label}
                     </p>
                     <p className="mt-5 text-sm leading-relaxed text-foreground/68">
@@ -515,7 +510,7 @@ function CapabilitiesPage() {
             ))}
             <Link
               to="/contact"
-              className="mono inline-flex border-b border-foreground/40 pb-1 text-[10px] uppercase"
+              className="mono inline-flex border-b border-foreground/40 pb-1 text-[13px] uppercase"
             >
               {copy.capabilities.availability}
             </Link>
@@ -583,7 +578,7 @@ function EquipmentFleetSection() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => setActiveFilter(filter)}
-                className={`mono shrink-0 border px-4 py-3 text-[10px] uppercase transition-colors ${
+                className={`mono shrink-0 border px-4 py-3 text-[13px] uppercase transition-colors ${
                   active
                     ? "border-foreground bg-foreground text-background"
                     : "border-border/70 text-muted-foreground hover:border-foreground/70 hover:text-foreground"
@@ -613,7 +608,7 @@ function EquipmentFleetSection() {
             </div>
             <div className="grid shrink-0 gap-6 p-6 md:grid-cols-[0.9fr_1.1fr]">
               <div>
-                <p className="mono text-[10px] uppercase text-ink-yellow">{activeCategory}</p>
+                <p className="mono text-[13px] uppercase text-foreground">{activeCategory}</p>
                 <h3 className="display mt-4 text-3xl leading-tight">{activeItem.machine.name}</h3>
                 <p className="mt-5 text-sm leading-relaxed text-foreground/68">{activeRole}</p>
               </div>
@@ -629,7 +624,7 @@ function EquipmentFleetSection() {
           <div className="flex min-h-0 flex-col border border-border/55 bg-card p-5 md:p-6">
             <div className="mb-5 flex shrink-0 items-center justify-between gap-4">
               <p className="chapter-num">{copy.capabilities.equipmentFleet.machinesLabel}</p>
-              <p className="mono text-[10px] uppercase text-muted-foreground">
+              <p className="mono text-[13px] uppercase text-muted-foreground">
                 {visibleMachines.length}
               </p>
             </div>
@@ -653,17 +648,17 @@ function EquipmentFleetSection() {
                     }`}
                   >
                     <span>
-                      <span className="mono block text-[10px] uppercase text-muted-foreground">
+                      <span className="mono block text-[13px] uppercase text-muted-foreground">
                         {category}
                       </span>
                       <span className="mt-2 block text-sm leading-tight">{machine.name}</span>
-                      <span className="mono mt-2 block text-[10px] uppercase text-foreground/54">
+                      <span className="mono mt-2 block text-[13px] uppercase text-foreground/54">
                         {machine.model}
                       </span>
                     </span>
                     <span className="grid gap-2 sm:grid-cols-2 md:block">
-                      <span className="block text-xs text-foreground/70">{machine.speed}</span>
-                      <span className="block text-xs text-foreground/54">
+                      <span className="block text-[13px] text-foreground/70">{machine.speed}</span>
+                      <span className="block text-[13px] text-foreground/54">
                         {machine.monthlyCapacity}
                       </span>
                     </span>
@@ -681,7 +676,7 @@ function EquipmentFleetSection() {
 function Metric({ label, value }: { label: string; value: string }) {
   return (
     <p className="text-sm text-foreground/78">
-      <span className="mono text-[10px] uppercase text-muted-foreground">{label}</span>
+      <span className="mono text-[13px] uppercase text-muted-foreground">{label}</span>
       <br />
       {value}
     </p>
