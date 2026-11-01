@@ -207,7 +207,7 @@ export const COPY = {
         "Meet the leadership, regional handoff model, CSR support and team culture that keep complex book projects moving clearly.",
       teamExplorer: {
         eyebrow: "The team",
-        title: "154 people around one production culture.",
+        title: "The people behind our work.",
         body: "Browse the people behind leadership, territory desks, CSR support, engineering, dummy making and factory craft.",
         dragHint: "Drag to navigate",
         teamCountLabel: "Team",
@@ -226,19 +226,19 @@ export const COPY = {
         },
       },
       profileShowcase: {
-        eyebrow: "Leadership and territory desks",
+        eyebrow: "Our team",
         title: "People to open when the brief gets real.",
-        body: "The leadership team sets the production culture. Regional leads keep publishing questions clear before engineering, sampling and production teams join the work.",
+        body: "Meet the people behind Dream Colour.",
         territoryEyebrow: "Regional leads",
         territoryTitle: "Four desks for global publishing teams.",
-        leadershipLabel: "Leadership",
+        leadershipLabel: "Team",
         globalRegion: "Global",
         cardHint: "Select a profile",
         viewAllProfiles: "View all",
         allProfilesEyebrow: "All profiles",
-        allProfilesTitle: "Six people, one handoff rhythm.",
+        allProfilesTitle: "Our team.",
         allProfilesBody:
-          "Browse the leadership and territory desks together. Select a person to open the detailed profile drawer without leaving the people page.",
+          "Meet the people behind Dream Colour.",
         closeAllProfiles: "Close all",
         openProfile: "Open profile",
         closeProfile: "Close",
@@ -551,7 +551,7 @@ export const COPY = {
       intro:
         "板纸书、盒装套装、组件、图画书、奢侈书套、定制包装、降临节日历和益智套装。私密项目仍然保密，这里展示可用于简报参考的公开形态范围。",
       formatIndex: "参考索引",
-      moreNames: "更多公开形态参考。",
+      moreNames: "更多公开形态参考",
     },
     people: {
       eyebrow: "团队协作",
@@ -560,7 +560,7 @@ export const COPY = {
         "这里展示领导者、区域协作方式、CSR 支持和团队文化，让复杂图书项目从一开始就能被清楚交接。",
       teamExplorer: {
         eyebrow: "团队",
-        title: "154 位成员，共同围绕一本复杂的书。",
+        title: "一起完成每一本书的团队。",
         body: "浏览领导者、区域协作桌、CSR 支持、工程、白样制作和工厂手艺背后的人。",
         dragHint: "拖拽浏览",
         teamCountLabel: "团队",
@@ -579,19 +579,19 @@ export const COPY = {
         },
       },
       profileShowcase: {
-        eyebrow: "领导层与区域协作",
+        eyebrow: "我们的团队",
         title: "当项目简报进入真实讨论时，由这些人接住。",
-        body: "领导层定义生产文化，区域负责人先把出版客户的问题理清，再把工程、样品和生产团队带入项目。",
+        body: "认识 Dream Colour 团队。",
         territoryEyebrow: "区域负责人",
         territoryTitle: "四个区域桌，服务全球出版团队。",
-        leadershipLabel: "领导层",
+        leadershipLabel: "团队",
         globalRegion: "全球",
         cardHint: "点击查看资料",
         viewAllProfiles: "查看全部",
         allProfilesEyebrow: "全部人物",
-        allProfilesTitle: "六位负责人，一套清晰交接节奏。",
+        allProfilesTitle: "我们的团队。",
         allProfilesBody:
-          "在同一侧栏中浏览领导层与区域负责人。点击任一人物即可继续展开详细资料，不会离开当前团队页面。",
+          "认识 Dream Colour 团队。",
         closeAllProfiles: "关闭全部",
         openProfile: "打开人物资料",
         closeProfile: "关闭",
@@ -1060,67 +1060,6 @@ export const DATA_TRANSLATIONS = {
     "Sprayed-edge trade titles": "喷边大众贸易书",
     "Gift sets": "礼品套装",
   },
-  leadershipStories: {
-    albert: {
-      role: "创始人",
-      paragraphs: [
-        "Albert Chan 于 2000 年从零开始建立 Dream Colour，先从认真照顾一个个小项目做起，再慢慢找到普通印刷厂常常说“不”的地方。",
-        "他的承诺至今仍然很实际：把耐心手艺、定制设备和善良的工厂文化结合起来，让有野心的书从想法走到成品时不失去灵魂。",
-      ],
-      details: [
-        "围绕实际解决问题建立公司，而不是围绕仪式感。",
-        "选择复杂工艺、定制设备和新的高端出版类别作为差异化方向。",
-        "形成了重视耐心、温和、技术好奇心，以及女性在领导、CSR 和检验团队中发挥力量的文化。",
-      ],
-    },
-    snowy: {
-      role: "副总裁",
-      paragraphs: [
-        "作为全球重型印刷行业中为数不多的女性高管之一，Snowy Peng 兼具战略严谨性、共情沟通能力与绝不妥协的品控标准，带领 Dream Colour 进入下一阶段。",
-        "她倡导包容、以人为本的工厂文化，将德国精密工程技术与温暖、高效的合作理念结合起来，让全球出版客户能够更有信心地推进复杂项目。",
-      ],
-      details: [
-        "与 Albert 共同参与客户、生产和团队决策。",
-        "在办公室与生产团队之间推动包容、以家庭感为先的工厂文化。",
-        "让品控从早期简报、生产检查到最终交付都保持清晰可见。",
-      ],
-    },
-  },
-  territoryDesks: {
-    us: {
-      region: "美国",
-      leadRole: "美国销售负责人",
-      csrTeam: "美国 CSR 团队",
-      summary:
-        "凭借对北美出版行业的深刻洞察与高效沟通能力，Christin Patterson 是连接出版客户与工厂工程师的创意与战略桥梁。",
-      support: "美国区域桌让交期、零售要求、安全测试、外箱包装和季节性复单项目保持清楚可见。",
-      personal: "工作之余，Christin 热爱绘画，钻研现代视觉设计，也留意那些家庭会反复翻阅的图书。",
-    },
-    europe: {
-      region: "欧洲",
-      leadRole: "欧洲区域负责人",
-      csrTeam: "欧洲 CSR 团队",
-      summary: "Elise 会围绕语言版本、共用组件、纸张选择和认证需求整理英国与欧洲项目简报。",
-      support: "欧洲区域桌会在早期合并出版、材料和文件问题，让报价能反映完整项目要求。",
-      personal: "她喜欢触感书、样品室里安静的讨论，以及那些让复杂版本看起来轻松的小细节。",
-    },
-    australia: {
-      region: "澳大利亚",
-      leadRole: "澳大利亚区域负责人",
-      csrTeam: "澳大利亚 CSR 团队",
-      summary: "Luca 会把澳洲和太平洋地区项目转化成考虑运输节奏的排期、样品节点和清晰包装决策。",
-      support: "澳大利亚区域桌从一开始就同步紧凑形态、特殊后道、港口要求和最终交付窗口。",
-      personal: "Luca 喜欢干净的白样、浓咖啡，以及能让下一步决策更容易的生产记录。",
-    },
-    china: {
-      region: "中国与亚洲",
-      leadRole: "中国与亚洲区域负责人",
-      csrTeam: "中国 CSR 协调桌",
-      summary: "Mia 会在简报进入结构、治具和装配阶段后，保持工厂、工程和生产沟通紧密。",
-      support: "中国区域桌协调纸艺工程、白样制作、看色、生产计划和最终质检节点。",
-      personal: "她喜欢材料样张、精准手工样，以及一个困难机关终于顺畅运作的时刻。",
-    },
-  },
   cultureMoments: {
     naptime: {
       title: "一天中真正停下来的时间。",
@@ -1133,6 +1072,9 @@ export const DATA_TRANSLATIONS = {
   },
   teamRoles: {
     Founder: "创始人",
+    "Sales Vice President": "销售副总裁",
+    "Sales Director": "销售总监",
+    "Sales Executive - USA": "美国销售专员",
     "Vice President": "副总裁",
     "USA Sales Executive": "美国销售负责人",
     "Europe Territory Lead": "欧洲区域负责人",

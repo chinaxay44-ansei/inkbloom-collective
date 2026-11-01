@@ -3,7 +3,8 @@ import { useState, type CSSProperties } from "react";
 import { SELECTED_WORK } from "../data/dreamContent";
 import { DATA_TRANSLATIONS, translateValue, type Language } from "../lib/i18n";
 
-type WorkItem = (typeof SELECTED_WORK)[number];
+type SelectedWork = (typeof SELECTED_WORK)[number];
+type WorkItem = { [Key in keyof SelectedWork]: SelectedWork[Key] };
 
 const WORK_HOVER_TONES = [
   {
@@ -42,6 +43,8 @@ export function ProductFormatCard({
   loading = "lazy",
   ariaHidden,
   tabIndex,
+  href,
+  showBriefAction = true,
 }: {
   work: WorkItem;
   language: Language;
@@ -49,6 +52,8 @@ export function ProductFormatCard({
   loading?: "eager" | "lazy";
   ariaHidden?: boolean;
   tabIndex?: number;
+  href?: string;
+  showBriefAction?: boolean;
 }) {
   const [hoverTone, setHoverTone] = useState<WorkHoverTone>(WORK_HOVER_TONES[0]);
   const title = translateValue(language, DATA_TRANSLATIONS.workTitles, work.title);
@@ -66,7 +71,7 @@ export function ProductFormatCard({
 
   return (
     <a
-      href={`/contact?format=${encodeURIComponent(work.title)}`}
+      href={href ?? `/contact?format=${encodeURIComponent(work.title)}`}
       style={style}
       aria-hidden={ariaHidden || undefined}
       tabIndex={tabIndex}
@@ -87,12 +92,16 @@ export function ProductFormatCard({
           {translateValue(language, DATA_TRANSLATIONS.workCategories, work.category)}
         </p>
         <h2 className="mt-2 text-xl leading-tight">{title}</h2>
-        <p className="mt-4 text-sm leading-relaxed text-foreground/62 transition-colors duration-300 group-hover:text-[var(--work-hover-muted)]">
-          {description}
-        </p>
-        <span className="mono mt-5 inline-flex border-b border-current pb-1 text-[13px] uppercase">
-          {language === "zh" ? "用于简报" : "Use in brief"}
-        </span>
+        {description && (
+          <p className="mt-4 text-sm leading-relaxed text-foreground/62 transition-colors duration-300 group-hover:text-[var(--work-hover-muted)]">
+            {description}
+          </p>
+        )}
+        {showBriefAction && (
+          <span className="mono mt-5 inline-flex border-b border-current pb-1 text-[13px] uppercase">
+            {language === "zh" ? "用于简报" : "Use in brief"}
+          </span>
+        )}
       </div>
     </a>
   );

@@ -15,8 +15,10 @@ import equipmentPerfectBindingImage from "../assets/equipment/perfect-binding.we
 import equipmentPrepressImage from "../assets/equipment/prepress-ctp.webp";
 import equipmentSectionSewingImage from "../assets/equipment/section-sewing.webp";
 import equipmentSurfaceFinishingImage from "../assets/equipment/surface-finishing.webp";
-import founderAlbertImage from "../assets/founder-albert.jpg";
-import leaderSnowyImage from "../assets/leader-snowy.jpg";
+import founderAlbertImage from "../assets/leadership/albert.webp";
+import leaderSnowyImage from "../assets/leadership/snowy.webp";
+import leaderLucaImage from "../assets/leadership/luca.webp";
+import leaderChristinImage from "../assets/leadership/christin.webp";
 
 const oldSiteAsset = (fileName: string) => `/old-site/${fileName}`;
 
@@ -90,35 +92,35 @@ export const COMPANY_FACTS = [
 export const LEADERSHIP_STORIES = [
   {
     id: "albert",
-    name: "Albert Chan",
+    name: "Albert",
     role: "Founder",
+    roleZh: "创始人",
     image: founderAlbertImage,
     accent: "var(--ink-yellow)",
-    paragraphs: [
-      "Albert Chan built Dream Colour from the ground up in 2000, first by taking care of small briefs, then by learning where ordinary print factories usually said no.",
-      "His promise is still practical: combine patient craft, custom equipment and a kind factory culture so ambitious books can move from idea to finished object without losing their soul.",
-    ],
-    details: [
-      "Built the company around practical problem solving, not ceremony.",
-      "Chose complex craft, custom equipment and new luxury publishing categories as the difference.",
-      "Set a culture that values patience, warmth, technical curiosity and strong women across leadership, CSR and inspection teams.",
-    ],
   },
   {
     id: "snowy",
-    name: "Snowy Peng",
-    role: "Vice President",
+    name: "Snowy",
+    role: "Sales Vice President",
+    roleZh: "销售副总裁",
     image: leaderSnowyImage,
     accent: "var(--ink-cyan)",
-    paragraphs: [
-      "As one of the few women executives in the global heavy-printing industry, Snowy Peng brings strategic rigor, empathetic communication and uncompromising quality standards to Dream Colour's next stage.",
-      "She champions an inclusive, people-first factory culture, connecting German precision engineering with warm, efficient collaboration so global publishing clients can move complex briefs with confidence.",
-    ],
-    details: [
-      "Leads alongside Albert across customer, production and team decisions.",
-      "Keeps quality control visible from early briefing through inspection and final delivery.",
-      "Keeps the human side of the factory present even when projects are technically demanding.",
-    ],
+  },
+  {
+    id: "luca",
+    name: "Luca",
+    role: "Sales Director",
+    roleZh: "销售总监",
+    image: leaderLucaImage,
+    accent: "var(--ink-magenta)",
+  },
+  {
+    id: "christin",
+    name: "Christin",
+    role: "Sales Executive - USA",
+    roleZh: "美国销售专员",
+    image: leaderChristinImage,
+    accent: "var(--ink-cyan)",
   },
 ] as const;
 
@@ -268,15 +270,6 @@ const TEAM_CONSTELLATION_ROLES_BY_GROUP = {
   ],
 } as const satisfies Record<TeamConstellationLocationGroup, readonly string[]>;
 
-const TEAM_CONSTELLATION_LEADERSHIP_ROLES = [
-  "Operations Director",
-  "Production Director",
-  "Quality Director",
-  "People & Culture Lead",
-  "Engineering Lead",
-  "Client Service Director",
-] as const;
-
 const teamSlug = (value: string) =>
   value
     .toLowerCase()
@@ -290,8 +283,8 @@ const generatedTeamNames = TEAM_CONSTELLATION_LAST_NAMES.flatMap((lastName) =>
 
 const coreTeamConstellationMembers = [
   {
-    id: "albert-chan",
-    name: "Albert Chan",
+    id: "albert",
+    name: "Albert",
     role: "Founder",
     region: "Global",
     group: "Leadership",
@@ -299,143 +292,54 @@ const coreTeamConstellationMembers = [
     isLeadership: true,
   },
   {
-    id: "snowy-peng",
-    name: "Snowy Peng",
-    role: "Vice President",
+    id: "snowy",
+    name: "Snowy",
+    role: "Sales Vice President",
     region: "Global",
     group: "Leadership",
     image: leaderSnowyImage,
     isLeadership: true,
   },
   {
-    id: "christin-patterson",
-    name: "Christin Patterson",
-    role: "USA Sales Executive",
+    id: "christin",
+    name: "Christin",
+    role: "Sales Executive - USA",
     region: "USA",
     group: "USA",
-    image: PEOPLE_GALLERY[0],
+    image: leaderChristinImage,
     isLeadership: false,
   },
   {
-    id: "elise-laurent",
-    name: "Elise Laurent",
-    role: "Europe Territory Lead",
-    region: "Europe",
-    group: "Europe",
-    image: PEOPLE_GALLERY[2],
-    isLeadership: false,
-  },
-  {
-    id: "luca-marino",
-    name: "Luca Marino",
-    role: "Australia Territory Lead",
-    region: "Australia",
-    group: "Australia",
-    image: PEOPLE_GALLERY[4],
-    isLeadership: false,
-  },
-  {
-    id: "mia-chen",
-    name: "Mia Chen",
-    role: "China & Asia Territory Lead",
-    region: "China & Asia",
-    group: "China & Asia",
-    image: PEOPLE_GALLERY[6],
-    isLeadership: false,
+    id: "luca",
+    name: "Luca",
+    role: "Sales Director",
+    region: "Global",
+    group: "Leadership",
+    image: leaderLucaImage,
+    isLeadership: true,
   },
 ] as const satisfies readonly TeamConstellationMember[];
 
 export const TEAM_CONSTELLATION_MEMBERS = [
   ...coreTeamConstellationMembers,
   ...generatedTeamNames.map((name, index) => {
-    const leadershipMember = index % 23 === 8;
     const locationGroup =
       TEAM_CONSTELLATION_LOCATION_GROUPS[index % TEAM_CONSTELLATION_LOCATION_GROUPS.length];
-    const group: TeamConstellationGroup = leadershipMember ? "Leadership" : locationGroup;
-    const role = leadershipMember
-      ? TEAM_CONSTELLATION_LEADERSHIP_ROLES[index % TEAM_CONSTELLATION_LEADERSHIP_ROLES.length]
-      : TEAM_CONSTELLATION_ROLES_BY_GROUP[locationGroup][
-          index % TEAM_CONSTELLATION_ROLES_BY_GROUP[locationGroup].length
-        ];
+    const role = TEAM_CONSTELLATION_ROLES_BY_GROUP[locationGroup][
+      index % TEAM_CONSTELLATION_ROLES_BY_GROUP[locationGroup].length
+    ];
 
     return {
       id: teamSlug(`${name}-${index}`),
       name,
       role,
-      region: leadershipMember ? "Global" : locationGroup,
-      group,
+      region: locationGroup,
+      group: locationGroup,
       image: PEOPLE_GALLERY[index % PEOPLE_GALLERY.length],
-      isLeadership: leadershipMember,
+      isLeadership: false,
     };
   }),
 ] satisfies TeamConstellationMember[];
-
-export const TERRITORY_DESKS = [
-  {
-    id: "us",
-    region: "United States",
-    leadName: "Christin Patterson",
-    leadRole: "USA Sales Executive",
-    csrTeam: "USA CSR desk",
-    image: PEOPLE_GALLERY[0],
-    teamImage: PEOPLE_GALLERY[1],
-    accent: "var(--ink-magenta)",
-    summary:
-      "With deep insight into the North American publishing industry and a fast, precise communication style, Christin Patterson acts as a creative and strategic bridge between publishing clients and factory engineers.",
-    support:
-      "The USA desk keeps schedules, retail requirements, safety testing, carton packing and repeat seasonal programs calm and visible.",
-    personal:
-      "Away from layouts and schedules, Christin loves painting, studies modern visual design and keeps a close eye on the books that families return to again and again.",
-  },
-  {
-    id: "europe",
-    region: "Europe",
-    leadName: "Elise Laurent",
-    leadRole: "Europe Territory Lead",
-    csrTeam: "Europe CSR desk",
-    image: PEOPLE_GALLERY[2],
-    teamImage: PEOPLE_GALLERY[3],
-    accent: "var(--ink-cyan)",
-    summary:
-      "Elise organizes UK and European briefs around language editions, shared components, paper choices and certification needs.",
-    support:
-      "The Europe desk groups publishing, material and documentation questions early so costing reflects the full title requirement.",
-    personal:
-      "She is drawn to tactile books, quiet sample-room conversations and the small details that make a complex edition feel effortless.",
-  },
-  {
-    id: "australia",
-    region: "Australia",
-    leadName: "Luca Marino",
-    leadRole: "Australia Territory Lead",
-    csrTeam: "Australia CSR desk",
-    image: PEOPLE_GALLERY[4],
-    teamImage: PEOPLE_GALLERY[5],
-    accent: "var(--ink-yellow)",
-    summary:
-      "Luca translates Australia and Pacific briefs into freight-aware schedules, sample milestones and clear packing decisions.",
-    support:
-      "The Australia desk keeps compact formats, special finishes, port requirements and final delivery windows aligned from the start.",
-    personal:
-      "Luca likes clean dummies, strong coffee and production notes that make the next decision easier for everyone.",
-  },
-  {
-    id: "china",
-    region: "China & Asia",
-    leadName: "Mia Chen",
-    leadRole: "China & Asia Territory Lead",
-    csrTeam: "China CSR coordination desk",
-    image: PEOPLE_GALLERY[6],
-    teamImage: PEOPLE_GALLERY[7],
-    accent: "var(--ink-vermilion)",
-    summary:
-      "Mia keeps factory, engineering and production communication tight once a brief moves toward structure, tooling and assembly.",
-    support:
-      "The China desk coordinates paper engineering, dummy making, press checks, production planning and final QC checkpoints.",
-    personal:
-      "She enjoys material swatches, precise hand samples and the moment a difficult mechanism finally moves cleanly.",
-  },
-] as const;
 
 export const PEOPLE_REGIONS = [
   {

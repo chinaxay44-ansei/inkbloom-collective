@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 
 import { BackgroundPaths } from "../components/BackgroundPaths";
+import { FactoryVideoCarousel } from "../components/ProductVideoCarousel";
 import {
   ADVANCED_EQUIPMENT_FEATURES,
   AUTOMATED_ASSEMBLY_LINES,
@@ -63,6 +64,8 @@ function CapabilitiesPage() {
           <p className="inner-page-path-intro">{copy.capabilities.intro}</p>
         </div>
       </section>
+
+      <FactoryVideoCarousel />
 
       <section className="border-t border-border/40 bg-card px-6 py-24 md:px-10 md:py-32">
         <div className="mx-auto grid max-w-[1600px] gap-12 md:grid-cols-12">

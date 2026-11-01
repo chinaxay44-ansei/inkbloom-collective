@@ -12,13 +12,10 @@ import {
 import { BackgroundPaths } from "../components/BackgroundPaths";
 import {
   CRAFT_FEATURES,
-  CULTURE_MOMENTS,
   LEADERSHIP_STORIES,
-  PEOPLE_GALLERY,
   PROTOTYPING_STATS,
   TEAM_CONSTELLATION_LOCATION_GROUPS,
   TEAM_CONSTELLATION_MEMBERS,
-  TERRITORY_DESKS,
   type TeamConstellationFilter,
   type TeamConstellationLocationGroup,
   type TeamConstellationMember,
@@ -116,50 +113,6 @@ function PeoplePage() {
           </div>
         </div>
 
-        <div className="mx-auto mt-14 grid max-w-[1600px] gap-6 md:grid-cols-12">
-          <div className="grid gap-6 md:col-span-5">
-            {CULTURE_MOMENTS.map((moment) => {
-              const translated =
-                language === "zh" ? DATA_TRANSLATIONS.cultureMoments[moment.id] : null;
-              const title = translated?.title ?? moment.title;
-              const body = translated?.body ?? moment.body;
-
-              return (
-                <article
-                  key={moment.id}
-                  className="overflow-hidden border border-border/55 bg-card"
-                >
-                  <div className="relative aspect-[16/10] overflow-hidden">
-                    <img
-                      src={moment.image}
-                      alt={title}
-                      loading="lazy"
-                      className="absolute inset-0 h-full w-full object-cover"
-                    />
-                  </div>
-                  <div className="p-6">
-                    <span className="block h-1 w-10" style={{ backgroundColor: moment.accent }} />
-                    <h3 className="display mt-7 text-3xl leading-tight">{title}</h3>
-                    <p className="mt-5 text-sm leading-relaxed text-foreground/68">{body}</p>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-          <div className="grid grid-cols-2 gap-px bg-border/40 sm:grid-cols-3 md:col-span-7 lg:grid-cols-5">
-            {PEOPLE_GALLERY.map((image, index) => (
-              <div key={image} className="relative aspect-[4/5] overflow-hidden bg-card">
-                <img
-                  src={image}
-                  alt={`${copy.people.galleryTitle} ${index + 1}`}
-                  loading="lazy"
-                  className="absolute inset-0 h-full w-full object-cover"
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-
         <div className="mx-auto mt-12 max-w-[1600px]">
           <Link
             to="/contact"
@@ -205,12 +158,8 @@ function ProfileShowcaseSection({ language }: { language: Language }) {
   const allProfilesButtonRef = useRef<HTMLButtonElement | null>(null);
   const lastProfileTriggerRef = useRef<HTMLButtonElement | null>(null);
 
-  const leadershipProfiles: PeopleProfileCard[] = LEADERSHIP_STORIES.map((story) => {
-    const translated = language === "zh" ? DATA_TRANSLATIONS.leadershipStories[story.id] : null;
-    const role = translated?.role ?? story.role;
-    const paragraphs = translated?.paragraphs ?? story.paragraphs;
-    const details = translated?.details ?? story.details;
-
+  const profiles: PeopleProfileCard[] = LEADERSHIP_STORIES.map((story) => {
+    const role = language === "zh" ? story.roleZh : story.role;
     return {
       id: `leadership-${story.id}`,
       name: story.name,
@@ -219,39 +168,11 @@ function ProfileShowcaseSection({ language }: { language: Language }) {
       image: story.image,
       accent: story.accent,
       kind: "leadership",
-      summary: paragraphs[0],
-      paragraphs,
-      details,
-    };
-  });
-
-  const territoryProfiles: PeopleProfileCard[] = TERRITORY_DESKS.map((desk) => {
-    const translated = language === "zh" ? DATA_TRANSLATIONS.territoryDesks[desk.id] : null;
-    const region = translated?.region ?? desk.region;
-    const role = translated?.leadRole ?? desk.leadRole;
-    const csrTeam = translated?.csrTeam ?? desk.csrTeam;
-    const summary = translated?.summary ?? desk.summary;
-    const support = translated?.support ?? desk.support;
-    const personal = translated?.personal ?? desk.personal;
-
-    return {
-      id: `territory-${desk.id}`,
-      name: desk.leadName,
-      role,
-      region,
-      image: desk.image,
-      accent: desk.accent,
-      kind: "territory",
-      summary,
-      paragraphs: [summary],
+      summary: "",
+      paragraphs: [],
       details: [],
-      support,
-      personal,
-      csrTeam,
     };
   });
-
-  const profiles = [...leadershipProfiles, ...territoryProfiles];
   const featuredProfiles = profiles.slice(0, 4);
   const activeProfile = profiles.find((profile) => profile.id === activeProfileId) ?? null;
   const panelVisible = allProfilesOpen || Boolean(activeProfile);
@@ -380,7 +301,7 @@ function ProfileShowcaseSection({ language }: { language: Language }) {
   };
 
   return (
-    <section className="profile-showcase border-t border-border/40" aria-labelledby="profile-title">
+    <section className={`profile-showcase border-t border-border/40 ${panelVisible ? "is-panel-open" : ""}`} aria-labelledby="profile-title">
       <div className={`profile-showcase-canvas ${panelVisible ? "is-receded" : ""}`}>
         <div className="mx-auto max-w-[1600px] px-6 pt-24 pb-10 md:px-10 md:pt-32 md:pb-14">
           <div className="grid gap-10 md:grid-cols-12">
@@ -463,7 +384,7 @@ function ProfileShowcaseSection({ language }: { language: Language }) {
             role="dialog"
             aria-modal="true"
             aria-labelledby="profile-drawer-title"
-            aria-describedby="profile-drawer-summary"
+            aria-describedby={activeProfile.summary ? "profile-drawer-summary" : undefined}
             tabIndex={-1}
           >
             <button type="button" className="profile-drawer-close" onClick={closeProfile}>
@@ -485,9 +406,11 @@ function ProfileShowcaseSection({ language }: { language: Language }) {
               <p className="mono mt-5 text-[13px] uppercase text-foreground/72">
                 {activeProfile.role}
               </p>
-              <p id="profile-drawer-summary" className="mt-8 text-lg leading-relaxed">
-                {activeProfile.summary}
-              </p>
+              {activeProfile.summary && (
+                <p id="profile-drawer-summary" className="mt-8 text-lg leading-relaxed">
+                  {activeProfile.summary}
+                </p>
+              )}
 
               {activeProfile.csrTeam ? (
                 <div className="profile-drawer-block">

@@ -1,7 +1,7 @@
 # Dream Colour Printing Website
 
-TanStack Start site for Dream Colour Printing. The current build keeps the
-first-visit video loader and the homepage scroll-scrub book animation, then uses
+TanStack Start site for Dream Colour Printing. The current build uses the
+homepage scroll-scrub book animation, then uses
 a dark editorial layout for company facts, capabilities, formats, team and
 contact content. Display and body copy use a white and muted-white reading
 system, with yellow reserved for active navigation and selected controls.
@@ -41,12 +41,6 @@ The local development URL is usually:
 http://127.0.0.1:5173/
 ```
 
-Useful query parameters:
-
-- `?entryLoader=1` forces the first-visit loader for QA.
-- `?entryLoader=0` allows the app to skip the loader after the session has
-  already marked it as seen.
-
 ## Verification
 
 ```powershell
@@ -57,10 +51,13 @@ npm run build
 Targeted behavioral checks for the custom interaction surfaces:
 
 ```powershell
-node scripts/test-site-entry-loader.mjs
+node scripts/test-site-performance.cjs
 node scripts/test-header-logo.mjs
 node scripts/test-book-flip-frames.mjs
 ```
+
+The browser performance check requires the development server, Playwright,
+`pngjs`, and Microsoft Edge to be available locally.
 
 Targeted lint for the currently maintained site files:
 
@@ -126,7 +123,8 @@ Static assets used by the current site:
 
 ```text
 public/book-flip/       Homepage scroll-scrub JPEG sequence
-public/entry-loader/    First-visit loading video
+public/product-videos/  Product showcase videos and posters
+public/factory-videos/  Manufacturing showcase videos and posters
 public/contact-map.png  Homepage contact reveal map image
 public/old-site/        Migrated old-site public images and logos
 src/assets/brand-logo.png
@@ -140,15 +138,7 @@ Homepage book frames are addressed as:
 /book-flip/frame-0145.jpg
 ```
 
-The first-visit loader video is addressed as:
-
-```text
-/entry-loader/first-visit.mp4
-```
-
-Keep these paths stable unless the corresponding code in
-`src/lib/bookFlipFrames.ts` or `src/lib/siteEntryLoader.ts` is updated at the
-same time.
+Keep the frame paths stable unless `src/lib/bookFlipFrames.ts` is updated.
 
 ## Page Structure
 
@@ -169,7 +159,7 @@ Legacy redirects kept for old links:
 - `/sustainability` -> `/about#sustainability`
 - `/future-markets` -> `/about#future-markets`
 
-The global shell, SEO metadata, fixed navigation and entry loader mounting live
+The global shell, SEO metadata and fixed navigation live
 in `src/routes/__root.tsx`. The header and footer live in
 `src/components/SiteChrome.tsx`.
 
@@ -177,8 +167,6 @@ in `src/routes/__root.tsx`. The header and footer live in
 
 - The homepage hero is a full-screen scroll-scrub canvas backed by
   `/book-flip/frame-0001.jpg` through `/book-flip/frame-0145.jpg`.
-- The first-visit video loader is independent from the homepage book animation and
-  should remain the first visual entrance when enabled.
 - The previous mouse-following fluid layer has been removed. Large editorial
   headings that used the reveal effect now use the permanent `cmyk-title` class.
 - Keep body copy, captions, form labels and small metadata in the existing
@@ -199,7 +187,7 @@ in `src/routes/__root.tsx`. The header and footer live in
 - Keep typography clean and sans-serif: body copy uses Inter/system sans while
   display headings use Archivo Variable.
 - Keep copy short, factual and source-backed.
-- Preserve the existing video loader and book scroll animation behavior unless a
+- Preserve the existing book scroll animation behavior unless a
   task explicitly asks to change them.
 - Do not copy the old site's visual design; only migrate vetted content and
   public assets.

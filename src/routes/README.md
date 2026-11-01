@@ -17,7 +17,7 @@ route. Do not create `src/pages/`, `src/routes/_app/index.tsx`, or
 | `future-markets.tsx` | `/future-markets` | Legacy redirect to `/capabilities#future-markets`                       |
 | `contact.tsx`        | `/contact`        | Project brief draft UI with address only; no visible phone or email       |
 | `sitemap[.]xml.ts`   | `/sitemap.xml`    | Sitemap response with absolute URLs                                      |
-| `__root.tsx`         | App shell         | Metadata, fixed navigation, entry loader and `<Outlet />`                |
+| `__root.tsx`         | App shell         | Metadata, fixed navigation and `<Outlet />`                             |
 
 ## Conventions
 

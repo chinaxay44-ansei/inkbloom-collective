@@ -12,17 +12,11 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import {
-  shouldForceSiteEntryLoader,
-  shouldShowSiteEntryLoader,
-  SITE_ENTRY_LOADER_SESSION_KEY,
-} from "../lib/siteEntryLoader";
 import { SiteHeader, SiteFooter } from "../components/SiteChrome";
-import { SiteEntryLoader } from "../components/SiteEntryLoader";
 import { ScrollRevealController } from "../components/ScrollRevealController";
 import { CONTACT } from "../data/dreamContent";
 import { I18nProvider, useCopy } from "../lib/i18n";
@@ -146,51 +140,14 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const hideFooter = pathname === "/contact";
-  const [loaderState, setLoaderState] = useState<"active" | "complete">("active");
-  const [contentVisible, setContentVisible] = useState(false);
-
-  useEffect(() => {
-    let shouldShow = true;
-
-    try {
-      shouldShow =
-        shouldForceSiteEntryLoader(window.location.search) ||
-        shouldShowSiteEntryLoader(window.sessionStorage.getItem(SITE_ENTRY_LOADER_SESSION_KEY));
-    } catch {
-      shouldShow = true;
-    }
-
-    if (!shouldShow) {
-      setLoaderState("complete");
-      setContentVisible(true);
-    }
-  }, []);
-
-  const revealContent = useCallback(() => {
-    setContentVisible(true);
-  }, []);
-
-  const completeLoader = useCallback(() => {
-    setLoaderState("complete");
-  }, []);
-
   return (
     <QueryClientProvider client={queryClient}>
-      {loaderState === "active" && (
-        <SiteEntryLoader onRevealContent={revealContent} onExitComplete={completeLoader} />
-      )}
       <SiteHeader />
-      <ScrollRevealController enabled={contentVisible} />
-      <div
-        className={`transition-opacity duration-1000 ease-out ${
-          contentVisible ? "opacity-100" : "opacity-0"
-        }`}
-      >
-        <main className="min-h-screen">
-          <Outlet />
-        </main>
-        {!hideFooter && <SiteFooter />}
-      </div>
+      <ScrollRevealController enabled />
+      <main className="min-h-screen">
+        <Outlet />
+      </main>
+      {!hideFooter && <SiteFooter />}
     </QueryClientProvider>
   );
 }

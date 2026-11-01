@@ -261,7 +261,6 @@ function HomeScrollStorySection() {
     if (!section) return;
 
     let frame = 0;
-    let stopped = false;
     let renderedPosition = 0;
     let lastIndex = -1;
 
@@ -288,17 +287,24 @@ function HomeScrollStorySection() {
           .querySelector("[data-story-count-current]")
           ?.replaceChildren(String(activeIndex + 1).padStart(2, "0"));
       }
+      return renderedPosition !== targetPosition;
     };
 
     const tick = () => {
-      sync();
-      if (!stopped) frame = window.requestAnimationFrame(tick);
+      frame = 0;
+      if (sync()) frame = window.requestAnimationFrame(tick);
     };
 
-    frame = window.requestAnimationFrame(tick);
+    const requestSync = () => {
+      if (!frame) frame = window.requestAnimationFrame(tick);
+    };
+    window.addEventListener("scroll", requestSync, { passive: true });
+    window.addEventListener("resize", requestSync);
+    requestSync();
 
     return () => {
-      stopped = true;
+      window.removeEventListener("scroll", requestSync);
+      window.removeEventListener("resize", requestSync);
       if (frame) window.cancelAnimationFrame(frame);
     };
   }, [chapters.length]);

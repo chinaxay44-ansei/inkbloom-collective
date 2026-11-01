@@ -3,14 +3,19 @@ import { useState } from "react";
 
 import { BackgroundPaths } from "../components/BackgroundPaths";
 import { ProductFormatCard } from "../components/ProductFormatCard";
-import {
-  SELECTED_WORK,
-  SHOWCASE_NAMES,
-  WORK_CATEGORIES,
-  type WorkCategory,
-} from "../data/dreamContent";
+import { ProductVideoCarousel } from "../components/ProductVideoCarousel";
+import { SHOWCASE_NAMES, WORK_CATEGORIES, type WorkCategory } from "../data/dreamContent";
 import { DATA_TRANSLATIONS, translateValue, useCopy, useI18n } from "../lib/i18n";
 import { absoluteUrl } from "../lib/seo";
+
+const PRODUCT_PHOTOS = Array.from({ length: 51 }, (_, index) => ({
+  number: index + 1,
+  image: `/product-photos/product-${String(index + 1).padStart(2, "0")}.webp`,
+  category: WORK_CATEGORIES[1 + ((index * 5) % (WORK_CATEGORIES.length - 1))] as Exclude<
+    WorkCategory,
+    "All"
+  >,
+}));
 
 export const Route = createFileRoute("/portfolio")({
   head: () => ({
@@ -39,7 +44,7 @@ function PortfolioPage() {
   const { language } = useI18n();
   const [active, setActive] = useState<WorkCategory>("All");
   const filtered =
-    active === "All" ? SELECTED_WORK : SELECTED_WORK.filter((work) => work.category === active);
+    active === "All" ? PRODUCT_PHOTOS : PRODUCT_PHOTOS.filter((work) => work.category === active);
 
   return (
     <>
@@ -50,6 +55,8 @@ function PortfolioPage() {
           <p className="inner-page-path-intro">{copy.portfolio.intro}</p>
         </div>
       </section>
+
+      <ProductVideoCarousel />
 
       <section className="sticky top-[68px] z-30 border-y border-border/40 bg-background/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-[1600px] flex-wrap gap-1 px-6 py-3 md:px-10">
@@ -72,9 +79,20 @@ function PortfolioPage() {
       <section className="px-6 py-12 md:px-10 md:py-20">
         <div className="mx-auto max-w-[1600px]">
           <div className="grid gap-6 md:grid-cols-3 xl:grid-cols-4">
-            {filtered.map((work) => (
-              <ProductFormatCard key={work.title} work={work} language={language} />
-            ))}
+            {filtered.map((work) => {
+              const title =
+                language === "zh" ? `产品参考 ${work.number}` : `Product reference ${work.number}`;
+
+              return (
+                <ProductFormatCard
+                  key={work.number}
+                  href={`/contact?format=${encodeURIComponent(work.category)}`}
+                  work={{ ...work, title, description: "", source: "" }}
+                  language={language}
+                  showBriefAction={false}
+                />
+              );
+            })}
           </div>
         </div>
       </section>
@@ -88,7 +106,7 @@ function PortfolioPage() {
             </h2>
           </div>
           <div className="md:col-span-7 md:col-start-6">
-            <div className="grid gap-px bg-border/40 sm:grid-cols-2">
+            <div className="grid gap-px bg-border/40 sm:grid-cols-2 lg:grid-cols-3">
               {SHOWCASE_NAMES.map((name) => (
                 <p key={name} className="bg-card px-5 py-4 text-sm text-foreground/76">
                   {translateValue(language, DATA_TRANSLATIONS.showcaseNames, name)}

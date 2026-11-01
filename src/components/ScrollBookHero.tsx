@@ -15,17 +15,7 @@ const FOLLOW_RESPONSE_MS = 150;
 const MAX_PROJECTED_MOMENTUM_FRAMES = 18;
 const SETTLE_DISTANCE_FRAMES = 0.035;
 const MIN_MOMENTUM_FRAMES = 0.08;
-
-type IdleDeadline = {
-  timeRemaining: () => number;
-};
-
-type RequestIdleCallback = (
-  callback: (deadline: IdleDeadline) => void,
-  options?: { timeout: number },
-) => number;
-
-type CancelIdleCallback = (id: number) => void;
+const MAX_CACHED_FRAMES = 25;
 
 function usePrefersReducedMotion() {
   const [reduced, setReduced] = useState(false);
@@ -99,6 +89,7 @@ export function ScrollBookHero() {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
+    const loadingFrames = loadingFramesRef.current;
 
     let cancelled = false;
 
@@ -225,6 +216,13 @@ export function ScrollBookHero() {
         if (cancelled) return;
 
         loadedFramesRef.current.set(index, image);
+        if (loadedFramesRef.current.size > MAX_CACHED_FRAMES) {
+          const target = targetFrameRef.current;
+          const candidates = [...loadedFramesRef.current.keys()].filter((frame) => frame !== 0);
+          candidates.sort((a, b) => Math.abs(b - target) - Math.abs(a - target));
+          const frameToEvict = candidates[0];
+          if (frameToEvict !== undefined) loadedFramesRef.current.delete(frameToEvict);
+        }
         if (
           index === clampFrameIndex(playbackFrameRef.current) ||
           index === snapBookFlipFrame(targetFrameRef.current) ||
@@ -256,6 +254,7 @@ export function ScrollBookHero() {
       const sectionTop = section.getBoundingClientRect().top;
       const progress = Math.min(1, Math.max(0, -sectionTop / scrollableDistance));
       const nextFrame = frameIndexFromScrollProgress(progress);
+      if (nextFrame === targetFrameRef.current && previousScrollTimeRef.current) return;
       const now = window.performance.now();
       const previousScrollTime = previousScrollTimeRef.current || now;
       const previousScrollFrame = previousScrollFrameRef.current;
@@ -273,6 +272,10 @@ export function ScrollBookHero() {
 
       loadFrame(nextFrame);
       loadFrame(snapBookFlipFrame(nextFrame));
+      for (let offset = 1; offset <= 4; offset++) {
+        if (nextFrame - offset >= 0) loadFrame(nextFrame - offset);
+        if (nextFrame + offset < BOOK_FLIP_FRAME_COUNT) loadFrame(nextFrame + offset);
+      }
       requestPlayback();
     };
 
@@ -284,56 +287,24 @@ export function ScrollBookHero() {
     loadFrame(0);
     resizeCanvas();
 
-    let nextFrameToPreload = 1;
-    let idleHandle = 0;
-    let timeoutHandle = 0;
-
-    const preloadBatch = (deadline?: IdleDeadline) => {
-      let loadedThisBatch = 0;
-
-      while (
-        nextFrameToPreload < BOOK_FLIP_FRAME_COUNT &&
-        loadedThisBatch < 8 &&
-        (!deadline || deadline.timeRemaining() > 4)
-      ) {
-        loadFrame(nextFrameToPreload);
-        nextFrameToPreload++;
-        loadedThisBatch++;
-      }
-
-      if (cancelled || nextFrameToPreload >= BOOK_FLIP_FRAME_COUNT) return;
-
-      const requestIdle = window.requestIdleCallback as RequestIdleCallback | undefined;
-      if (requestIdle) {
-        idleHandle = requestIdle(preloadBatch, { timeout: 300 });
-      } else {
-        timeoutHandle = window.setTimeout(() => preloadBatch(), 32);
-      }
-    };
-
-    preloadBatch();
-
     window.addEventListener("scroll", requestSync, { passive: true });
     window.addEventListener("resize", resizeCanvas);
     requestSync();
 
     return () => {
       cancelled = true;
+      loadingFrames.clear();
+      lastPlaybackTimeRef.current = 0;
       window.removeEventListener("scroll", requestSync);
       window.removeEventListener("resize", resizeCanvas);
 
       if (scrollAnimationFrameRef.current) {
         window.cancelAnimationFrame(scrollAnimationFrameRef.current);
+        scrollAnimationFrameRef.current = 0;
       }
       if (playbackAnimationFrameRef.current) {
         window.cancelAnimationFrame(playbackAnimationFrameRef.current);
-      }
-      if (idleHandle) {
-        const cancelIdle = window.cancelIdleCallback as CancelIdleCallback | undefined;
-        cancelIdle?.(idleHandle);
-      }
-      if (timeoutHandle) {
-        window.clearTimeout(timeoutHandle);
+        playbackAnimationFrameRef.current = 0;
       }
     };
   }, [reducedMotion]);

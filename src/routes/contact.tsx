@@ -94,7 +94,7 @@ function ContactPage() {
   };
 
   return (
-    <main className="contact-minimal-page">
+    <div className="contact-minimal-page">
       <div className="contact-minimal-image" aria-hidden="true">
         <img src={PAPER_MATERIAL_SAMPLE_IMAGE} alt="" />
       </div>
@@ -157,7 +157,7 @@ function ContactPage() {
           </MinimalRow>
         </form>
       </section>
-    </main>
+    </div>
   );
 }
 

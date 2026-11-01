@@ -130,6 +130,7 @@ export function WebGLShaderManifesto({ title, body, ctaLabel, ctaTo }: WebGLShad
     };
 
     const animate = () => {
+      refs.animationId = null;
       if (refs.uniforms) {
         refs.uniforms.time.value += 0.01;
       }
@@ -137,15 +138,26 @@ export function WebGLShaderManifesto({ title, body, ctaLabel, ctaTo }: WebGLShad
       refs.animationId = window.requestAnimationFrame(animate);
     };
 
+    let inView = false;
+    const updateAnimation = () => {
+      if (inView && !document.hidden && !reducedMotion) {
+        if (refs.animationId === null) refs.animationId = window.requestAnimationFrame(animate);
+      } else if (refs.animationId !== null) {
+        window.cancelAnimationFrame(refs.animationId);
+        refs.animationId = null;
+      }
+    };
+
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(section);
     resize();
 
-    if (reducedMotion) {
-      render();
-    } else {
-      animate();
-    }
+    const visibilityObserver = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      updateAnimation();
+    });
+    visibilityObserver.observe(section);
+    document.addEventListener("visibilitychange", updateAnimation);
 
     return () => {
       if (refs.animationId !== null) {
@@ -153,6 +165,8 @@ export function WebGLShaderManifesto({ title, body, ctaLabel, ctaTo }: WebGLShad
         refs.animationId = null;
       }
       resizeObserver.disconnect();
+      visibilityObserver.disconnect();
+      document.removeEventListener("visibilitychange", updateAnimation);
       if (refs.mesh) {
         refs.scene?.remove(refs.mesh);
         refs.mesh.geometry.dispose();
@@ -182,7 +196,7 @@ export function WebGLShaderManifesto({ title, body, ctaLabel, ctaTo }: WebGLShad
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_50%_10%,rgba(255,255,255,0.04),transparent_36%),linear-gradient(180deg,rgba(0,0,0,0.18),rgba(0,0,0,0.62))]" />
 
       <div className="relative mx-auto w-full max-w-[1150px] border border-[#27272a] p-2">
-        <main className="relative overflow-hidden border border-[#27272a] px-5 py-16 text-center md:px-10 md:py-24">
+        <div className="relative overflow-hidden border border-[#27272a] px-5 py-16 text-center md:px-10 md:py-24">
           <h2 className="mx-auto max-w-[760px] text-[clamp(2.2rem,9vw,3.4rem)] font-normal leading-[1.05] tracking-normal text-white md:text-[clamp(2.15rem,3.15vw,3.35rem)] md:leading-[1.06]">
             {title}
           </h2>
@@ -199,7 +213,7 @@ export function WebGLShaderManifesto({ title, body, ctaLabel, ctaTo }: WebGLShad
               <span className="relative z-10">{ctaLabel}</span>
             </Link>
           </div>
-        </main>
+        </div>
       </div>
     </section>
   );
