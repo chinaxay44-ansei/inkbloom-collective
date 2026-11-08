@@ -42,6 +42,9 @@ const initialForm: ContactForm = {
 
 const PRODUCT_TYPES = [
   "Board books",
+  "Hardcover book",
+  "Picture book",
+  "Components",
   "Novelty books",
   "Pop-up books",
   "Touch & feel",
@@ -63,6 +66,12 @@ function fieldId(field: keyof ContactForm) {
 
 function inferProductType(format: string) {
   const normalized = format.toLowerCase();
+  const categoryTypes: Record<string, (typeof PRODUCT_TYPES)[number]> = {
+    "board book": "Board books",
+    "box set": "Boxsets",
+    "puzzle & game sets": "Puzzle and game sets",
+  };
+  if (categoryTypes[normalized]) return categoryTypes[normalized];
   return PRODUCT_TYPES.find((type) => normalized.includes(type.toLowerCase().split(" ")[0])) ?? "";
 }
 

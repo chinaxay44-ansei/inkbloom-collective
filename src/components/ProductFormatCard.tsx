@@ -1,10 +1,8 @@
 import { useState, type CSSProperties } from "react";
 
-import { SELECTED_WORK } from "../data/dreamContent";
 import { DATA_TRANSLATIONS, translateValue, type Language } from "../lib/i18n";
 
-type SelectedWork = (typeof SELECTED_WORK)[number];
-type WorkItem = { [Key in keyof SelectedWork]: SelectedWork[Key] };
+type WorkItem = { title: string; category: string; description: string; image: string };
 
 const WORK_HOVER_TONES = [
   {

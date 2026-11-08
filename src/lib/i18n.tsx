@@ -196,7 +196,7 @@ export const COPY = {
       eyebrow: "Formats",
       title: "Product formats for a clearer brief.",
       intro:
-        "Board books, boxsets, components, picture books, luxury slipcases, custom packaging, advent calendars and puzzle sets. Private titles stay private; use these public format references to shape the brief.",
+        "Board books, hardcover books, boxsets, components, picture books, luxury slipcases, custom packaging, advent calendars and puzzle sets. Private titles stay private; use these public format references to shape the brief.",
       formatIndex: "Reference index",
       moreNames: "More public format references.",
     },
@@ -549,7 +549,7 @@ export const COPY = {
       eyebrow: "产品形态",
       title: "帮助项目简报更清楚的产品形态。",
       intro:
-        "板纸书、盒装套装、组件、图画书、奢侈书套、定制包装、降临节日历和益智套装。私密项目仍然保密，这里展示可用于简报参考的公开形态范围。",
+        "板纸书、精装书、盒装套装、组件、图画书、奢侈书套、定制包装、降临节日历和益智套装。私密项目仍然保密，这里展示可用于简报参考的公开形态范围。",
       formatIndex: "参考索引",
       moreNames: "更多公开形态参考",
     },
@@ -988,6 +988,15 @@ export const DATA_TRANSLATIONS = {
   },
   workCategories: {
     All: "全部",
+    "ADVENT CALENDARS": "降临节日历",
+    "board book": "板纸书",
+    "box set": "盒装套装",
+    components: "组件",
+    "CUSTOM PACKAGING": "定制包装",
+    "Hardcover book": "精装书",
+    "LUXURY SLIPCASES": "奢侈书套",
+    "Picture book": "图画书",
+    "PUZZLE & GAME SETS": "益智套装",
     "Board Books": "板纸书",
     Boxsets: "盒装套装",
     Components: "组件",
@@ -1195,6 +1204,9 @@ export const DATA_TRANSLATIONS = {
   },
   productTypes: {
     "Board books": "板纸书",
+    "Hardcover book": "精装书",
+    "Picture book": "图画书",
+    Components: "组件",
     "Novelty books": "异形结构书",
     "Pop-up books": "立体书",
     "Touch & feel": "触摸书",
