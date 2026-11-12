@@ -43,6 +43,8 @@ export function ProductFormatCard({
   tabIndex,
   href,
   showBriefAction = true,
+  showTitle = true,
+  photoNumber,
 }: {
   work: WorkItem;
   language: Language;
@@ -52,6 +54,8 @@ export function ProductFormatCard({
   tabIndex?: number;
   href?: string;
   showBriefAction?: boolean;
+  showTitle?: boolean;
+  photoNumber?: number;
 }) {
   const [hoverTone, setHoverTone] = useState<WorkHoverTone>(WORK_HOVER_TONES[0]);
   const title = translateValue(language, DATA_TRANSLATIONS.workTitles, work.title);
@@ -86,10 +90,11 @@ export function ProductFormatCard({
         />
       </div>
       <div className="p-4 transition-colors duration-300 group-hover:text-[var(--work-hover-fg)]">
-        <p className="mono text-[13px] uppercase text-muted-foreground transition-colors duration-300 group-hover:text-[var(--work-hover-muted)]">
-          {translateValue(language, DATA_TRANSLATIONS.workCategories, work.category)}
-        </p>
-        <h2 className="mt-2 text-xl leading-tight">{title}</h2>
+        <div className="mono flex items-center justify-between gap-4 text-[13px] uppercase text-muted-foreground transition-colors duration-300 group-hover:text-[var(--work-hover-muted)]">
+          <p>{translateValue(language, DATA_TRANSLATIONS.workCategories, work.category)}</p>
+          {photoNumber !== undefined && <span>#{String(photoNumber).padStart(2, "0")}</span>}
+        </div>
+        {showTitle && <h2 className="mt-2 text-xl leading-tight">{title}</h2>}
         {description && (
           <p className="mt-4 text-sm leading-relaxed text-foreground/62 transition-colors duration-300 group-hover:text-[var(--work-hover-muted)]">
             {description}

@@ -71,9 +71,9 @@ function PortfolioPage() {
       <section className="px-6 py-12 md:px-10 md:py-20">
         <div className="mx-auto max-w-[1600px]">
           <div className="grid gap-6 md:grid-cols-3 xl:grid-cols-4">
-            {filtered.map((work, index) => {
+            {filtered.map((work) => {
               const title =
-                language === "zh" ? `产品参考 ${index + 1}` : `Product reference ${index + 1}`;
+                language === "zh" ? `产品参考 ${work.number}` : `Product reference ${work.number}`;
 
               return (
                 <ProductFormatCard
@@ -82,6 +82,7 @@ function PortfolioPage() {
                   work={{ ...work, title, description: "" }}
                   language={language}
                   showBriefAction={false}
+                  showTitle={false}
                 />
               );
             })}
