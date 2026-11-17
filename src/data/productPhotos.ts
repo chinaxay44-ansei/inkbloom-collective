@@ -18,7 +18,7 @@ export const PRODUCT_PHOTOS = PRODUCT_CATEGORIES.flatMap(({ name, slug, count })
   })),
 )
   .map((photo, index) => ({ ...photo, number: index + 1 }))
-  .filter((photo) => ![20, 21, 22, 54].includes(photo.number))
+  .filter((photo) => ![3, 20, 21, 22, 54].includes(photo.number))
   .sort((a, b) => {
     const position = (number: number) =>
       number === 50 ? 41.5 : number === 57 ? 53.5 : number === 64 ? 62.5 : number;
