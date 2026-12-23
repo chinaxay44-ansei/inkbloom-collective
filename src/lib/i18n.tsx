@@ -203,8 +203,7 @@ export const COPY = {
     people: {
       eyebrow: "Team",
       title: "The team that carries the brief.",
-      intro:
-        "Meet the leadership, regional handoff model, CSR support and team culture that keep complex book projects moving clearly.",
+      intro: "Meet the people and craftsmanship behind Dream Colour Printing.",
       teamExplorer: {
         eyebrow: "The team",
         title: "The people behind our work.",
@@ -237,8 +236,7 @@ export const COPY = {
         viewAllProfiles: "View all",
         allProfilesEyebrow: "All profiles",
         allProfilesTitle: "Our team.",
-        allProfilesBody:
-          "Meet the people behind Dream Colour.",
+        allProfilesBody: "Meet the people behind Dream Colour.",
         closeAllProfiles: "Close all",
         openProfile: "Open profile",
         closeProfile: "Close",
@@ -556,8 +554,7 @@ export const COPY = {
     people: {
       eyebrow: "团队协作",
       title: "接住项目简报的团队。",
-      intro:
-        "这里展示领导者、区域协作方式、CSR 支持和团队文化，让复杂图书项目从一开始就能被清楚交接。",
+      intro: "认识 Dream Colour Printing 的团队与工艺。",
       teamExplorer: {
         eyebrow: "团队",
         title: "一起完成每一本书的团队。",
@@ -590,8 +587,7 @@ export const COPY = {
         viewAllProfiles: "查看全部",
         allProfilesEyebrow: "全部人物",
         allProfilesTitle: "我们的团队。",
-        allProfilesBody:
-          "认识 Dream Colour 团队。",
+        allProfilesBody: "认识 Dream Colour 团队。",
         closeAllProfiles: "关闭全部",
         openProfile: "打开人物资料",
         closeProfile: "关闭",

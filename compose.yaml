@@ -1,0 +1,10 @@
+services:
+  website:
+    build:
+      context: .
+      args:
+        VITE_SITE_URL: ${SITE_URL:-https://www.dreamcolourprint.com}
+    image: dream-colour-website:latest
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:3000"

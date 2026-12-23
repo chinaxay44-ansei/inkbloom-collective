@@ -9,7 +9,7 @@ import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 export default defineConfig({
   // Force Nitro on for self-hosted Vercel builds. Without this, local
   // `vercel build --prod` emits static assets only and production routes 404.
-  nitro: { preset: "vercel" },
+  nitro: { preset: process.env.DEPLOY_TARGET === "server" ? "node-server" : "vercel" },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this

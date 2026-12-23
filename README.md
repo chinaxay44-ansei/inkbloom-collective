@@ -1,193 +1,44 @@
-# Dream Colour Printing Website
+# Dream Colour Printing 网站
 
-TanStack Start site for Dream Colour Printing. The current build uses the
-homepage scroll-scrub book animation, then uses
-a dark editorial layout for company facts, capabilities, formats, team and
-contact content. Display and body copy use a white and muted-white reading
-system, with yellow reserved for active navigation and selected controls.
+网站源码及云服务器部署交付包。网站采用 React、TypeScript、TanStack Start 和 Vite，提供中英文页面。
 
-## Current Frontend Scope
+## 文档
 
-- `/contact` is a frontend-only minimal project brief form with product model,
-  quantity, name and email fields. It does not send email, write a database row
-  or call a form service.
-- `/portfolio` keeps migrated old-site imagery as source material, but public
-  cards route to `/contact?format=...` instead of opening legacy HTTP pages.
-- `/people` presents leadership, culture and regional handoff guidance without
-  placeholder personal profiles, public private contacts or pending labels.
-- `/sustainability` and `/future-markets` are legacy redirects into `/about`,
-  not standalone public pages.
+- [云服务器部署说明](docs/云服务器部署说明.md)：Docker 构建、启动、域名和 HTTPS 配置、更新与日常管理。
+- [网站使用与维护手册](docs/网站使用与维护手册.md)：页面浏览、中英文切换、产品图片和视频等内容维护。
 
-## Stack
+## 本地开发
 
-- React 19
-- TanStack Start / TanStack Router
-- Vite
-- Tailwind CSS v4
-- Inter via `@fontsource/inter`
-- Archivo Variable via `@fontsource-variable/archivo`
-- Framer Motion and Three.js for scoped visual effects
+安装 Node.js 24 和 npm，在项目目录运行：
 
-## Local Development
-
-```powershell
-npm install
+```bash
+npm ci
 npm run dev
 ```
 
-The local development URL is usually:
+打开终端显示的地址。TypeScript 检查命令：`npx tsc --noEmit`。
 
-```text
-http://127.0.0.1:5173/
+## 云服务器部署
+
+安装 Docker 和 Docker Compose，将 `SITE_URL` 设置为网站正式域名，再构建并启动：
+
+```bash
+export SITE_URL=https://www.dreamcolourprint.com
+docker compose up -d --build
 ```
 
-## Verification
+网站在服务器本机 `127.0.0.1:3000` 监听，通过反向代理对外提供服务。域名和 HTTPS 配置详见部署说明。
 
-```powershell
-npx tsc --noEmit --pretty false
-npm run build
-```
+## 文件位置
 
-Targeted behavioral checks for the custom interaction surfaces:
-
-```powershell
-node scripts/test-site-performance.cjs
-node scripts/test-header-logo.mjs
-node scripts/test-book-flip-frames.mjs
-```
-
-The browser performance check requires the development server, Playwright,
-`pngjs`, and Microsoft Edge to be available locally.
-
-Targeted lint for the currently maintained site files:
-
-```powershell
-npx eslint src/data/dreamContent.ts src/components/SiteChrome.tsx src/components/InkIntro.tsx src/components/ScrollBookHero.tsx src/components/PartnerLogoCarousel.tsx src/components/SelectedWorkCarousel.tsx src/components/MapRevealWindow.tsx src/lib/seo.ts src/routes/__root.tsx src/routes/index.tsx src/routes/about.tsx src/routes/capabilities.tsx src/routes/portfolio.tsx src/routes/people.tsx src/routes/sustainability.tsx src/routes/future-markets.tsx src/routes/contact.tsx src/routes/sitemap[.]xml.ts
-```
-
-Full `npm run lint` currently reports existing CRLF/Prettier errors in many
-untouched generated or UI scaffold files. Treat those as a separate formatting
-cleanup unless the task is specifically to normalize the whole repository.
-
-On this Windows workstation, the bundled Codex Node runtime has been more stable
-for production builds than the system Node install:
-
-```powershell
-$env:PATH = "C:\Users\Administrator\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin;$env:PATH"
-npm run build
-```
-
-## Content Sources
-
-Primary content is centralized in:
-
-```text
-src/data/dreamContent.ts
-```
-
-Use this file for public company facts, capacity rows, capability groups,
-certifications, work categories, partner logos, product imagery and public
-address/routing text. Avoid hard-coding duplicate business facts inside route
-components.
-
-Source priorities:
-
-1. The 2026 PDF is the newer source for factory facts, staffing, capacity, NPD
-   and equipment investment details.
-2. The previous Dream Colour website is the source for public service
-   descriptions, showcase categories, certifications, public address details,
-   customer logos and product imagery.
-3. If the two sources conflict, prefer the PDF for operational data and the old
-   website for public-facing marketing assets.
-
-Do not reintroduce unverified people, region-specific personal emails, visible
-phone/email blocks or `.example` placeholder contact details.
-
-## SEO Configuration
-
-Canonical URLs, Open Graph URLs, JSON-LD URLs and sitemap `<loc>` values are
-generated through `src/lib/seo.ts`.
-
-Set the production origin with:
-
-```text
-VITE_SITE_URL=https://www.dreamcolourprint.com
-```
-
-When `VITE_SITE_URL` is missing, local sitemap requests use the current request
-origin and page metadata falls back to `https://www.dreamcolourprint.com`.
-
-## Assets
-
-Static assets used by the current site:
-
-```text
-public/book-flip/       Homepage scroll-scrub JPEG sequence
-public/product-videos/  Product showcase videos and posters
-public/factory-videos/  Manufacturing showcase videos and posters
-public/contact-map.png  Homepage contact reveal map image
-public/old-site/        Migrated old-site public images and logos
-src/assets/brand-logo.png
-```
-
-Homepage book frames are addressed as:
-
-```text
-/book-flip/frame-0001.jpg
-...
-/book-flip/frame-0145.jpg
-```
-
-Keep the frame paths stable unless `src/lib/bookFlipFrames.ts` is updated.
-
-## Page Structure
-
-The route files live in `src/routes/`. TanStack Start uses file-based routing;
-see `src/routes/README.md` for route conventions.
-
-Current public pages:
-
-- `/`
-- `/about`
-- `/capabilities`
-- `/portfolio`
-- `/people`
-- `/contact`
-
-Legacy redirects kept for old links:
-
-- `/sustainability` -> `/about#sustainability`
-- `/future-markets` -> `/about#future-markets`
-
-The global shell, SEO metadata and fixed navigation live
-in `src/routes/__root.tsx`. The header and footer live in
-`src/components/SiteChrome.tsx`.
-
-## Interaction Notes
-
-- The homepage hero is a full-screen scroll-scrub canvas backed by
-  `/book-flip/frame-0001.jpg` through `/book-flip/frame-0145.jpg`.
-- The previous mouse-following fluid layer has been removed. Large editorial
-  headings that used the reveal effect now use the permanent `cmyk-title` class.
-- Keep body copy, captions, form labels and small metadata in the existing
-  foreground or muted-foreground white palette.
-- Homepage partner logos and selected work cards are carousels using old-site
-  assets. Keep partner cells white and logos in their original color.
-- `MapRevealWindow` appears before the homepage contact section and uses
-  `public/contact-map.png` as a half-height fixed-background reveal.
-- The `/contact` route does not render the public email or phone number and keeps
-  the form text large, white and readable.
-- The header brand reads `Dream Colour` without a secondary `Printing` label.
-  The navigation item matching the current route is highlighted in brand yellow
-  on both desktop and mobile menus.
-
-## Design Notes
-
-- Keep the navigation fixed at the top of the viewport.
-- Keep typography clean and sans-serif: body copy uses Inter/system sans while
-  display headings use Archivo Variable.
-- Keep copy short, factual and source-backed.
-- Preserve the existing book scroll animation behavior unless a
-  task explicitly asks to change them.
-- Do not copy the old site's visual design; only migrate vetted content and
-  public assets.
+| 路径 | 用途 |
+| --- | --- |
+| `src/routes/` | 网站页面 |
+| `src/lib/i18n.tsx` | 中英文文案 |
+| `src/data/dreamContent.ts` | 公司、团队等展示资料 |
+| `src/data/productPhotos.ts` | 产品分类、图片列表和顺序 |
+| `public/catalog-2026-11/` | 产品图片 |
+| `public/product-videos/`、`public/factory-videos/` | 产品及工厂视频 |
+| `src/assets/leadership/` | 领导人照片 |
+| `public/book-flip/` | 首页翻书动画帧 |
+| `Dockerfile`、`compose.yaml` | 云服务器镜像构建与运行配置 |

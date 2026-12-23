@@ -30,13 +30,12 @@ export const Route = createFileRoute("/people")({
       {
         name: "description",
         content:
-          "Meet Dream Colour Printing's leadership, global territory desks, CSR support teams, regional handoff model, factory culture and skilled dummy makers.",
+          "Meet Dream Colour Printing's team and learn about the craftsmanship behind its books.",
       },
       { property: "og:title", content: "Team — Dream Colour Printing" },
       {
         property: "og:description",
-        content:
-          "Leadership, regional publishing support, CSR desks, factory culture and practical paper craft at Dream Colour.",
+        content: "Meet the team and discover practical paper craft at Dream Colour Printing.",
       },
       { property: "og:url", content: absoluteUrl("/people") },
     ],
@@ -44,6 +43,8 @@ export const Route = createFileRoute("/people")({
   }),
   component: PeoplePage,
 });
+
+const SHOW_TEAM_CONSTELLATION = false;
 
 function PeoplePage() {
   const copy = useCopy();
@@ -61,7 +62,8 @@ function PeoplePage() {
 
       <ProfileShowcaseSection language={language} />
 
-      <TeamConstellationSection language={language} />
+      {/* 人物云暂不展示；启用前请替换并核实成员资料。 */}
+      {SHOW_TEAM_CONSTELLATION && <TeamConstellationSection language={language} />}
 
       <section className="border-t border-border/40 px-6 py-24 md:px-10 md:py-32">
         <div className="mx-auto grid max-w-[1600px] gap-12 md:grid-cols-12">
@@ -301,7 +303,10 @@ function ProfileShowcaseSection({ language }: { language: Language }) {
   };
 
   return (
-    <section className={`profile-showcase border-t border-border/40 ${panelVisible ? "is-panel-open" : ""}`} aria-labelledby="profile-title">
+    <section
+      className={`profile-showcase border-t border-border/40 ${panelVisible ? "is-panel-open" : ""}`}
+      aria-labelledby="profile-title"
+    >
       <div className={`profile-showcase-canvas ${panelVisible ? "is-receded" : ""}`}>
         <div className="mx-auto max-w-[1600px] px-6 pt-24 pb-10 md:px-10 md:pt-32 md:pb-14">
           <div className="grid gap-10 md:grid-cols-12">
@@ -691,11 +696,7 @@ function TeamConstellationSection({ language }: { language: Language }) {
         </article>
 
         <div className="team-filter-shell" data-team-controls>
-          <div
-            className="team-filter-row"
-            role="group"
-            aria-label={copy.people.teamExplorer.title}
-          >
+          <div className="team-filter-row" role="group" aria-label={copy.people.teamExplorer.title}>
             {primaryFilters.map((item) => (
               <button
                 key={item.id}
